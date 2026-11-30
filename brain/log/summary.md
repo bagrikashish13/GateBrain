@@ -1,12 +1,12 @@
 # Prep summary
 
-Through: 2026-W47
+Through: 2026-W48
 
 ## Where she is
-- OS, DBMS, TOC done before GateBrain started (15 Oct). Compiler Design in progress (Unit CD01 cleared, CD02 next).
+- OS, TOC done before GateBrain started (15 Oct). Compiler Design in progress (CD01 cleared, CD02 next).
 - C Programming: 100% completed (188/188 items done, `c-stage` analysed at 72%).
-- Data Structures & Algorithms: starting asymptotic notation (X01).
-- 2nd block: GA numbers sprint (GA01), CD grammars (CD02), DBMS relational algebra (DB03).
+- Complexity & Searching: in progress (`X01.1–X01.5` done, `X01.6` next).
+- 2nd block: GA numbers (`GA01.3`), CD grammars (`CD02.1`), DBMS relational algebra (`DB03.1`).
 - Teaching: from zero, step by step, no line cap, full theory before questions (her rule, 25 Nov).
 - Target: Top 7 IITs (65–70 marks).
 
@@ -30,3 +30,4 @@ Through: 2026-W47
 - W45 (2–8 Nov): Strict syllabus engine built. Mastered Units P01–P06 from scratch. `c-ut-01` 15/15, `c-ut-02` analysed.
 - W46 (9–15 Nov): Mastered P07–P10 (81% C). `c-ut-03-r2` 100%. CD01 finished. Notes across 2D arrays, strings, recursion, phases.
 - W47 (16–22 Nov): Completed C (P11–P13, 188/188 items) and analysed `c-stage` (72%). Completed DBMS DB01 & DB02 (`dbms-ut-01` 87%) and CD01. Rebuilt 2nd block (GA, CD, DBMS) & Anytime.
+- W48 (23–29 Nov): Teaching style updated (no line cap, from zero, "Got it?" per step, full theory before questions). Self-doubt check-in (Fri 27) reassured from repo evidence; `X01.1–X01.5` completed.
