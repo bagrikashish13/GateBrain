@@ -1,7 +1,7 @@
 import { addDayKey } from "@/lib/time";
 import { orderCoverage, orderErrors } from "./order";
-import { daysBehind, drill, isUnitStep, nextStep, retestId, scoreOf, subjectOf, type ItemKind, type Next, type State } from "./syllabus";
-import { isAnytime, isLater, isUndated, TRACK_NAME, TRACKS, trackOf, type Track } from "./tracks";
+import { daysBehind, drill, isUnitStep, laneSteps, lanesOfStep, nextStep, retestId, scoreOf, subjectOf, type ItemKind, type Next, type State } from "./syllabus";
+import { isAnytime, isLaned, isLater, isUndated, TRACK_NAME, TRACKS, trackOf, type Track } from "./tracks";
 
 // What the Syllabus tab shows (pure, serialisable): everything to study in teaching order, on its tracks,
 // what is ticked, what comes next on each track, and the proof that nothing is missing or out of order.
@@ -38,12 +38,16 @@ export type TreeTest = {
   written: boolean;
   covers: string[];
 };
-/** One subject (a syllabus part) on one track. `current`: it holds its track's next step. */
+/**
+ * One subject (a syllabus part) on one track. `current`: it holds its track's next step. `next`: its own next step,
+ * for the current part and, on the main block (where any subject may be studied), every subject under way.
+ */
 export type TreePart = {
   title: string;
   subject: string | null;
   track: Track;
   current: boolean;
+  next: NextView | null;
   total: number;
   done: number;
   hours: number;
@@ -92,13 +96,20 @@ const sum = (xs: number[]) => xs.reduce((n, x) => n + x, 0);
 
 export function buildTree(s: State, today: string): SyllabusTree {
   const nexts = Object.fromEntries(TRACKS.map((t) => [t, nextStep(s, t)])) as Record<Track, Next>;
+  // On a laned track every subject has its own next step; elsewhere the track's is the only one.
+  const laneNext = new Map<string, Next>();
+  for (const t of TRACKS.filter(isLaned)) for (const { lane, next } of laneSteps(s, t)) laneNext.set(`${t}:${lane}`, next);
+  const nextsOf = (step: (typeof s.sequence.steps)[number]): Next[] => {
+    const track = trackOf(step);
+    return isLaned(track) ? lanesOfStep(s.catalog, step).flatMap((l) => laneNext.get(`${track}:${l}`) ?? []) : [nexts[track]];
+  };
   const done = s.progress.done;
   const seen = new Set(s.progress.seen ?? []);
   const parts = new Map<string, TreePart>();
   const partFor = (title: string, subject: string | null, track: Track) => {
     const key = `${track}:${title}`;
     let p = parts.get(key);
-    if (!p) parts.set(key, (p = { title, subject, track, current: false, total: 0, done: 0, hours: 0, hoursLeft: 0, steps: [] }));
+    if (!p) parts.set(key, (p = { title, subject, track, current: false, next: null, total: 0, done: 0, hours: 0, hoursLeft: 0, steps: [] }));
     return p;
   };
 
@@ -108,6 +119,7 @@ export function buildTree(s: State, today: string): SyllabusTree {
   for (const step of s.sequence.steps) {
     const track = trackOf(step);
     const next = nexts[track];
+    const mine = nextsOf(step);
     if (isUnitStep(step)) {
       const unit = s.catalog.units.get(step.unit);
       if (!unit) continue;
@@ -116,7 +128,7 @@ export function buildTree(s: State, today: string): SyllabusTree {
         kind: i.kind,
         text: i.text,
         subtopic: i.subtopic,
-        state: done[i.id] ? "done" : next.kind === "teach" && next.item.id === i.id ? "next" : "todo",
+        state: done[i.id] ? "done" : mine.some((n) => n.kind === "teach" && n.item.id === i.id) ? "next" : "todo",
         seen: seen.has(i.id) && !done[i.id],
         doneOn: done[i.id] ?? null,
         pyqs: i.pyqs.length,
@@ -128,8 +140,9 @@ export function buildTree(s: State, today: string): SyllabusTree {
       part.done += doneCount;
       part.hours += unit.hours;
       part.hoursLeft += left;
-      const active = (next.kind === "teach" || next.kind === "notes") && next.unit.id === unit.id;
-      if (active) part.current = true;
+      const holds = (n: Next) => (n.kind === "teach" || n.kind === "notes") && n.unit.id === unit.id;
+      const active = mine.some(holds);
+      if (holds(next)) part.current = true;
       part.steps.push({
         type: "unit",
         id: unit.id,
@@ -140,7 +153,7 @@ export function buildTree(s: State, today: string): SyllabusTree {
         total: items.length,
         done: doneCount,
         state: doneCount === items.length ? "done" : active || doneCount > 0 ? "now" : "todo",
-        notesDue: next.kind === "notes" && next.unit.id === unit.id,
+        notesDue: mine.some((n) => n.kind === "notes" && n.unit.id === unit.id),
         items,
       });
       lastPart[track] = part;
@@ -150,12 +163,13 @@ export function buildTree(s: State, today: string): SyllabusTree {
     const a = s.tests.get(step.test);
     const re = s.tests.get(retestId(step.test));
     const score = a?.first ? scoreOf(a.first) : null;
-    const isNext = (next.kind === "write-test" || next.kind === "take-test" || next.kind === "analyse-test" || next.kind === "reteach") && next.step.test === step.test;
+    const holdsTest = (n: Next) => (n.kind === "write-test" || n.kind === "take-test" || n.kind === "analyse-test" || n.kind === "reteach") && n.step.test === step.test;
+    const isNext = mine.some(holdsTest);
     const state: TestState = score !== null ? (a!.first!.analysis === null ? "analyse" : score >= (blueprint?.pass ?? 0) ? "passed" : "below") : a?.test ? "take" : isNext ? "write" : "later";
     testCount++;
     if (score !== null) taken++;
     const target = step.kind === "grand" || !lastPart[track] ? partFor(GRAND_PART, null, track) : lastPart[track];
-    if (isNext) target.current = true;
+    if (holdsTest(next)) target.current = true;
     target.steps.push({
       type: "test",
       id: step.test,
@@ -180,6 +194,12 @@ export function buildTree(s: State, today: string): SyllabusTree {
   });
   const units = list.flatMap((p) => p.steps).filter((x): x is TreeUnit => x.type === "unit");
   const allItems = units.flatMap((u) => u.items);
+  for (const p of list) {
+    const own = isLaned(p.track) && p.title !== GRAND_PART ? laneNext.get(`${p.track}:${p.title}`) : undefined;
+    const underway = own && own.kind !== "finished" && (p.done > 0 || p.steps.some((x) => x.type === "test" && x.score !== null));
+    if (p.current) p.next = nextView(own ?? nexts[p.track], units, s, today);
+    else if (underway) p.next = nextView(own, units, s, today);
+  }
 
   // Must-solve PYQs, each counted once however many patterns cite it.
   const toSolve = new Set<string>();

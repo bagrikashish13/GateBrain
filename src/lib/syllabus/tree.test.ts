@@ -198,6 +198,32 @@ hours: 3
   });
 });
 
+describe("main block subjects as lanes", () => {
+  // Part 1 (P01, P02) and a second subject on the main block: both may be under way at once.
+  const md = `${MD}
+# Part 3 · Data Structures
+
+## D01 · Arrays
+notes: programming-ds/10-arrays
+hours: 1
+
+- D01.1 T What an array is.
+- D01.2 T Its address.
+`;
+  const seq: Sequence = { ...SEQ, steps: [...SEQ.steps, { unit: "D01", by: "2026-11-05" }, { test: "d1", kind: "unit", covers: ["D01"], by: "2026-11-06" }] };
+  const s = state({ catalog: buildCatalog(parseSyllabus("x.md", md, [])), sequence: seq, progress: { done: { "P01.1": "2026-11-01", "D01.1": "2026-11-02" } } });
+
+  it("shows each subject under way with its own next item, the latest one current", () => {
+    const t = buildTree(s, "2026-11-02");
+    const part = (title: string) => t.parts.find((p) => p.title === title)!;
+    expect(part("Data Structures")).toMatchObject({ current: true, next: { kind: "teach", item: { id: "D01.2" } } });
+    expect(part("Programming in C")).toMatchObject({ current: false, next: { kind: "teach", item: { id: "P01.2" } } });
+    expect(t.tracks[0].next).toMatchObject({ kind: "teach", item: { id: "D01.2" } });
+    const items = t.parts.flatMap((p) => p.steps).filter((x): x is TreeUnit => x.type === "unit").flatMap((u) => u.items);
+    expect(items.filter((i) => i.state === "next").map((i) => i.id)).toEqual(["P01.2", "D01.2"]);
+  });
+});
+
 describe("the real brain/syllabus", () => {
   it("builds a tree with no gaps", () => {
     const { state: real } = loadSyllabus("brain");

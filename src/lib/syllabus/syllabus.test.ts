@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseTest, type Test } from "@/lib/tests/format";
 import type { Result } from "@/lib/tests/result";
 import { loadSyllabus } from "./load";
-import { auditTest, buildCatalog, checkDone, daysBehind, drill, missedItems, nextStep, parseSyllabus, planTest, validate, type Attempted, type Blueprint, type Pyq, type Sequence, type State } from "./syllabus";
+import { auditTest, buildCatalog, checkDone, currentLane, daysBehind, drill, lanesOf, missedItems, nextStep, parseSyllabus, planTest, validate, type Attempted, type Blueprint, type Pyq, type Sequence, type State } from "./syllabus";
 
 const MD = `# Part
 
@@ -328,6 +328,74 @@ hours: 1
     expect(validate(cat, PYQS, dated, { done: {} }).join("\n")).toContain('the OS track has no dates; remove "by"');
     const undated: Sequence = { ...seq, steps: seq.steps.map((st, i) => (i === 0 ? { ...st, by: undefined } : st)) };
     expect(validate(cat, PYQS, undated, { done: {} }).join("\n")).toContain('D01: needs a target date ("by")');
+  });
+});
+
+describe("main block subjects as lanes", () => {
+  // Two subjects on the main block, each with its own unit test, and a sectional spanning both.
+  const md = `# Part 1 · Arrays part
+
+## D01 · Arrays
+notes: programming-ds/10-arrays
+hours: 2
+
+- D01.1 T What an array is.
+- D01.2 Q Address of an element. PYQ: 2020-1, 2002-2
+
+# Part 2 · Stacks part
+
+## D02 · Stacks
+notes: programming-ds/11-stacks
+hours: 1
+
+- D02.1 T Push and pop.
+- D02.2 L Old stuff. PYQ: 1990-1, 1989-1
+`;
+  const cat = buildCatalog(parseSyllabus("x.md", md, []));
+  const seq: Sequence = {
+    blueprints: { unit: UNIT },
+    steps: [
+      { unit: "D01", by: "2026-11-01" },
+      { test: "t1", kind: "unit", covers: ["D01"], by: "2026-11-02" },
+      { unit: "D02", by: "2026-11-03" },
+      { test: "t2", kind: "unit", covers: ["D02"], by: "2026-11-04" },
+      { test: "s1", kind: "unit", covers: ["D01", "D02"], by: "2026-11-05" },
+    ],
+  };
+  const laned = (over: Partial<State> = {}) => state({ catalog: cat, sequence: seq, ...over });
+  const passed: Attempted = { test: parsed(TEST()), first: result(3, ["correct", "correct"]) };
+
+  it("lets any subject start, strict inside", () => {
+    expect(lanesOf(laned(), "main")).toEqual(["Arrays part", "Stacks part"]);
+    expect(checkDone(laned(), ["D02.1"])).toBeNull();
+    expect(checkDone(laned(), ["D02.2"])).toContain("the next item is D02.1");
+    const n = nextStep(laned(), "main", "Stacks part");
+    expect(n.kind === "teach" && n.item.id).toBe("D02.1");
+  });
+
+  it("holds a subject only by its own tests", () => {
+    const done = { ...allD01 };
+    expect(nextStep(laned({ progress: { done } }), "main", "Arrays part").kind).toBe("write-test");
+    expect(checkDone(laned({ progress: { done } }), ["D02.1"])).toBeNull();
+  });
+
+  it("follows the subject of the latest tick, else the first unfinished one", () => {
+    expect(currentLane(laned(), "main")).toBe("Arrays part");
+    expect(currentLane(laned({ progress: { done: { "D02.1": "2026-11-03" } } }), "main")).toBe("Stacks part");
+    const m = nextStep(laned({ progress: { done: { "D02.1": "2026-11-03" } } }));
+    expect(m.kind === "teach" && m.item.id).toBe("D02.2");
+  });
+
+  it("brings a test spanning subjects due only once all of them are taught", () => {
+    const tests = new Map([["t1", passed], ["t2", passed]]);
+    expect(nextStep(laned({ progress: { done: allD01 }, tests: new Map([["t1", passed]]) }), "main", "Arrays part").kind).toBe("finished");
+    const all = { ...allD01, "D02.1": "d", "D02.2": "d" };
+    expect(nextStep(laned({ progress: { done: all }, tests }), "main", "Arrays part")).toMatchObject({ kind: "write-test", id: "s1" });
+  });
+
+  it("lets a test lean on another subject only once that one is finished", () => {
+    expect(planTest(laned(), "t2")?.earlier).toEqual([]);
+    expect(planTest(laned({ progress: { done: allD01 } }), "t2")?.earlier).toEqual(["D01"]);
   });
 });
 

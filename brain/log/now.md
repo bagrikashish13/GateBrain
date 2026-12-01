@@ -1,10 +1,10 @@
 # Now
 
-Updated Fri 27 Nov 2026.
+Updated Tue 1 Dec 2026.
 
 - Exam planned for Sat 6 Feb. Main block ends 11 Jan; mock block 12 Jan–1 Feb.
 - Everything runs from `brain/syllabus/` (`npm run syllabus`):
-  - Main block: next is X01.6 (X01 · Asymptotic notation).
+  - Main block: any subject, any order, each strict inside (her rule, 1 Dec). On Complexity, next X01.6; `-- next ds|algo|dl|coa|cn` to switch.
   - 2nd block: GA next is GA01.3 (Numbers); CD next is CD02.1 (Grammars); DBMS next is DB03.1 (Relational algebra operators).
   - Anytime (only when she asks): OS, TOC, Verbal. Last: Maths.
 - Daily mock: OS + TOC + finished subjects.

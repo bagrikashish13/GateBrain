@@ -1,5 +1,6 @@
 // Tracks run side by side, each in its own strict order with its own tests:
-// - the main block (C, Complexity, DS, Algorithms, then Digital Logic, COA, Networks);
+// - the main block (C, Complexity, DS, Algorithms, then Digital Logic, COA, Networks), whose subjects are lanes:
+//   any of them may be studied at any time, each in its own strict order and held only by its own tests;
 // - the 2nd block: Aptitude (quant, analytical, spatial), Compiler Design and DBMS, all three every day;
 // - Anytime: OS, TOC and Verbal Aptitude, practised whenever the student likes (no dates, never in the plan);
 // - Last: Maths, the lowest priority, taken up only once the 2nd block is done (no dates; it may be dropped).
@@ -31,3 +32,18 @@ export const isLater = (t: Track): boolean => LATER.includes(t);
 /** No target dates: Anytime and Last. */
 export const isUndated = (t: Track): boolean => isAnytime(t) || isLater(t);
 export const trackOf = (s: { track?: Track }): Track => s.track ?? "main";
+
+/** Tracks whose subjects (syllabus parts) are lanes: free to pick, each strict inside. */
+export const LANED: Track[] = ["main"];
+export const isLaned = (t: Track): boolean => LANED.includes(t);
+/** Short names for the main block's lanes (npm run syllabus -- next ds). A part not listed gets a slug of its title. */
+const LANE_KEY: Record<string, string> = {
+  "Programming in C": "c",
+  "Complexity and searching": "cx",
+  "Data Structures": "ds",
+  Algorithms: "algo",
+  "Digital Logic": "dl",
+  "Computer Organization and Architecture": "coa",
+  "Computer Networks": "cn",
+};
+export const laneKey = (part: string): string => LANE_KEY[part] ?? (part.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "part");

@@ -2,9 +2,9 @@ import { slugOf } from "@/lib/brain/names";
 import type { Test } from "@/lib/tests/format";
 import type { Result } from "@/lib/tests/result";
 import { compileConcepts, conceptsIn, orderErrors, teachingOrder, type Concept } from "./order";
-import { isUndated, trackOf, TRACK_NAME, TRACKS, type Track } from "./tracks";
+import { isLaned, isUndated, trackOf, TRACK_NAME, TRACKS, type Track } from "./tracks";
 
-export { ANYTIME, ANYTIME_NAME, isAnytime, isLater, isUndated, LATER, LATER_NAME, SECOND_BLOCK, SECOND_BLOCK_NAME, trackOf, TRACK_NAME, TRACKS, type Track } from "./tracks";
+export { ANYTIME, ANYTIME_NAME, isAnytime, isLaned, isLater, isUndated, laneKey, LATER, LATER_NAME, SECOND_BLOCK, SECOND_BLOCK_NAME, trackOf, TRACK_NAME, TRACKS, type Track } from "./tracks";
 
 // The C + Data Structures + Algorithms syllabus in brain/syllabus/ (pure: no fs). The Markdown files say
 // what to teach and in which order, sequence.json where the tests fall, progress.json what is done, and
@@ -64,6 +64,18 @@ export const topicOf = (u: Unit) => slugOf(u.notes.split("/")[1] ?? "");
 export function trackOfUnit(sequence: Sequence, unit: string): Track {
   const step = sequence.steps.find((s) => isUnitStep(s) && s.unit === unit);
   return step ? trackOf(step) : "main";
+}
+
+/** A unit's lane: its syllabus part (the subject). On a laned track (the main block) each lane goes its own way. */
+export const laneOfUnit = (catalog: Catalog, unit: string): string => catalog.units.get(unit)?.part ?? "";
+/** The lanes a step belongs to: a unit's own; a test's, every lane it covers (a sectional or grand test can span several). */
+export function lanesOfStep(catalog: Catalog, step: Step): string[] {
+  return isUnitStep(step) ? [laneOfUnit(catalog, step.unit)] : [...new Set(step.covers.map((u) => laneOfUnit(catalog, u)))];
+}
+/** The lanes of a track in syllabus order; a track without lanes has one, null (the whole track). */
+export function lanesOf(s: { catalog: Catalog; sequence: Sequence }, track: Track): (string | null)[] {
+  if (!isLaned(track)) return [null];
+  return [...new Set(s.sequence.steps.filter((st) => isUnitStep(st) && trackOf(st) === track).map((st) => laneOfUnit(s.catalog, (st as UnitStep).unit)))];
 }
 
 const PART_HEAD = /^#\s+Part\s+\d+\s+·\s+(.+?)\s*$/;
@@ -279,10 +291,26 @@ export type Next =
   | { kind: "reteach"; step: TestStep; id: string; missed: string[]; retest: string; score: number; pass: number }
   | { kind: "finished" };
 
-/** The next thing to do on one track (the main block unless asked). Each track is held by its own tests only. */
-export function nextStep(s: State, track: Track = "main"): Next {
+/**
+ * The next thing to do on one track (the main block unless asked). Each track is held by its own tests only. On a
+ * laned track (the main block) each subject is a lane of its own, held only by its own tests: pass the lane for
+ * that subject's next step, or leave it out for the lane she is on now (currentLane).
+ */
+export function nextStep(s: State, track: Track = "main", lane?: string | null): Next {
+  if (isLaned(track) && lane == null) {
+    const now = currentLane(s, track);
+    if (now === null) return { kind: "finished" };
+    lane = now;
+  }
+  const pendingIn = (unit: string) => (s.catalog.units.get(unit)?.items ?? []).some((i) => !s.progress.done[i.id]);
   for (const step of s.sequence.steps) {
     if (trackOf(step) !== track) continue;
+    if (lane != null) {
+      const lanes = lanesOfStep(s.catalog, step);
+      if (!lanes.includes(lane)) continue;
+      // A test spanning several subjects falls due once all of them are taught up to it.
+      if (lanes.length > 1 && !isUnitStep(step) && step.covers.some(pendingIn)) continue;
+    }
     if (isUnitStep(step)) {
       const unit = s.catalog.units.get(step.unit);
       if (!unit) continue;
@@ -305,6 +333,34 @@ export function nextStep(s: State, track: Track = "main"): Next {
   return { kind: "finished" };
 }
 
+/**
+ * The lane she is on now on a laned track: the subject of her latest tick, unless that subject is finished; else
+ * the first unfinished subject in syllabus order. Null when the track has no lanes at all.
+ */
+export function currentLane(s: State, track: Track): string | null {
+  const lanes = lanesOf(s, track).filter((l): l is string => l !== null);
+  if (!lanes.length) return null;
+  const open = lanes.filter((l) => nextStep(s, track, l).kind !== "finished");
+  if (!open.length) return lanes[0];
+  let latest: { lane: string; day: string; at: number } | null = null;
+  let at = 0;
+  for (const step of s.sequence.steps) {
+    if (!isUnitStep(step) || trackOf(step) !== track) continue;
+    const unit = s.catalog.units.get(step.unit);
+    for (const item of unit?.items ?? []) {
+      at++;
+      const day = s.progress.done[item.id];
+      if (day && (!latest || day >= latest.day)) latest = { lane: unit!.part, day, at };
+    }
+  }
+  return latest && open.includes(latest.lane) ? latest.lane : open[0];
+}
+
+/** Every lane of a track with its next step (one entry, lane null, for a track without lanes). */
+export function laneSteps(s: State, track: Track): { lane: string | null; next: Next }[] {
+  return lanesOf(s, track).map((lane) => ({ lane, next: nextStep(s, track, lane) }));
+}
+
 function testGate(s: State, step: TestStep, id: string, retest: boolean): Next | null {
   const a = attempted(s, id);
   if (!a.test) return { kind: "write-test", step, id, retest };
@@ -320,7 +376,8 @@ export function checkDone(s: State, ids: string[]): string | null {
     const item = s.catalog.items.get(id);
     if (!item) return `Unknown item ${id}.`;
     if (done[id]) continue;
-    const next = nextStep({ ...s, progress: { done } }, trackOfUnit(s.sequence, item.unit));
+    const track = trackOfUnit(s.sequence, item.unit);
+    const next = nextStep({ ...s, progress: { done } }, track, isLaned(track) ? laneOfUnit(s.catalog, item.unit) : null);
     if (next.kind !== "teach") return `Not yet. First: ${describeHold(next)}.`;
     if (next.item.id !== id) return `Out of order: the next item is ${next.item.id}. Teach that first; items are never skipped.`;
     done[id] = "x";
@@ -367,7 +424,11 @@ export function planTest(s: State, id: string): TestPlan | null {
   const blueprint = s.sequence.blueprints[id === base ? step.kind : step.kind.startsWith("ga-") ? "ga-unit" : "unit"];
   if (!blueprint) return null;
   const track = trackOf(step);
-  const before = s.sequence.steps.slice(0, index).flatMap((st) => (isUnitStep(st) && trackOf(st) === track ? [st.unit] : []));
+  // On a laned track, earlier units are the test's own subjects' and any other subject already finished.
+  const lanes = new Set(lanesOfStep(s.catalog, step));
+  const taught = (u: string) => (s.catalog.units.get(u)?.items ?? []).every((i) => s.progress.done[i.id]);
+  const inScope = (u: string) => !isLaned(track) || lanes.has(laneOfUnit(s.catalog, u)) || taught(u);
+  const before = s.sequence.steps.slice(0, index).flatMap((st) => (isUnitStep(st) && trackOf(st) === track && inScope(st.unit) ? [st.unit] : []));
   const mine = new Set(before);
   const history = itemHistory(s);
   const carry = [...history.entries()]
@@ -450,7 +511,7 @@ export function auditTest(s: State, id: string, test: Test): { errors: string[];
       const text = [x.text, ...x.options.map((o) => o.text)].join("\n");
       for (const c of conceptsIn(text, compiled)) {
         const t = teacher.get(c);
-        if (t && !known.has(t.unit) && trackOfUnit(s.sequence, t.unit) === track) errors.push(`Q${x.n} uses ${nameOf.get(c)}, taught at ${t.id}, which comes after this test.`);
+        if (t && !known.has(t.unit) && !s.progress.done[t.id] && trackOfUnit(s.sequence, t.unit) === track) errors.push(`Q${x.n} uses ${nameOf.get(c)}, taught at ${t.id}, which comes after this test.`);
       }
     }
   }

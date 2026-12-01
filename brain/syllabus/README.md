@@ -15,12 +15,12 @@ Do exactly what it prints. It knows what has been taught, what comes next, what 
 
 **Eight tracks run side by side**, each in its own strict order with its own tests (`track` in `sequence.json`):
 
-- **Main block (4–5h a day):** C, Complexity, Data Structures, Algorithms, then Digital Logic, COA, Computer Networks (Parts 1–4, 6, 7, 8).
+- **Main block (4–5h a day):** C, Complexity, Data Structures, Algorithms, then Digital Logic, COA, Computer Networks (Parts 1–4, 6, 7, 8). **Any of these subjects can be studied at any time, in any order (her rule, 1 Dec 2026)**: each is a lane of its own, strictly in order inside, held only by its own tests. `npm run syllabus` shows the one she is on (the subject of her latest tick) in full and the others in a line; stay on it unless she asks for another (`-- next c`, `cx`, `ds`, `algo`, `dl`, `coa`, `cn`). A test spanning subjects (a sectional, a grand test) falls due once all of them are taught. When an item needs an idea from a subject she hasn't done yet, the step prints NEEDS: teach just enough of it first, from zero, without ticking it there.
 - **2nd block, every day, all three side by side:** Aptitude (`ga`, Part 14: quantitative, analytical, spatial; 30 days, 20 Nov to 19 Dec, about 1.5h a day), Compiler Design (`cd`, Part 5) and DBMS (`dbms`, Part 12), about 0.6h and 0.8h a day until 19 Dec, then 1.1h and 1.4h, so both end by 2 Jan, a week before the mocks. All three were rebuilt from zero on 19 Nov 2026: nothing is assumed known.
 - **Anytime (no dates):** Operating Systems, Theory of Computation (Parts 11, 13) and Verbal Aptitude (Part 15), one track each, practised only when she asks.
 - **Last, if time allows (no dates):** Maths (Parts 9 and 10, interleaved in one order), the lowest priority: started only once the 2nd block is done, and it may be dropped.
 
-`npm run syllabus` prints the next step of every dated track and one line per untimed track; `npm run syllabus -- next ga` (or `cd`, `dbms`, `main`) one dated track, `-- next os` (or `toc`, `verbal`, `maths`) one untimed one. A test due on one track never holds another. The order check works within a track (a parse tree's "leaf" in Compiler Design is not the Data Structures tree).
+`npm run syllabus` prints the next step of every dated track and one line per untimed track; `npm run syllabus -- next ga` (or `cd`, `dbms`, `main`) one dated track, `-- next os` (or `toc`, `verbal`, `maths`) one untimed one. A test due on one track (or one main block subject) never holds another. The order check works within a track (a parse tree's "leaf" in Compiler Design is not the Data Structures tree).
 
 | Command | What it does |
 |---|---|

@@ -16,10 +16,15 @@ import { compileConcepts, orderCoverage, teachingOrder, usesOf } from "../src/li
 import {
   auditTest,
   checkDone,
+  currentLane,
   daysBehind,
   drill,
   isAnytime,
+  isLaned,
   isLater,
+  laneKey,
+  laneOfUnit,
+  laneSteps,
   isUndated,
   LATER_NAME,
   SECOND_BLOCK,
@@ -50,9 +55,11 @@ const today = dayKey(new Date());
 
 const HELP = `npm run syllabus -- <command>
 
-  next [track]          the exact next step on every dated track (the default), or on one track:
+  next [track|subject]  the exact next step on every dated track (the default), or on one track:
                         main; the 2nd block's ga, cd, dbms; the untimed os, toc, verbal (Anytime,
-                        only when she asks); maths (Last, only once the 2nd block is done)
+                        only when she asks); maths (Last, only once the 2nd block is done).
+                        The main block's subjects can be taken in any order, each strictly in its own:
+                        c, cx, ds, algo, dl, coa, cn
   done <item> [item…]   tick items, after the student answered their check correctly. Commits and pushes
   unit <unit>           one whole unit with what is done, like D07
   status                every unit and test, and pace against the target dates
@@ -79,26 +86,40 @@ function pace(by: string | null): string {
 
 const conceptName = (id: string) => state.concepts?.find((c) => c.id === id)?.name ?? id;
 
-/** What the student already has for this item, and what must stay out of every example and question. */
+/**
+ * What the student already has for this item, what it needs from a subject she hasn't reached (the main block's
+ * subjects can be taken in any order), and what must stay out of every example and question: whatever isn't ticked.
+ */
 function printOrder(item: Item): void {
   const compiled = compileConcepts(state.concepts ?? []);
   const order = teachingOrder(state.catalog, state.sequence);
   const { teacher, position } = order;
-  const here = position.get(item.id) ?? 0;
+  const done = state.progress.done;
   const mine = (t: Item) => order.track.get(t.id) === order.track.get(item.id);
-  const uses = usesOf(item, state.pyqs, compiled).filter((c) => !item.teaches.includes(c));
-  const before = uses
-    .map((c) => ({ c, t: teacher.get(c) }))
-    .filter(({ t }) => t && mine(t))
-    .sort((a, b) => position.get(b.t!.id)! - position.get(a.t!.id)!)
+  const partOf = (t: Item) => state.catalog.units.get(t.unit)?.part ?? "";
+  const part = partOf(item);
+  const uses = new Set(usesOf(item, state.pyqs, compiled).filter((c) => !item.teaches.includes(c)));
+  const needed = [...uses].map((c) => ({ c, t: teacher.get(c) })).filter((x): x is { c: string; t: Item } => !!x.t && mine(x.t));
+  const before = needed
+    .filter(({ t }) => done[t.id])
+    .sort((a, b) => position.get(b.t.id)! - position.get(a.t.id)!)
     .slice(0, 8);
-  if (before.length) console.log(`\nBuilds on: ${before.map(({ c, t }) => `${conceptName(c)} (${t!.id})`).join(", ")}. If the student wobbles on one, go back to that item first.`);
-  const part = state.catalog.units.get(item.unit)?.part;
-  const later = [...teacher.entries()].filter(([c, t]) => mine(t) && position.get(t.id)! > here && !item.teaches.includes(c));
-  const samePart = later.filter(([, t]) => state.catalog.units.get(t.unit)?.part === part).map(([c]) => conceptName(c));
-  const laterParts = [...new Set(later.map(([, t]) => state.catalog.units.get(t.unit)?.part).filter((x) => x && x !== part))];
-  if (samePart.length || laterParts.length) {
-    console.log(`\nNOT TAUGHT YET. Never use these in an explanation, an example or a question, even in passing: ${[...samePart, ...laterParts.map((x) => `anything from ${x}`)].join(", ")}.`);
+  if (before.length) console.log(`
+Builds on: ${before.map(({ c, t }) => `${conceptName(c)} (${t.id})`).join(", ")}. If the student wobbles on one, go back to that item first.`);
+  const missing = needed.filter(({ t }) => !done[t.id] && partOf(t) !== part).sort((a, b) => position.get(a.t.id)! - position.get(b.t.id)!);
+  if (missing.length) {
+    console.log(`
+NEEDS, FROM A SUBJECT NOT DONE YET: ${missing.map(({ c, t }) => `${conceptName(c)} (${t.id}, ${partOf(t)})`).join(", ")}. Before this item, teach just enough of each, from zero, in steps (or switch to that subject first if she prefers). Don't tick those items: they are ticked in their own subject.`);
+  }
+  const untaught = [...teacher.entries()].filter(([c, t]) => mine(t) && !done[t.id] && t.id !== item.id && !uses.has(c));
+  const samePart = untaught.filter(([, t]) => partOf(t) === part).map(([c]) => conceptName(c));
+  const otherParts = new Map<string, string[]>();
+  for (const [c, t] of untaught) if (partOf(t) !== part) otherParts.set(partOf(t), [...(otherParts.get(partOf(t)) ?? []), conceptName(c)]);
+  const started = (p: string) => [...state.catalog.units.values()].some((u) => u.part === p && u.items.some((i) => done[i.id]));
+  const others = [...otherParts].flatMap(([p, names]) => (started(p) ? names : [`anything from ${p}`]));
+  if (samePart.length || others.length) {
+    console.log(`
+NOT TAUGHT YET. Never use these in an explanation, an example or a question, even in passing: ${[...samePart, ...others].join(", ")}.`);
   }
 }
 
@@ -187,6 +208,22 @@ Then show the student the tick lines it prints.`);
 }
 
 /**
+ * A laned track (the main block): the subject she is on, in full, then every other subject in a line. She may
+ * switch to any of them whenever she likes; inside each the order stays strict.
+ */
+function printLanes(t: Track): void {
+  const current = currentLane(state, t);
+  const lanes = laneSteps(state, t);
+  console.log(`════ ${TRACK_NAME[t].toUpperCase()}${current ? ` · ${current.toUpperCase()}` : ""} ════`);
+  printNext(nextStep(state, t, current));
+  const others = lanes.filter((l) => l.lane !== current && l.lane !== null);
+  if (!others.length) return;
+  console.log(`\nOther subjects of the ${TRACK_NAME[t].toLowerCase()}: she may take any of them, any day; inside each the order is strict. Stay on the one above unless she asks for another.`);
+  for (const l of others) console.log(`  ${laneKey(l.lane!).padEnd(5)} ${l.lane}: ${oneLine(l.next)}.`);
+  console.log(`Full next step for one: npm run syllabus -- next ${others.map((l) => laneKey(l.lane!)).join(" | ")}`);
+}
+
+/**
  * The next step on each dated track (the main block, then the 2nd block's three subjects: all of them every
  * day), then one line for each untimed track: those are practised only when the student asks (Anytime) or
  * once the 2nd block is done (Last), so they never crowd the day.
@@ -196,8 +233,12 @@ function printBoth(): void {
   const dated = tracks.filter((t) => !isUndated(t));
   for (const [i, t] of dated.entries()) {
     const block = SECOND_BLOCK.includes(t) ? `${SECOND_BLOCK_NAME.toUpperCase()} · ` : "";
-    console.log(`${i ? "\n" : ""}════ ${block}${TRACK_NAME[t].toUpperCase()} ════`);
-    printNext(nextStep(state, t));
+    if (i) console.log();
+    if (isLaned(t)) printLanes(t);
+    else {
+      console.log(`════ ${block}${TRACK_NAME[t].toUpperCase()} ════`);
+      printNext(nextStep(state, t));
+    }
   }
   const anytime = tracks.filter(isAnytime);
   if (anytime.length) {
@@ -268,6 +309,13 @@ function pushProgress(ids: string[]): void {
   }
 }
 
+/** The next step in the lane (or track) an item is taught on. */
+function nextStepOfItem(id: string): Next {
+  const unit = state.catalog.items.get(id)!.unit;
+  const track = trackOfUnit(state.sequence, unit);
+  return nextStep(state, track, isLaned(track) ? laneOfUnit(state.catalog, unit) : null);
+}
+
 function markDone(ids: string[]): void {
   if (!ids.length) return fail("Which items? npm run syllabus -- done P07.3");
   const refuse = checkDone(state, ids);
@@ -279,7 +327,7 @@ function markDone(ids: string[]): void {
   printTicks(ids, done);
   pushProgress(ids);
   state.progress = { done, seen };
-  printNext(nextStep(state, trackOfUnit(state.sequence, state.catalog.items.get(ids.at(-1)!)!.unit)));
+  printNext(nextStepOfItem(ids.at(-1)!));
 }
 
 function showUnit(id: string | undefined): void {
@@ -449,11 +497,18 @@ Link: ${p.url ?? "none, search the title"}`);
 
 const [command = "next", ...args] = process.argv.slice(2);
 switch (command) {
-  case "next":
-    if (args[0] && !TRACKS.includes(args[0] as Track)) fail(`Which track? ${TRACKS.join(", ")}`);
-    if (args[0]) printNext(nextStep(state, args[0] as Track));
+  case "next": {
+    const key = args[0]?.toLowerCase();
+    const lane = key ? TRACKS.filter(isLaned).flatMap((t) => laneSteps(state, t).filter((l) => l.lane !== null && laneKey(l.lane) === key)).at(0) : undefined;
+    if (lane) printNext(lane.next);
+    else if (key && !TRACKS.includes(key as Track)) {
+      const subjects = TRACKS.filter(isLaned).flatMap((t) => laneSteps(state, t).flatMap((l) => (l.lane ? [laneKey(l.lane)] : [])));
+      fail(`Which track or subject? ${TRACKS.join(", ")}; main block subjects: ${subjects.join(", ")}`);
+    } else if (key && isLaned(key as Track)) printLanes(key as Track);
+    else if (key) printNext(nextStep(state, key as Track));
     else printBoth();
     break;
+  }
   case "done":
     markDone(args);
     break;

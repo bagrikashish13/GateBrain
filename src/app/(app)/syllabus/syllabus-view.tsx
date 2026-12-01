@@ -164,7 +164,6 @@ export function SyllabusView({ tree, colours }: { tree: SyllabusTree; colours: R
   const togglePart = useCallback((id: string) => toggleIn(setOpenParts, id), []);
   const toggleUnit = useCallback((id: string) => toggleIn(setOpenUnits, id), []);
   const groups = useMemo(() => groupsOf(tree), [tree]);
-  const trackOfPart = (p: TreePart) => tree.tracks.find((t) => t.track === p.track)!;
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,430px)_minmax(0,1fr)] lg:items-start lg:gap-x-12">
@@ -250,14 +249,13 @@ export function SyllabusView({ tree, colours }: { tree: SyllabusTree; colours: R
               {tree.parts
                 .filter((p) => g.tracks.some((t) => t.track === p.track))
                 .map((p) => {
-                  const t = trackOfPart(p);
                   return (
                     <PartRow
                       key={partKey(p)}
                       part={p}
                       colour={p.subject ? (colours[p.subject] ?? null) : null}
-                      now={p.current ? nowLine(t.next) : null}
-                      late={p.current && t.next.kind === "teach" ? t.next.late : 0}
+                      now={p.next ? nowLine(p.next) : null}
+                      late={p.next?.kind === "teach" ? p.next.late : 0}
                       open={openParts.has(partKey(p))}
                       onToggle={togglePart}
                       openUnits={openUnits}
