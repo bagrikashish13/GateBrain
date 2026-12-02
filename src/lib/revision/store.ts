@@ -9,13 +9,14 @@ import { daysToExam, getSettings } from "@/lib/settings";
 import { listResults } from "@/lib/tests/store";
 import { topicStats, weakTopics } from "@/lib/tests/topics";
 import { addDayKey, dayKey, daysBetween } from "@/lib/time";
-import { planNew } from "./plan";
+import { parseHolds, planNew } from "./plan";
 import { isRevisionState, maxGap, recallOf, review, type Rating4, type RevisionState } from "./schedule";
 
 // Revision state: brain/_state/revision/<note path>.json, one per note, written by the app (committed
 // and pushed). Every note is tracked from the day it was added: its first revision is the next day.
 // New notes come in at most `newPerDay` a day; due notes are never capped. Notes added before
 // settings.revisionStart count as added that day. Notes in topics his mocks show as weak go first.
+// brain/revision-hold.json can push a new note's first day later, to spread a backlog (parseHolds).
 
 export type RevisionItem = {
   note: NoteRef;
@@ -90,6 +91,7 @@ export async function todayRevision(now = new Date()): Promise<TodayRevision> {
   const added = await noteAddedDays();
   const weak = weakKeys();
   const settings = getSettings();
+  const holds = parseHolds(readBrainText("revision-hold.json"));
 
   const items: RevisionItem[] = notes.map((note) => {
     const state = states.get(note.id) ?? null;
@@ -97,6 +99,8 @@ export async function todayRevision(now = new Date()): Promise<TodayRevision> {
     if (settings.revisionStart && addedDay < settings.revisionStart) addedDay = settings.revisionStart;
     let dueDay = state ? dayKey(new Date(state.card.due)) : addDayKey(addedDay, 1);
     if (settings.revisionStart && dueDay < settings.revisionStart) dueDay = addDayKey(settings.revisionStart, 1);
+    const hold = holds.get(note.id.replace(/\.md$/i, ""));
+    if (!state && hold && hold > dueDay) dueDay = hold;
     const k = noteKey(note);
     return {
       note,

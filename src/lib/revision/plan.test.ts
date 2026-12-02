@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planNew } from "./plan";
+import { parseHolds, planNew } from "./plan";
 
 const notes = (n: number, from: string) => Array.from({ length: n }, (_, i) => ({ id: `n${i + 1}`, from }));
 
@@ -27,5 +27,15 @@ describe("new notes plan", () => {
     const p = planNew([{ id: "late", from: "2026-10-30" }, { id: "soon", from: "2026-10-23" }], "2026-10-22", 6, 6);
     expect(p.get("soon")).toBe("2026-10-23");
     expect(p.get("late")).toBe("2026-10-30");
+  });
+});
+
+describe("parseHolds", () => {
+  it("reads note → day, without .md, and ignores anything broken", () => {
+    const h = parseHolds(JSON.stringify({ "c/01-x/a.md": "2026-12-10", "c/01-x/b": "2026-12-12", bad: "soon", worse: 3 }));
+    expect([...h]).toEqual([["c/01-x/a", "2026-12-10"], ["c/01-x/b", "2026-12-12"]]);
+    expect(parseHolds(null).size).toBe(0);
+    expect(parseHolds("{oops").size).toBe(0);
+    expect(parseHolds("[]").size).toBe(0);
   });
 });

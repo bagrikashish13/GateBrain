@@ -7,6 +7,10 @@ The exact file formats, moved out of AGENTS.md so that file stays under the 24,0
 - `settings.json`: `{ "examDate": "YYYY-MM-DD" | null, "newPerDay": 1–50, "theme": "mint" | "pink",
   "revisionStart": "YYYY-MM-DD" | null }`. `revisionStart`: notes added before that day count as added on it
   (a fresh start; set 2026-10-22, his ask).
+- `revision-hold.json`: `{ "<note path, no .md>": "YYYY-MM-DD" }`, the earliest day a **new** (never revised)
+  note first comes up. Used to spread a revision backlog (her ask, 2 Dec 2026: 16 piled-up notes spread over
+  30 days, about one a day). Revised notes were spread by moving only `card.due` in their state file. Once a note
+  is revised, FSRS decides and its hold no longer applies.
 
 Subject keys (`brain/subjects.json`): `os`, `dbms`, `toc`, `compiler-design`, `algorithms`, `programming-ds`,
 `coa`, `computer-networks`, `digital-logic`, `discrete-maths`, `engineering-maths`, `general-aptitude`.

@@ -29,3 +29,21 @@ export function planNew(fresh: { id: string; from: string }[], today: string, pe
   }
   return out;
 }
+
+/**
+ * brain/revision-hold.json: `{ "<note path, no .md>": "YYYY-MM-DD" }`, the earliest day a new note may first come
+ * up, to spread a backlog of new notes. It only moves new notes: once a note is revised, FSRS decides. Bad
+ * entries are ignored.
+ */
+export function parseHolds(raw: string | null): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!raw) return out;
+  try {
+    const v: unknown = JSON.parse(raw);
+    if (!v || typeof v !== "object" || Array.isArray(v)) return out;
+    for (const [k, day] of Object.entries(v)) if (typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)) out.set(k.replace(/\.md$/i, ""), day);
+  } catch {
+    // a broken file holds nothing
+  }
+  return out;
+}

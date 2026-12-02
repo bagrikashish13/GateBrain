@@ -1,0 +1,11 @@
+{
+  "compiler-design/01-lexical-analysis/phases-and-lexical-analysis": "2026-12-16",
+  "dbms/02-relational-algebra-calculus/keys-and-referential-integrity": "2026-12-26",
+  "dbms/02-relational-algebra-calculus/relational-model-foundations": "2026-12-30",
+  "programming-ds/00-types-and-operators/arithmetic-conversions-and-casts": "2026-12-03",
+  "programming-ds/00-types-and-operators/operators-and-precedence": "2026-12-07",
+  "programming-ds/04-strings/strings-and-character-arrays": "2026-12-12",
+  "programming-ds/05-structures-and-memory/dynamic-memory-and-preprocessor": "2026-12-22",
+  "programming-ds/05-structures-and-memory/structures-and-unions": "2026-12-19",
+  "programming-ds/06-program-reasoning/program-reasoning-and-invariants": "2026-12-02"
+}
