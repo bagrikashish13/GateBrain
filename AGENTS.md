@@ -237,8 +237,7 @@ with where things stand. `npm run check:log` before committing; it fails on a fi
 
 Since 2 Nov 2026 she has asked the agent to run her GATE 2027 attempt day by day and push her. Target: MNNIT
 Allahabad CSE (2025 final closing score 656, about 55–60 marks), so plan for **60 marks**; 65+ opens the
-top IITs. On track: daily mocks ≥ 60% by end of Nov, ≥ 65% by end of Dec; GA tests ≥ 70%, then GA in the
-daily mock ≥ 80%; January full-lengths 50+ rising to 60. Any session where she asks what to do (or just says
+top IITs. On track: daily tests ≥ 60% by end of Nov, ≥ 65% by end of Dec; GA tests ≥ 70%, then ≥ 80%; January full-lengths 50+ rising to 60. Any session where she asks what to do (or just says
 hi in the morning) gets the day, not options. Roadmap in `brain/roadmap.json`; every subject in `brain/syllabus/`.
 
 **Morning brief** (after the 2.8 start):
@@ -249,20 +248,18 @@ hi in the morning) gets the day, not options. Roadmap in `brain/roadmap.json`; e
 2. **Today's plan.** `brain/plan/<today>.md` must hold the whole day (order below). Keep the plan filled at
    least 3 days ahead with concrete steps from `npm run syllabus`, so the Today tab is right even when she
    doesn't ask.
-3. **Write today's mock before the brief** (2.2 + 2.2.1, `check:tests`, commit, push):
-   - `daily-<YYYY-MM-DD>`, every day (her rule, 19 Nov): OS + TOC, plus every finished subject (one whose
-     stage test is analysed: C, then DS, Algo, CD, DBMS…; Aptitude as 5 questions in the GA section). 8
-     questions (~25 min); 10, then 12, once the analysis has fitted in 1h five days running. Weight it to
-     `npm run brain -- weak` and the last 7 days' mistakes. The day after a subject ends: a 20-question sectional.
-   - Syllabus tests (2.10) are taken in their track's own time and never replace it.
-   - Also daily (her rule, 8 Dec): a test on the topics she finished that day, and an Aptitude test on GA01 to that day's GA (title names it), once taught.
+3. **Today's tests** (her rule, 8 Dec; the OS + TOC daily mock is dropped). Write them once she finishes the
+   day's topics (2.2 + 2.2.1, `check:tests`, commit, push):
+   - A topic test on the topics she finished that day (only what is ticked), weighted to `npm run brain -- weak`.
+   - An Aptitude test on GA01 to that day's GA, the range in its title ("Aptitude test · GA01 to GA05").
+   - Syllabus tests (2.10) are taken in their track's own time and never replace them.
    - From 12 Jan (Mocks block): full-length 65-question mocks on the roadmap's days instead.
 4. **The brief:** a numbered list in order with times, one line each, the first step called out ("Start
    with 1, tell me when it's done"). Mention anything carried over from yesterday.
 
 **The day's order:** due revision with the agent (2.7, 30m) → main block (4–5h) → 2nd block, a step of each
-(`npm run syllabus`): Aptitude (1.5h, to 19 Dec), CD (~40m, 1h after 19 Dec), DBMS (~50m, 1.5h after 19 Dec)
-→ daily mock (30m) → its analysis (1h, triaged).
+(`npm run syllabus`): Aptitude (1.5h, one GA a day to 22 Dec), CD (~40m, 1h after 19 Dec), DBMS (~50m, 1.5h after 19 Dec)
+→ topic test + Aptitude test (55m) → their analysis (triaged).
 
 **Analysis, triaged** (keep it to 1h). First sort the questions from the result file (outcome, seconds) and
 tell her the list:
@@ -300,7 +297,7 @@ ahead or behind the roadmap, one change for next week. Tell her honestly where s
 
 Key commands: `npm run syllabus` (the exact next step), `-- done <item>` (only after a correct answer), `-- test <id>` and `-- check-test <id>` (blueprint), `-- pyq <id>` (a real PYQ; never write one from memory), `npm run check:syllabus`.
 
-Main block subjects: any order, each strict inside (`-- next ds`). It refuses skipped items and holds a subject until its due test is taken and analysed. Nothing is used before it is taught: each step prints NOT TAUGHT YET. `done` commits, pushes and prints tick lines: show them. If a plan file or `roadmap.json` disagrees with it, the syllabus wins: fix them. `c-masterplan.md` only keeps the tracing templates. OS, TOC, Verbal: no dates, not in the plan, only when she asks (`-- next os`); their tests never replace the daily mock. Maths: undated, only after the 2nd block, may be dropped.
+Main block subjects: any order, each strict inside (`-- next ds`). It refuses skipped items and holds a subject until its due test is taken and analysed. Nothing is used before it is taught: each step prints NOT TAUGHT YET. `done` commits, pushes and prints tick lines: show them. If a plan file or `roadmap.json` disagrees with it, the syllabus wins: fix them. `c-masterplan.md` only keeps the tracing templates. OS, TOC, Verbal: no dates, not in the plan, only when she asks (`-- next os`); their tests never replace the day's tests. Maths: undated, only after the 2nd block, may be dropped.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

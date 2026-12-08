@@ -53,7 +53,7 @@ The student must never meet an idea before its lesson. This is checked, not hope
 
 **When you teach,** the command prints NOT TAUGHT YET at every step. Never use anything on that list in an explanation, an example or a question, not even in passing. Write your own examples with only what the student has. If the student asks about something from the list, answer in a line and say which unit covers it. It also prints "Builds on": if the student wobbles on one of those, go back to that item before continuing.
 
-**When you write a test,** `check-test` fails any question that uses a concept taught after the test. Questions on syllabus subjects in a daily mock follow the same rule: only what is ticked. The exception is OS and TOC: she finished them before the syllabus, so a daily mock may use all of them; the rule binds only their Anytime practice and its tests.
+**When you write a test,** `check-test` fails any question that uses a concept taught after the test. The day's topic test and Aptitude test follow the same rule: only what is ticked.
 
 **OS and TOC also put the heaviest topics first:** memory and virtual memory (2.5 marks a paper), then CPU scheduling (1.6) and synchronization (1.1), after processes; TOC is one chain whose heaviest part (regular languages, 3.2) comes first anyway.
 
@@ -133,7 +133,7 @@ She finished OS and TOC before the syllabus existed and asked to practise them, 
 - **OS and TOC concept lines (T, N) are seen:** one hard check each, GATE level; right means `done`, wrong means teach just that, from her notes in the unit's folder. **Verbal is taught from zero** like any dated track.
 - **PYQ patterns (Q) are the practice:** she solves the listed PYQs herself, one at a time, newest first, before any method is shown. Tick when the last one is right without a hint; if she misses one, teach the gap, then she redoes it.
 - **Order:** the same rule as everywhere. Nothing in an explanation or a question may use what the command lists as NOT TAUGHT YET for that subject.
-- **Tests:** after every few units and a stage test at the end of each subject, like the others. She takes them when she likes and they never replace the daily mock; analyse each the same day it is taken (a mock is never left unanalysed). No new practice in that subject until it is analysed; the other tracks carry on.
+- **Tests:** after every few units and a stage test at the end of each subject, like the others. She takes them when she likes and they never replace the day's tests; analyse each the same day it is taken (a mock is never left unanalysed). No new practice in that subject until it is analysed; the other tracks carry on.
 - **Notes:** a unit's notes go in its `notes:` folder; add what she found hard to the right note.
 
 ## Last: Maths
@@ -155,7 +155,7 @@ A test comes after about every 3–8 hours of new teaching, and **no new teachin
 
 The order is in `sequence.json`. Minutes follow the real paper's 1.8 minutes per mark (GA tests the GA section's pace: 15 marks in 25 minutes). GA questions use `subject: general-aptitude` and `section: General Aptitude`.
 
-**A syllabus test is taken in its own track's time that day and never replaces the daily mock** (OS + TOC + every finished subject, AGENTS.md 2.9). Stage tests and longer take their extra time from that track's block. Its analysis is the same day, triaged as 2.9 says.
+**A syllabus test is taken in its own track's time that day and never replaces the day's tests** (topic test + Aptitude test, AGENTS.md 2.9). Stage tests and longer take their extra time from that track's block. Its analysis is the same day, triaged as 2.9 says.
 
 ### Writing a test
 

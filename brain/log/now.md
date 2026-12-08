@@ -6,7 +6,7 @@ Updated Tue 8 Dec 2026.
 - Analysing `os-c-mock-01` (6.67/16): OS Q4 done (`[[bankers-algorithm]]` created); **OS Q5 next**, then C Q6, Q9, Q10.
 - `pyq-c-functions` in Tests tab, unattempted. `os-mock-01..08` deleted (her ask, 8 Dec).
 - Test data cleaned 8 Dec: only C, OS and syllabus UTs kept; 11 old DBMS/TOC notes out of revision (`brain/revision-skip.json`).
-- Aptitude: one GA a day (GA01 today → GA15 22 Dec). Daily: topic test (what she finished) + Aptitude test GA01→today's GA.
+- Aptitude: one GA a day (GA01 today → GA15 22 Dec). Daily: topic test (what she finished) + Aptitude test GA01→today's GA; no OS + TOC daily mock (dropped 8 Dec).
 - Teaching style (her rule, 25 Nov): from zero, step by step, no line cap, "Got it?" per step, full theory before questions.
 - Fri 27: Heavy self-doubt check-in (ability/IQ worry); keep pace zero-pressure and step-by-step.
 - Revision backlog (16 notes) spread over 2–31 Dec, ~1 a day (her ask, 2 Dec): `brain/revision-hold.json` + moved due dates. Don't re-pile: do the day's due ones daily.
