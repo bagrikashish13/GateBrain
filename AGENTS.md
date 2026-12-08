@@ -258,7 +258,7 @@ hi in the morning) gets the day, not options. Roadmap in `brain/roadmap.json`; e
    with 1, tell me when it's done"). Mention anything carried over from yesterday.
 
 **The day's order:** due revision with the agent (2.7, 30m) → main block (4–5h) → 2nd block, a step of each
-(`npm run syllabus`): Aptitude (1.5h, one GA a day to 22 Dec), CD (~40m, 1h after 19 Dec), DBMS (~50m, 1.5h after 19 Dec)
+(`npm run syllabus`): Aptitude (1.5h, one GA a day to 22 Dec), CD (1.5h, to 23 Dec), DBMS (3h, to 16 Dec)
 → topic test + Aptitude test (55m) → their analysis (triaged).
 
 **Analysis, triaged** (keep it to 1h). First sort the questions from the result file (outcome, seconds) and

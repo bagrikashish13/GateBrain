@@ -13,16 +13,16 @@
       "title": "Main block: current subject + its PYQs"
     },
     {
-      "time": "1.5h",
+      "time": "2h",
       "title": "2nd block · Aptitude (one GA unit a day: GA01 8 Dec → GA15 22 Dec)"
     },
     {
-      "time": "40m",
-      "title": "2nd block · Compiler Design (1h after 19 Dec, to 1 Jan)"
+      "time": "1.5h",
+      "title": "2nd block · Compiler Design (to 23 Dec)"
     },
     {
-      "time": "50m",
-      "title": "2nd block · DBMS (1.5h after 19 Dec, to 2 Jan)"
+      "time": "3h",
+      "title": "2nd block · DBMS (to 16 Dec)"
     },
     {
       "time": "55m",
@@ -230,23 +230,23 @@
         "19 Nov · Rebase: main block shifted 5 days; analyse c-ut-05-r2, then P13",
         "20 Nov · P13 Reasoning about programs, test c-stage",
         "21 Nov–7 Dec · X01 and D01 started; rebased 8 Dec (her ask): Complexity, DS and Algo by 1 Jan",
-        "8 Dec · X01 Asymptotic notation · 2nd block: GA01",
-        "9 Dec · X02 Complexity of code, test cx-ut-01 · 2nd block: GA02, ga-ut-01, cd-ut-02, DB06",
-        "10 Dec · X03 Recurrences, X04 Searching · 2nd block: GA03, dbms-ut-03",
-        "11 Dec · test cx-stage, D01 Arrays and address calculation · 2nd block: GA04, ga-ut-02",
-        "12 Dec · D02 Linked lists, test ds-ut-01 · 2nd block: GA05",
-        "13 Dec · D03 Stacks · 2nd block: GA06, ga-ut-03, CD05",
-        "14 Dec · D04 Queues, test ds-stage-01 · 2nd block: GA07, DB07",
-        "15 Dec · D05 Binary trees: structure and counting · 2nd block: GA08, ga-ut-04",
-        "16 Dec · D06 Tree traversals and tree code, test ds-ut-02 · 2nd block: GA09, DB08",
-        "17 Dec · D07 Binary search trees · 2nd block: GA10, dbms-ut-04",
-        "18 Dec · D08 AVL and other balanced trees, test ds-ut-03 · 2nd block: GA11, ga-ut-05, CD06",
-        "19 Dec · 2nd block: GA12, cd-ut-03",
-        "20 Dec · D09 Binary heaps and priority queues, test ds-stage-02 · 2nd block: GA13, DB09",
+        "8 Dec · X01 Asymptotic notation · 2nd block: GA01, DB03, DB04",
+        "9 Dec · X02 Complexity of code, test cx-ut-01 · 2nd block: GA02, ga-ut-01, CD02, dbms-ut-02, DB05",
+        "10 Dec · X03 Recurrences, X04 Searching · 2nd block: GA03, cd-ut-01, DB06, dbms-ut-03",
+        "11 Dec · test cx-stage, D01 Arrays and address calculation · 2nd block: GA04, ga-ut-02, CD03, DB07, DB08, dbms-ut-04",
+        "12 Dec · D02 Linked lists, test ds-ut-01 · 2nd block: GA05, CD04, DB09",
+        "13 Dec · D03 Stacks · 2nd block: GA06, ga-ut-03, cd-ut-02, DB10, dbms-ut-05",
+        "14 Dec · D04 Queues, test ds-stage-01 · 2nd block: GA07, CD05, DB11, DB12, dbms-ut-06",
+        "15 Dec · D05 Binary trees: structure and counting · 2nd block: GA08, ga-ut-04, DB13",
+        "16 Dec · D06 Tree traversals and tree code, test ds-ut-02 · 2nd block: GA09, CD06, cd-ut-03, DB14, DB15, dbms-ut-07, dbms-stage",
+        "17 Dec · D07 Binary search trees · 2nd block: GA10, CD07",
+        "18 Dec · D08 AVL and other balanced trees, test ds-ut-03 · 2nd block: GA11, ga-ut-05",
+        "19 Dec · 2nd block: GA12, CD08, cd-ut-04",
+        "20 Dec · D09 Binary heaps and priority queues, test ds-stage-02 · 2nd block: GA13, CD09",
         "21 Dec · D10 Hashing, D11 Graphs: representation and vocabulary · 2nd block: GA14, ga-ut-06",
-        "22 Dec · test ds-ut-04, test pds-sectional · 2nd block: GA15, ga-ut-07, CD07, DB10, dbms-ut-05"
+        "22 Dec · test ds-ut-04, test pds-sectional · 2nd block: GA15, ga-ut-07, CD10, CD11"
       ],
-      "note": "Main block follows brain/syllabus/ item by item (npm run syllabus). 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 1 Jan) and DBMS (to 2 Jan), each from brain/syllabus/."
+      "note": "Main block follows brain/syllabus/ item by item (npm run syllabus). 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/."
     },
     {
       "title": "Algorithms",
@@ -283,18 +283,18 @@
         "Formal correctness proofs"
       ],
       "days": [
-        "23 Dec · A01 Elementary sorts, A02 Divide and conquer: the pattern, test algo-ut-01 · 2nd block: ga-stage",
-        "24 Dec · A03 Merge sort, A04 Quick sort · 2nd block: CD08, cd-ut-04, DB11",
+        "23 Dec · A01 Elementary sorts, A02 Divide and conquer: the pattern, test algo-ut-01 · 2nd block: ga-stage, cd-ut-05, cd-stage",
+        "24 Dec · A03 Merge sort, A04 Quick sort",
         "25 Dec · A05 Selection and more divide and conquer, test algo-ut-02, A06 Heap sort, non-comparison sorts, lower bounds",
-        "26 Dec · test algo-stage-01 · 2nd block: DB12",
-        "27 Dec · A07 Graph traversals: BFS, DFS, topological sort, components, test algo-ut-03 · 2nd block: CD09, dbms-ut-06",
-        "28 Dec · A08 Greedy · 2nd block: DB13",
-        "29 Dec · A09 Minimum spanning trees, test algo-ut-04 · 2nd block: CD10",
-        "30 Dec · A10 Shortest paths: Dijkstra and DAGs, test algo-stage-02 · 2nd block: CD11, DB14",
-        "31 Dec · A11 Dynamic programming, A12 Dynamic programming on graphs · 2nd block: cd-ut-05, DB15",
-        "1 Jan · test algo-ut-05, A13 Design reasoning and off-syllabus awareness, test algo-sectional · 2nd block: cd-stage, dbms-ut-07"
+        "26 Dec · test algo-stage-01",
+        "27 Dec · A07 Graph traversals: BFS, DFS, topological sort, components, test algo-ut-03",
+        "28 Dec · A08 Greedy",
+        "29 Dec · A09 Minimum spanning trees, test algo-ut-04",
+        "30 Dec · A10 Shortest paths: Dijkstra and DAGs, test algo-stage-02",
+        "31 Dec · A11 Dynamic programming, A12 Dynamic programming on graphs",
+        "1 Jan · test algo-ut-05, A13 Design reasoning and off-syllabus awareness, test algo-sectional"
       ],
-      "note": "Follows brain/syllabus/ item by item (npm run syllabus). Asymptotics, recurrences and searching were done before Data Structures. Dijkstra and Bellman-Ford come back in CN routing. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 1 Jan) and DBMS (to 2 Jan), each from brain/syllabus/."
+      "note": "Follows brain/syllabus/ item by item (npm run syllabus). Asymptotics, recurrences and searching were done before Data Structures. Dijkstra and Bellman-Ford come back in CN routing. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/."
     },
     {
       "title": "Digital Logic",
@@ -327,12 +327,12 @@
         "State minimisation and ASM charts"
       ],
       "days": [
-        "2 Jan · DL01 Number systems, DL02 Signed integers and binary arithmetic · 2nd block: dbms-stage",
+        "2 Jan · DL01 Number systems, DL02 Signed integers and binary arithmetic",
         "3 Jan · DL03 Fixed and floating point, test dl-ut-01, DL04 Boolean algebra, DL05 Canonical forms and minimisation, test dl-ut-02",
         "4 Jan · DL06 Combinational circuits, DL07 Sequential circuits",
         "5 Jan · test dl-ut-03, test dsa-grand-01, test dl-stage"
       ],
-      "note": "Follows brain/syllabus/ Part 6 (npm run syllabus, main block). 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 1 Jan) and DBMS (to 2 Jan), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
+      "note": "Follows brain/syllabus/ Part 6 (npm run syllabus, main block). 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
     },
     {
       "title": "Computer Organization & Architecture",
@@ -374,7 +374,7 @@
         "8 Jan · test dsa-grand-02, CO05 Pipelining, CO06 Input and output, CO07 Main memory and interfacing, test coa-ut-03",
         "9 Jan · test coa-stage, CN01 Layers, switching and delay, CN02 IPv4 addressing and forwarding, CN03 IPv4 datagrams, fragmentation and NAT"
       ],
-      "note": "Follows brain/syllabus/ Part 7 (npm run syllabus, main block): cache first, the heaviest topic. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 1 Jan) and DBMS (to 2 Jan), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
+      "note": "Follows brain/syllabus/ Part 7 (npm run syllabus, main block): cache first, the heaviest topic. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
     },
     {
       "title": "Computer Networks",
@@ -417,7 +417,7 @@
         "10 Jan · test cn-ut-01, CN04 Reliable delivery: stop-and-wait and sliding windows, CN05 TCP, CN06 TCP congestion control, test cn-ut-02",
         "11 Jan · CN07 Routing, CN08 Data link: errors, medium access, Ethernet, CN09 DNS and HTTP, test cn-ut-03, test cn-stage"
       ],
-      "note": "Follows brain/syllabus/ Part 8 (npm run syllabus, main block), on the trimmed 2027 syllabus: skip lectures on UDP, ARP, DHCP, ICMP, email and FTP. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 1 Jan) and DBMS (to 2 Jan), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
+      "note": "Follows brain/syllabus/ Part 8 (npm run syllabus, main block), on the trimmed 2027 syllabus: skip lectures on UDP, ARP, DHCP, ICMP, email and FTP. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
     },
     {
       "title": "Full mocks, analysis and revision",
