@@ -11,6 +11,9 @@ The exact file formats, moved out of AGENTS.md so that file stays under the 24,0
   note first comes up. Used to spread a revision backlog (her ask, 2 Dec 2026: 16 piled-up notes spread over
   30 days, about one a day). Revised notes were spread by moving only `card.due` in their state file. Once a note
   is revised, FSRS decides and its hold no longer applies.
+- `revision-skip.json`: `["<note path, no .md>", …]`, notes taken out of revision altogether (they stay in
+  Notes, the Revise tab never brings them up). Her ask, 8 Dec 2026: the 11 old DBMS and TOC notes that had
+  revision history (their history deleted too).
 
 Subject keys (`brain/subjects.json`): `os`, `dbms`, `toc`, `compiler-design`, `algorithms`, `programming-ds`,
 `coa`, `computer-networks`, `digital-logic`, `discrete-maths`, `engineering-maths`, `general-aptitude`.

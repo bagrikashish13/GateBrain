@@ -47,3 +47,16 @@ export function parseHolds(raw: string | null): Map<string, string> {
   }
   return out;
 }
+
+/**
+ * brain/revision-skip.json: `["<note path, no .md>", …]`, notes taken out of revision altogether (they stay in
+ * Notes). Bad entries are ignored.
+ */
+export function parseSkips(raw: string | null): Set<string> {
+  try {
+    const v: unknown = JSON.parse(raw ?? "[]");
+    return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").map((x) => x.replace(/\.md$/i, "")) : []);
+  } catch {
+    return new Set();
+  }
+}

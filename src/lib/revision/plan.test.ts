@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseHolds, planNew } from "./plan";
+import { parseHolds, parseSkips, planNew } from "./plan";
 
 const notes = (n: number, from: string) => Array.from({ length: n }, (_, i) => ({ id: `n${i + 1}`, from }));
 
@@ -37,5 +37,14 @@ describe("parseHolds", () => {
     expect(parseHolds(null).size).toBe(0);
     expect(parseHolds("{oops").size).toBe(0);
     expect(parseHolds("[]").size).toBe(0);
+  });
+});
+
+describe("parseSkips", () => {
+  it("reads note paths, without .md, and ignores anything broken", () => {
+    expect([...parseSkips(JSON.stringify(["toc/01-x/a.md", "dbms/02-y/b", 4]))]).toEqual(["toc/01-x/a", "dbms/02-y/b"]);
+    expect(parseSkips(null).size).toBe(0);
+    expect(parseSkips("{oops").size).toBe(0);
+    expect(parseSkips("{}").size).toBe(0);
   });
 });

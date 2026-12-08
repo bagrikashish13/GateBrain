@@ -1,0 +1,13 @@
+[
+  "dbms/02-relational-algebra-calculus/relational-algebra-equivalences",
+  "dbms/03-sql/correlated-subqueries",
+  "dbms/03-sql/null-semantics-and-aggregates",
+  "dbms/04-functional-dependencies-normal-forms/decomposition-and-normal-forms",
+  "dbms/05-file-organization-indexing/b-plus-tree-node-capacity",
+  "dbms/06-transactions-concurrency-control/two-phase-locking-variants",
+  "toc/01-regular-expressions-finite-automata/dfa-state-multiplication-and-collapse",
+  "toc/03-context-free-grammars-pda/cfg-string-counting",
+  "toc/03-context-free-grammars-pda/chomsky-normal-form",
+  "toc/05-turing-machines-undecidability/closure-properties-rec-re",
+  "toc/05-turing-machines-undecidability/undecidability-and-re-classification"
+]

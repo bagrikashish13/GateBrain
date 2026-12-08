@@ -9,14 +9,15 @@ import { daysToExam, getSettings } from "@/lib/settings";
 import { listResults } from "@/lib/tests/store";
 import { topicStats, weakTopics } from "@/lib/tests/topics";
 import { addDayKey, dayKey, daysBetween } from "@/lib/time";
-import { parseHolds, planNew } from "./plan";
+import { parseHolds, parseSkips, planNew } from "./plan";
 import { isRevisionState, maxGap, recallOf, review, type Rating4, type RevisionState } from "./schedule";
 
 // Revision state: brain/_state/revision/<note path>.json, one per note, written by the app (committed
 // and pushed). Every note is tracked from the day it was added: its first revision is the next day.
 // New notes come in at most `newPerDay` a day; due notes are never capped. Notes added before
 // settings.revisionStart count as added that day. Notes in topics his mocks show as weak go first.
-// brain/revision-hold.json can push a new note's first day later, to spread a backlog (parseHolds).
+// brain/revision-hold.json can push a new note's first day later, to spread a backlog (parseHolds), and
+// brain/revision-skip.json takes notes out of revision altogether (parseSkips).
 
 export type RevisionItem = {
   note: NoteRef;
@@ -40,6 +41,12 @@ export type TodayRevision = {
   all: RevisionItem[]; // every note, with the day it next comes up
 };
 export type DayNote = { id: string; title: string; subject: string; rating: Rating4 | null };
+
+/** Every note that is revised: all notes but the ones in brain/revision-skip.json. */
+function revisedNotes() {
+  const skip = parseSkips(readBrainText("revision-skip.json"));
+  return allNotes().filter((n) => !skip.has(n.id.replace(/\.md$/i, "")));
+}
 
 const statePath = (noteId: string) => `_state/revision/${noteId.replace(/\.md$/i, "")}.json`;
 
@@ -86,7 +93,7 @@ const noteKey = (n: NoteRef) => (n.section ? `${n.subject}/${slugOf(n.section)}`
 
 export async function todayRevision(now = new Date()): Promise<TodayRevision> {
   const today = dayKey(now);
-  const notes = allNotes();
+  const notes = revisedNotes();
   const states = allStates();
   const added = await noteAddedDays();
   const weak = weakKeys();
@@ -179,7 +186,7 @@ export async function nextRevisionDay(noteId: string, now = new Date()): Promise
 /** Every note in one topic (subject + section slug), weakest memory first, for a focused session. */
 export async function topicRevision(subject: string, topic: string, now = new Date()): Promise<RevisionItem[]> {
   const today = dayKey(now);
-  const notes = allNotes().filter((n) => n.subject === subject && n.section && slugOf(n.section) === topic);
+  const notes = revisedNotes().filter((n) => n.subject === subject && n.section && slugOf(n.section) === topic);
   return notes
     .map((note) => {
       const state = readState(note.id);
