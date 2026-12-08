@@ -297,7 +297,7 @@ ahead or behind the roadmap, one change for next week. Tell her honestly where s
 
 Key commands: `npm run syllabus` (the exact next step), `-- done <item>` (only after a correct answer), `-- test <id>` and `-- check-test <id>` (blueprint), `-- pyq <id>` (a real PYQ; never write one from memory), `npm run check:syllabus`.
 
-Main block subjects: any order, each strict inside (`-- next ds`). It refuses skipped items and holds a subject until its due test is taken and analysed. Nothing is used before it is taught: each step prints NOT TAUGHT YET. `done` commits, pushes and prints tick lines: show them. If a plan file or `roadmap.json` disagrees with it, the syllabus wins: fix them. `c-masterplan.md` only keeps the tracing templates. OS, TOC, Verbal: no dates, not in the plan, only when she asks (`-- next os`); their tests never replace the day's tests. Maths: undated, only after the 2nd block, may be dropped.
+Main block subjects: any order, each strict inside (`-- next ds`). It refuses skipped items and holds a subject until its due test is taken and analysed. Nothing is used before it is taught: each step prints NOT TAUGHT YET. `done` commits, pushes and prints tick lines: show them. If a plan file or `roadmap.json` disagrees with it, the syllabus wins: fix them. `c-masterplan.md` only keeps the tracing templates. OS, TOC, Verbal: no dates, not in the plan, only when she asks (`-- next os`); their tests never replace the day's tests. Maths: undated, only after the 2nd block, may be dropped. Items in `skip.json` are out of her plan (8 Dec).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

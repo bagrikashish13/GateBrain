@@ -52,7 +52,10 @@ export type TestStep = { test: string; kind: string; covers: string[]; by?: stri
 export type Step = UnitStep | TestStep;
 export type Sequence = { blueprints: Record<string, Blueprint>; steps: Step[] };
 // done: ticked, with the day. seen: met before this syllabus existed, so one right answer earns the tick.
-export type Progress = { done: Record<string, string>; seen?: string[] };
+/** `skip`: items left out of her plan (brain/syllabus/skip.json, her ask): never taught, never in a test, never hold a step. */
+export type Progress = { done: Record<string, string>; seen?: string[]; skip?: string[] };
+/** Ticked, or skipped: nothing left to do for this item. */
+export const cleared = (p: Progress, id: string) => !!p.done[id] || (p.skip?.includes(id) ?? false);
 export type Catalog = { units: Map<string, Unit>; items: Map<string, Item> };
 
 export const isUnitStep = (s: Step): s is UnitStep => "unit" in s;
@@ -208,6 +211,11 @@ export function validate(catalog: Catalog, pyqs: Map<string, Pyq>, sequence: Seq
   }
   for (const id of Object.keys(progress.done)) if (!catalog.items.has(id)) out.push(`progress: unknown item ${id}.`);
   for (const id of progress.seen ?? []) if (!catalog.items.has(id)) out.push(`progress: unknown seen item ${id}.`);
+  for (const id of progress.skip ?? []) {
+    const item = catalog.items.get(id);
+    if (!item) out.push(`skip: unknown item ${id}.`);
+    else if (item.teaches.length) out.push(`skip: ${id} teaches ${item.teaches.join(", ")}, which later items use; it can't be skipped.`);
+  }
   if (concepts.length) out.push(...orderErrors(catalog, pyqs, sequence, concepts));
   return out;
 }
@@ -302,7 +310,7 @@ export function nextStep(s: State, track: Track = "main", lane?: string | null):
     if (now === null) return { kind: "finished" };
     lane = now;
   }
-  const pendingIn = (unit: string) => (s.catalog.units.get(unit)?.items ?? []).some((i) => !s.progress.done[i.id]);
+  const pendingIn = (unit: string) => (s.catalog.units.get(unit)?.items ?? []).some((i) => !cleared(s.progress, i.id));
   for (const step of s.sequence.steps) {
     if (trackOf(step) !== track) continue;
     if (lane != null) {
@@ -314,7 +322,7 @@ export function nextStep(s: State, track: Track = "main", lane?: string | null):
     if (isUnitStep(step)) {
       const unit = s.catalog.units.get(step.unit);
       if (!unit) continue;
-      const pending = unit.items.filter((i) => !s.progress.done[i.id]);
+      const pending = unit.items.filter((i) => !cleared(s.progress, i.id));
       if (pending.length) return { kind: "teach", unit, item: pending[0], pending, by: step.by ?? null };
       if (!s.hasNotes(unit.notes)) return { kind: "notes", unit, by: step.by ?? null };
       continue;
@@ -426,7 +434,7 @@ export function planTest(s: State, id: string): TestPlan | null {
   const track = trackOf(step);
   // On a laned track, earlier units are the test's own subjects' and any other subject already finished.
   const lanes = new Set(lanesOfStep(s.catalog, step));
-  const taught = (u: string) => (s.catalog.units.get(u)?.items ?? []).every((i) => s.progress.done[i.id]);
+  const taught = (u: string) => (s.catalog.units.get(u)?.items ?? []).every((i) => cleared(s.progress, i.id));
   const inScope = (u: string) => !isLaned(track) || lanes.has(laneOfUnit(s.catalog, u)) || taught(u);
   const before = s.sequence.steps.slice(0, index).flatMap((st) => (isUnitStep(st) && trackOf(st) === track && inScope(st.unit) ? [st.unit] : []));
   const mine = new Set(before);
@@ -438,7 +446,7 @@ export function planTest(s: State, id: string): TestPlan | null {
   const carried = new Set(carry.map((i) => i.id));
   const targets = step.covers
     .flatMap((u) => s.catalog.units.get(u)?.items ?? [])
-    .filter((i) => (i.kind === "Q" || i.kind === "N") && !carried.has(i.id))
+    .filter((i) => (i.kind === "Q" || i.kind === "N") && !carried.has(i.id) && !s.progress.skip?.includes(i.id))
     .sort((a, b) => Number(history.has(a.id)) - Number(history.has(b.id)) || Number(a.kind === "N") - Number(b.kind === "N") || newestYear(b, s.pyqs) - newestYear(a, s.pyqs) || b.pyqs.length - a.pyqs.length);
   return { blueprint, covers: step.covers, earlier: before.filter((u) => !step.covers.includes(u)), carry, targets };
 }
@@ -477,6 +485,7 @@ export function auditTest(s: State, id: string, test: Test): { errors: string[];
       }
       used.add(itemId);
       if (item.kind === "L") errors.push(`Q${x.n}: ${itemId} is legacy and never goes in a test.`);
+      if (s.progress.skip?.includes(itemId)) errors.push(`Q${x.n}: ${itemId} is skipped (skip.json) and never goes in a test.`);
       if (!covers.has(item.unit) && !earlier.has(item.unit)) errors.push(`Q${x.n}: ${itemId} is taught after this test.`);
       if (covers.has(item.unit)) onlyEarlier = false;
       const unit = s.catalog.units.get(item.unit)!;

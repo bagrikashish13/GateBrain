@@ -29,6 +29,7 @@ import {
   LATER_NAME,
   SECOND_BLOCK,
   SECOND_BLOCK_NAME,
+  cleared,
   isUnitStep,
   itemHistory,
   KIND_NAME,
@@ -326,7 +327,7 @@ function markDone(ids: string[]): void {
   writeFileSync(join(brain, "syllabus", "progress.json"), progressJson(done, seen));
   printTicks(ids, done);
   pushProgress(ids);
-  state.progress = { done, seen };
+  state.progress = { ...state.progress, done, seen };
   printNext(nextStepOfItem(ids.at(-1)!));
 }
 
@@ -338,7 +339,7 @@ function showUnit(id: string | undefined): void {
   for (const item of unit.items) {
     if (item.subtopic !== sub && item.subtopic) console.log(`\n${item.subtopic}`);
     sub = item.subtopic;
-    const mark = state.progress.done[item.id] ? "x" : SEEN().has(item.id) ? "~" : " ";
+    const mark = state.progress.done[item.id] ? "x" : state.progress.skip?.includes(item.id) ? "-" : SEEN().has(item.id) ? "~" : " ";
     console.log(`[${mark}] ${item.id} ${item.kind} ${item.text}${item.pyqs.length ? `  (${item.pyqs.join(", ")})` : ""}`);
   }
 }
@@ -347,12 +348,12 @@ function status(): void {
   const items = [...state.catalog.items.values()];
   const done = items.filter((i) => state.progress.done[i.id]);
   const seen = SEEN().size;
-  console.log(`${done.length} of ${items.length} items ticked${seen ? ` (${seen} more seen before the syllabus: one right answer each ticks them)` : ""}. Today ${words(today)}.\n`);
+  console.log(`${done.length} of ${items.length} items ticked${seen ? ` (${seen} more seen before the syllabus: one right answer each ticks them)` : ""}${state.progress.skip?.length ? `, ${state.progress.skip.length} skipped (skip.json)` : ""}. Today ${words(today)}.\n`);
   for (const step of state.sequence.steps) {
     if (isUnitStep(step)) {
       const unit = state.catalog.units.get(step.unit);
       if (!unit) continue;
-      const left = unit.items.filter((i) => !state.progress.done[i.id]).length;
+      const left = unit.items.filter((i) => !cleared(state.progress, i.id)).length;
       console.log(`${left ? (left === unit.items.length ? "  " : "→ ") : "x "}${unit.id} ${unit.title.padEnd(58)} ${left ? `${left} left`.padEnd(8) : "done    "} ${step.by ? `by ${words(step.by)}` : "anytime"}`);
       continue;
     }

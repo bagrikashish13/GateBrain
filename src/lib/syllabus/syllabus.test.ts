@@ -214,6 +214,19 @@ describe("nextStep", () => {
   });
 });
 
+describe("skipped items", () => {
+  const skip = { done: { "D01.1": "d" }, skip: ["D01.2"] };
+
+  it("never hold the next step and leave the test's targets", () => {
+    expect(nextStep(state({ progress: skip })).kind).toBe("write-test");
+    expect(planTest(state({ progress: skip }), "t1")?.targets.map((i) => i.id)).toEqual([]);
+  });
+
+  it("must be known items", () => {
+    expect(validate(catalog, PYQS, SEQUENCE, { done: {}, skip: ["D09.1"] })).toContain("skip: unknown item D09.1.");
+  });
+});
+
 describe("checkDone", () => {
   it("refuses to skip an item", () => {
     expect(checkDone(state(), ["D01.2"])).toContain("the next item is D01.1");

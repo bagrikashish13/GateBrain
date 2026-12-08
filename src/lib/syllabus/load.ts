@@ -37,6 +37,8 @@ export function loadSyllabus(brain: string): { state: State; errors: string[] } 
   for (const f of syllabusFiles(brain)) units.push(...parseSyllabus(f, readFileSync(join(brain, "syllabus", f), "utf8"), errors));
   const sequence = JSON.parse(readFileSync(join(brain, "syllabus", "sequence.json"), "utf8")) as Sequence;
   const progress = JSON.parse(readFileSync(join(brain, "syllabus", "progress.json"), "utf8")) as Progress;
+  const skipFile = join(brain, "syllabus", "skip.json");
+  if (existsSync(skipFile)) progress.skip = Object.keys(JSON.parse(readFileSync(skipFile, "utf8")) as Record<string, string>);
   const concepts = JSON.parse(readFileSync(join(brain, "syllabus", "concepts.json"), "utf8")) as Concept[];
   const tests = new Map<string, Attempted>();
   for (const step of sequence.steps) {

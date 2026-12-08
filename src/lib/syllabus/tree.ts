@@ -123,7 +123,7 @@ export function buildTree(s: State, today: string): SyllabusTree {
     if (isUnitStep(step)) {
       const unit = s.catalog.units.get(step.unit);
       if (!unit) continue;
-      const items: TreeItem[] = unit.items.map((i) => ({
+      const items: TreeItem[] = unit.items.filter((i) => !s.progress.skip?.includes(i.id)).map((i) => ({
         id: i.id,
         kind: i.kind,
         text: i.text,

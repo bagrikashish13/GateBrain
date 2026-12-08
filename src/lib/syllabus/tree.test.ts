@@ -228,7 +228,7 @@ describe("the real brain/syllabus", () => {
   it("builds a tree with no gaps", () => {
     const { state: real } = loadSyllabus("brain");
     const t = buildTree(real, "2026-11-06");
-    expect(t.total).toBe(real.catalog.items.size);
+    expect(t.total).toBe(real.catalog.items.size - (real.progress.skip?.length ?? 0));
     expect(t.pyqs.covered).toBe(t.pyqs.indexed);
     expect(t.order.errors).toBe(0);
     expect(t.order.checks).toBeGreaterThan(1000);
