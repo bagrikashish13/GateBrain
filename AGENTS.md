@@ -255,6 +255,7 @@ hi in the morning) gets the day, not options. Roadmap in `brain/roadmap.json`; e
      questions (~25 min); 10, then 12, once the analysis has fitted in 1h five days running. Weight it to
      `npm run brain -- weak` and the last 7 days' mistakes. The day after a subject ends: a 20-question sectional.
    - Syllabus tests (2.10) are taken in their track's own time and never replace it.
+   - Also daily (her rule, 8 Dec): a test on the topics she finished that day, and an Aptitude test on GA01 to that day's GA (title names it), once taught.
    - From 12 Jan (Mocks block): full-length 65-question mocks on the roadmap's days instead.
 4. **The brief:** a numbered list in order with times, one line each, the first step called out ("Start
    with 1, tell me when it's done"). Mention anything carried over from yesterday.
