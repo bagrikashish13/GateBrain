@@ -293,7 +293,7 @@ ahead or behind the roadmap, one change for next week. Tell her honestly where s
 
 ### 2.10 Teaching from the syllabus
 
-`brain/syllabus/` holds the whole syllabus: 154 units, 1948 items in strict order on eight tracks (main; 2nd block `ga`, `cd`, `dbms`; Anytime `os`, `toc`, `verbal`; Last `maths`), every one of 4918 PYQs (3383 technical, 1535 GA from every branch's papers) assigned to a pattern, 80 tests. **"Teach me DS", "continue", "what's next": run `npm run syllabus` and follow it.** Read `brain/syllabus/README.md` once per session before teaching these subjects: it says how to teach each item and how to write the tests.
+`brain/syllabus/` holds the whole syllabus: 154 units, 1947 items in strict order on eight tracks (main; 2nd block `ga`, `cd`, `dbms`; Anytime `os`, `toc`, `verbal`; Last `maths`), every one of 4914 PYQs (3383 technical, 1531 GA from every branch's papers) assigned to a pattern, 80 tests. **"Teach me DS", "continue", "what's next": run `npm run syllabus` and follow it.** Read `brain/syllabus/README.md` once per session before teaching these subjects: it says how to teach each item and how to write the tests.
 
 Key commands: `npm run syllabus` (the exact next step), `-- done <item>` (only after a correct answer), `-- test <id>` and `-- check-test <id>` (blueprint), `-- pyq <id>` (a real PYQ; never write one from memory), `npm run check:syllabus`.
 

@@ -29,10 +29,9 @@ hours: 2
 
 ### Digits and place value
 - GA01.11 T Place value: a two-digit number is 10a + b, its reverse 10b + a, their difference 9(a − b); three digits 100a + 10b + c.
-- GA01.12 Q Digit puzzles: a number from conditions on its digits, or what reversing does. PYQ: DA2026-ga2, DA2026-ga9, ME2018s1-ga5, CE2016s2-ga5
-- GA01.13 T Number bases: in base b the digits are worth powers of b (243 in base 8 is 2·64 + 4·8 + 3); convert by repeated division.
-- GA01.14 Q Convert between bases, or solve an equation written in an unknown base. PYQ: EE2024-ga3, 2014s3-ga10, EE2014s3-ga10
-- GA01.15 Q Operators defined by a formula: evaluate a composite expression, find the identity. PYQ: CE2021s1-ga4, CE2021s2-ga4, IN2021-ga4, CH2016-ga9, ME2016s2-ga9, CH2015-4, EC2015s1-ga4
+- GA01.12 T Number bases: in base b the digits are worth powers of b (243 in base 8 is 2·64 + 4·8 + 3); convert by repeated division.
+- GA01.13 Q Convert between bases, or solve an equation written in an unknown base. PYQ: EE2024-ga3, 2014s3-ga10, EE2014s3-ga10
+- GA01.14 Q Operators defined by a formula: evaluate a composite expression, find the identity. PYQ: CE2021s1-ga4, CE2021s2-ga4, IN2021-ga4, CH2016-ga9, ME2016s2-ga9, CH2015-4, EC2015s1-ga4
 
 ## GA02 · Ratio, proportion and percentages
 notes: general-aptitude/02-quantitative

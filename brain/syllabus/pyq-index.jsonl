@@ -3397,10 +3397,6 @@
 {"id":"CE2017s1-ga8","title":"GATE Civil 2017 Set 1 | GA Question: 8","paper":"CE","year":2017,"set":1,"q":"ga8","marks":2,"type":"MCQ","level":null,"scope":"core","tags":["numerical-computation"],"url":null,"uses":[]}
 {"id":"CH2017-63","title":"GATE Chemical 2017 | Question: 63","paper":"CH","year":2017,"set":null,"q":"63","marks":2,"type":"MCQ","level":null,"scope":"core","tags":["numerical-computation"],"url":null,"uses":[]}
 {"id":"EE2016s2-ga10","title":"GATE Electrical 2016 Set 2 | GA Question: 10","paper":"EE","year":2016,"set":2,"q":"ga10","marks":2,"type":"NAT","level":null,"scope":"core","tags":["numerical-computation"],"url":null,"uses":[]}
-{"id":"DA2026-ga2","title":"GATE DS&AI 2026 | GA Question: 2","paper":"DA","year":2026,"set":null,"q":"ga2","marks":1,"type":"MCQ","level":null,"scope":"core","tags":["number-representation"],"url":null,"uses":[]}
-{"id":"DA2026-ga9","title":"GATE DS&AI 2026 | GA Question: 9","paper":"DA","year":2026,"set":null,"q":"ga9","marks":2,"type":"MCQ","level":null,"scope":"core","tags":["number-system"],"url":null,"uses":[]}
-{"id":"ME2018s1-ga5","title":"GATE Mechanical 2018 Set 1 | GA Question: 5","paper":"ME","year":2018,"set":1,"q":"ga5","marks":1,"type":"MCQ","level":null,"scope":"core","tags":["number-system"],"url":null,"uses":[]}
-{"id":"CE2016s2-ga5","title":"GATE Civil 2016 Set 2 | GA Question: 5","paper":"CE","year":2016,"set":2,"q":"ga5","marks":1,"type":"MCQ","level":null,"scope":"core","tags":["number-system"],"url":null,"uses":[]}
 {"id":"EE2024-ga3","title":"GATE Electrical 2024 | GA Question: 3","paper":"EE","year":2024,"set":null,"q":"ga3","marks":1,"type":"MCQ","level":null,"scope":"core","tags":["number-system"],"url":null,"uses":[]}
 {"id":"2014s3-ga10","title":"GATE CSE 2014 Set 3 | GA Question: 10","paper":"CS","year":2014,"set":3,"q":"ga10","marks":2,"type":"MCQ","level":null,"scope":"core","tags":["number-system"],"url":null,"uses":[]}
 {"id":"EE2014s3-ga10","title":"GATE Electrical 2014 Set 3 | GA Question: 10","paper":"EE","year":2014,"set":3,"q":"ga10","marks":2,"type":"MCQ","level":null,"scope":"core","tags":["number-system"],"url":null,"uses":[]}
