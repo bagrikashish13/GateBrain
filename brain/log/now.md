@@ -10,3 +10,4 @@ Updated Tue 8 Dec 2026.
 - Teaching style (her rule, 25 Nov): from zero, step by step, no line cap, "Got it?" per step, full theory before questions.
 - Fri 27: Heavy self-doubt check-in (ability/IQ worry); keep pace zero-pressure and step-by-step.
 - Revision backlog (16 notes) spread over 2–31 Dec, ~1 a day (her ask, 2 Dec): `brain/revision-hold.json` + moved due dates. Don't re-pile: do the day's due ones daily.
+- App code pushed but NOT deployed (no `24vm` on this laptop): subject lanes, revision hold/skip, syllabus skip.json, task drag. Deploy from the VM machine.
