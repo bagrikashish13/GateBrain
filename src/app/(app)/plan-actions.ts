@@ -7,7 +7,7 @@ import * as plan from "@/lib/plan/store";
 import { DURATIONS, KINDS, taskText, type Kind } from "@/lib/plan/tasks";
 import { isDay } from "@/lib/time";
 
-// The plan's writes: tick, add, edit, delete, move a task. Each is one commit (pushed right after).
+// The plan's writes: tick, add, edit, delete, move, reorder tasks. Each is one commit (pushed right after).
 
 export type PlanResult = { ok: true } | { ok: false; error: string };
 export type TaskFields = { kind: Kind | null; task: string; duration: string | null; subject: string | null };
@@ -66,4 +66,9 @@ export async function deleteTaskAction(day: string, text: string): Promise<PlanR
 export async function moveTaskAction(from: string, text: string, to: string): Promise<PlanResult> {
   if (!isDay(from) || !isDay(to) || from === to || !isText(text)) return { ok: false, error: MESSAGES["not-found"] };
   return run(() => plan.move(from, text, to));
+}
+
+export async function reorderTasksAction(day: string, order: string[]): Promise<PlanResult> {
+  if (!isDay(day) || !Array.isArray(order) || order.length === 0 || order.length > 100 || !order.every(isText)) return { ok: false, error: MESSAGES["not-found"] };
+  return run(() => plan.reorder(day, order));
 }

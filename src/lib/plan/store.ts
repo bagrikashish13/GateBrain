@@ -4,7 +4,7 @@ import { readdirSync } from "node:fs";
 import { commitFiles } from "@/lib/repo/git";
 import { brainPath, readBrainText } from "@/lib/repo/paths";
 import { isDay } from "@/lib/time";
-import { addTask, deleteTask, editTask, flipTask, heading, markMoved, parseDay, type EditResult, type Task } from "./tasks";
+import { addTask, deleteTask, editTask, flipTask, heading, markMoved, parseDay, reorderTasks, type EditResult, type Task } from "./tasks";
 import { getAllRoadmapTasks } from "@/lib/roadmap/schedule";
 
 // brain/plan/<day>.md on disk; every change is one commit (pushed right after).
@@ -90,6 +90,10 @@ export const remove = (day: string, text: string) =>
     },
     `plan: delete task ${day}`,
   );
+
+/** Put the day's tasks in a new order (dragged in the app). */
+export const reorder = (day: string, order: string[]) =>
+  write(day, (raw) => (raw === null ? { ok: false, reason: "not-found" } : reorderTasks(raw, order)), `plan: reorder ${day}`);
 
 /** Move an undone task: a marker stays on the old day, the task joins the new one. One commit. */
 export async function move(from: string, text: string, to: string): Promise<WriteResult> {

@@ -168,3 +168,29 @@ export function markMoved(raw: string, text: string, to: string): EditResult {
   hit.lines[hit.at] = `- [>] ${text} → ${to}`;
   return { ok: true, raw: hit.lines.join("\n") };
 }
+
+/**
+ * Put the day's tasks in a new order (dragged in the app). `order` is every task's text, top to bottom; texts
+ * the file doesn't have (a roadmap task shown alongside) are ignored. The task lines swap places; headings,
+ * notes and code fences stay where they are. Fails if the file's tasks changed since.
+ */
+export function reorderTasks(raw: string, order: string[]): EditResult {
+  const lines = raw.replace(/\r\n/g, "\n").split("\n");
+  const slots: number[] = [];
+  const byText = new Map<string, string>();
+  let fence = false;
+  lines.forEach((line, i) => {
+    if (FENCE.test(line)) fence = !fence;
+    const m = fence ? null : ITEM.exec(line);
+    if (!m) return;
+    const text = m[1] === ">" ? (MOVED.exec(m[2])?.[1] ?? m[2]) : m[2];
+    if (byText.has(text)) byText.set(text, ""); // twice: ambiguous
+    else byText.set(text, line);
+    slots.push(i);
+  });
+  if ([...byText.values()].some((l) => !l)) return { ok: false, reason: "ambiguous" };
+  const wanted = [...new Set(order)].filter((t) => byText.has(t));
+  if (wanted.length !== byText.size) return { ok: false, reason: "not-found" };
+  slots.forEach((at, n) => (lines[at] = byText.get(wanted[n])!));
+  return { ok: true, raw: lines.join("\n") };
+}

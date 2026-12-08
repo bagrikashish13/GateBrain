@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useRef, useState } from "react";
-import { Check, CornerDownRight, LoaderCircle } from "lucide-react";
+import { Reorder, useDragControls } from "motion/react";
+import { Check, CornerDownRight, GripVertical, LoaderCircle } from "lucide-react";
 import { cn } from "cn";
 import type { Task } from "@/lib/plan/tasks";
 import { celebrate } from "@/lib/ui/celebrate";
@@ -13,7 +14,8 @@ export const dayLabel = (date: string) =>
 
 /**
  * A task as a row: a subject-coloured rail on the left, the kind above the text, the time on the right.
- * Ticking it plays the love note; `last` (it's the day's last open task) plays the finale.
+ * Ticking it plays the love note; `last` (it's the day's last open task) plays the finale. The grip drags it to
+ * a new place in the list (inside the card's Reorder.Group); arrow keys on the grip move it one place.
  */
 export function TaskRow(props: {
   task: Task;
@@ -23,6 +25,10 @@ export function TaskRow(props: {
   colour: string | null;
   subject: string | null;
   onToggle: () => void;
+  /** Dropped after a drag: save the order. */
+  onDrop: () => void;
+  /** Arrow keys on the grip: move one place up (-1) or down (1). */
+  onNudge: (by: -1 | 1) => void;
   action?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -30,6 +36,7 @@ export function TaskRow(props: {
   const box = useRef<HTMLSpanElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const [fresh, setFresh] = useState(false); // ticked here, now: the check draws itself
+  const drag = useDragControls();
   const tick = () => {
     if (!done && box.current) {
       setFresh(true);
@@ -41,7 +48,7 @@ export function TaskRow(props: {
   };
   const head = [task.kind, props.subject].filter(Boolean);
   return (
-    <li className="border-b border-line">
+    <Reorder.Item as="li" value={task.text} dragListener={false} dragControls={drag} onDragEnd={props.onDrop} className="relative border-b border-line bg-background">
       <div ref={row} className="relative flex items-start gap-3 py-2.5 pr-1 pl-3">
         <span aria-hidden className={cn("absolute top-2.5 bottom-2.5 left-0 w-[3px] transition-opacity", (done || task.moved) && "opacity-40")} style={{ background: colour ?? "var(--line-2)" }} />
         {task.moved ? (
@@ -91,9 +98,22 @@ export function TaskRow(props: {
           </span>
         </div>
         <span className="num flex-none pt-px text-[11.5px] text-faint">{task.duration}</span>
+        <button
+          type="button"
+          aria-label={`Move in the list: ${task.task}`}
+          onPointerDown={(e) => drag.start(e)}
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+            e.preventDefault();
+            props.onNudge(e.key === "ArrowUp" ? -1 : 1);
+          }}
+          className="-my-2 grid h-10 w-7 flex-none cursor-grab touch-none place-items-center text-faint transition-colors hover:text-fg active:cursor-grabbing"
+        >
+          <GripVertical className="size-4 stroke-[1.75]" aria-hidden />
+        </button>
         {props.action}
       </div>
       {props.children}
-    </li>
+    </Reorder.Item>
   );
 }

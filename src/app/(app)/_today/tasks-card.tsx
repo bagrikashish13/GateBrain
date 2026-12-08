@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { Reorder } from "motion/react";
 import { EllipsisVertical, LoaderCircle, Pencil, Plus, Redo2, Trash, TriangleAlert, X } from "lucide-react";
 import { cn } from "cn";
 import { AllDone, Progress, RollingCount } from "@/components/progress";
 import { addDayKey } from "@/lib/time";
 import { preloadLove } from "@/lib/ui/love";
 import type { Task } from "@/lib/plan/tasks";
-import { addTaskAction, deleteTaskAction, editTaskAction, moveTaskAction, tickTask, type PlanResult } from "../plan-actions";
+import { addTaskAction, deleteTaskAction, editTaskAction, moveTaskAction, reorderTasksAction, tickTask, type PlanResult } from "../plan-actions";
 import { TaskForm } from "./task-form";
 import { dayLabel, TaskRow } from "./task-row";
 import type { SubjectChip } from "./types";
@@ -17,7 +18,8 @@ type Tick = { base: boolean; to: boolean; pending: boolean };
 
 /**
  * The selected day's tasks (brain/plan/<day>.md). Tick any day; ⋮ on a task: Move (an undone task, to
- * today or one of the next days), Edit, Delete. Add on any day. Every change is one commit.
+ * today or one of the next days), Edit, Delete. Drag a task by its grip to change its place (priority). Add on
+ * any day. Every change is one commit.
  */
 export function TasksCard({ date, today, tasks, subjects }: { date: string; today: string; tasks: Task[]; subjects: SubjectChip[] }) {
   const [adding, setAdding] = useState(false);
@@ -25,10 +27,21 @@ export function TasksCard({ date, today, tasks, subjects }: { date: string; toda
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ticks, setTicks] = useState<Record<string, Tick>>({});
+  // A dragged order the server hasn't confirmed yet wins over the props; once the props change, they win.
+  const [dragged, setDragged] = useState<{ base: string; order: string[] } | null>(null);
   const [, start] = useTransition();
   useEffect(preloadLove, []);
 
   const sub =(k: string | null) => (k ? subjects.find((s) => s.key === k) : undefined);
+  const base = [date, ...tasks.map((t) => t.text)].join("\n");
+  const order = dragged?.base === base ? dragged.order : tasks.map((t) => t.text);
+  const byText = new Map(tasks.map((t) => [t.text, t]));
+  const shown = order.flatMap((text) => byText.get(text) ?? []);
+  // The order on screen, for the drop handler (a drag ends after the last reorder has rendered).
+  const orderNow = useRef(order);
+  useEffect(() => {
+    orderNow.current = order;
+  });
   const live = tasks.filter((t) => !t.moved);
   // A tick the server hasn't confirmed yet wins over the props; once the props change, they win.
   const doneOf = (t: Task) => {
@@ -72,6 +85,27 @@ export function TasksCard({ date, today, tasks, subjects }: { date: string; toda
       after?.();
     });
   };
+  const saveOrder = (next: string[]) => {
+    if (next.join("\n") === tasks.map((t) => t.text).join("\n")) return;
+    setError(null);
+    start(async () => {
+      const r = await reorderTasksAction(date, next).catch(() => ({ ok: false as const, error: "Couldn't reach the app. Try again." }));
+      if (!r.ok) {
+        setDragged(null);
+        setError(r.error);
+      }
+    });
+  };
+  const nudge = (text: string, by: -1 | 1) => {
+    const i = order.indexOf(text);
+    const j = i + by;
+    if (i < 0 || j < 0 || j >= order.length) return;
+    const next = [...order];
+    [next[i], next[j]] = [next[j], next[i]];
+    setDragged({ base, order: next });
+    saveOrder(next);
+  };
+
   const toggleOpen = (text: string, mode: NonNullable<Open>["mode"]) => setOpen(open?.text === text && open.mode === mode ? null : { text, mode });
 
   return (
@@ -105,13 +139,14 @@ export function TasksCard({ date, today, tasks, subjects }: { date: string; toda
         </p>
       )}
 
-      <ul className="grid border-t border-line">
+      <div className="grid border-t border-line">
         {adding && (
-          <li>
+          <div>
             <TaskForm subjects={subjects} busy={busy === "add"} submit="Add" onCancel={() => setAdding(false)} onSave={(f) => save("add", () => addTaskAction(date, f), () => setAdding(false))} />
-          </li>
+          </div>
         )}
-        {tasks.map((t) => {
+        <Reorder.Group as="ul" axis="y" values={order} onReorder={(next) => setDragged({ base, order: next })} className="grid">
+        {shown.map((t) => {
           const isDone = doneOf(t);
           const canMove = !t.moved && !isDone;
           const mode = open?.text === t.text ? open.mode : null;
@@ -126,6 +161,8 @@ export function TasksCard({ date, today, tasks, subjects }: { date: string; toda
               colour={s?.colour ?? null}
               subject={s?.short ?? t.subject}
               onToggle={() => toggle(t)}
+              onDrop={() => saveOrder(orderNow.current)}
+              onNudge={(by) => nudge(t.text, by)}
               action={
                 !t.moved && (
                   <button
@@ -200,7 +237,8 @@ export function TasksCard({ date, today, tasks, subjects }: { date: string; toda
             </TaskRow>
           );
         })}
-      </ul>
+        </Reorder.Group>
+      </div>
       {tasks.length === 0 && !adding && <p className="-mt-1 text-[13px] text-faint">{date < today ? "No tasks that day." : "No tasks yet."}</p>}
     </section>
   );
