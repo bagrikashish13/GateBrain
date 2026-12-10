@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GA01 · Numbers — short notes</title>
+<style>
+  @page { size: A4; margin: 13mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.4pt; line-height: 1.42; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 1mm; letter-spacing: .2px; }
+  .sub { color: #555; font-size: 9.5pt; margin-bottom: 4mm; border-bottom: 2px solid #0f766e; padding-bottom: 2mm; }
+  .card { border: 1px solid #cfd8dc; border-left: 4px solid #0f766e; padding: 2.2mm 3.2mm 2.4mm; margin: 0 0 3.2mm; break-inside: avoid; page-break-inside: avoid; }
+  h2 { font-size: 12pt; margin: 0 0 1.4mm; color: #0f766e; }
+  h2 .id { display: inline-block; background: #0f766e; color: #fff; font-size: 8.5pt; padding: 0 1.6mm; margin-right: 1.6mm; vertical-align: 1px; }
+  ul { margin: 0; padding-left: 4.6mm; }
+  li { margin: 0.5mm 0; }
+  b { color: #000; }
+  table { border-collapse: collapse; width: 100%; margin: 1mm 0 1.2mm; font-size: 9.8pt; }
+  th, td { border: 1px solid #cfd8dc; padding: 0.8mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #e6f2f1; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .trick { background: #fff8e1; border: 1px solid #f2d27a; padding: 1.4mm 2.4mm; margin-top: 1.4mm; }
+  .trap { background: #fdecef; border: 1px solid #f3a6b5; padding: 1.4mm 2.4mm; margin-top: 1.4mm; }
+  .trick b:first-child, .trap b:first-child { color: #000; }
+  .ol { text-decoration: overline; }
+  .m { white-space: nowrap; font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 10.8pt; }
+  .small { font-size: 9.2pt; color: #444; }
+</style>
+</head>
+<body>
+
+<h1>GA01 · Numbers</h1>
+<div class="sub">GATE General Aptitude · short notes: concepts, formulas, tricks · covers syllabus GA01.1 – GA01.14</div>
+
+<!-- 1 -->
+<div class="card">
+<h2><span class="id">1</span>Kinds of numbers</h2>
+<ul>
+  <li><b>Natural</b> 1, 2, 3… · <b>Whole</b> 0, 1, 2… · <b>Integers</b> …−1, 0, 1…</li>
+  <li><b>Rational</b> = p/q (q ≠ 0) → decimal <b>terminates or repeats</b>. <b>Irrational</b> (√2, √3, π, e) → never terminates, never repeats.</li>
+  <li>rational ± irrational = irrational · rational(≠0) × irrational = irrational · irrational × irrational can be rational (√2·√2 = 2).</li>
+  <li><b>Even</b> = 2k, <b>odd</b> = 2k+1. 0 is even.</li>
+</ul>
+<table>
+  <tr><th>Parity</th><th>Result</th><th>Parity</th><th>Result</th></tr>
+  <tr><td>E ± E, O ± O</td><td>Even</td><td>E × anything</td><td>Even</td></tr>
+  <tr><td>E ± O</td><td>Odd</td><td>O × O, Oⁿ</td><td>Odd</td></tr>
+</table>
+<ul>
+  <li><b>Prime</b>: exactly two divisors (1 and itself). <b>1 is neither prime nor composite.</b> <b>2 is the only even prime.</b></li>
+  <li>Primes &lt; 100 (25 of them): 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97.</li>
+  <li>Is n prime? Divide only by primes ≤ √n.</li>
+  <li>Every prime &gt; 3 is <b>6k ± 1</b> (not every 6k ± 1 is prime: 25). For prime p &gt; 3, <b>p² − 1 is divisible by 24</b>.</li>
+  <li><b>Co-prime</b>: HCF = 1 (need not be primes: 8 and 9).</li>
+</ul>
+<div class="trap"><b>Trap:</b> "true for all primes" → always test <b>p = 2</b> first (it breaks "all primes are odd", "p² + 1 is even" …). Test p = 3 as well.</div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+<h2><span class="id">2</span>Fractions and decimals</h2>
+<div class="two">
+<ul>
+  <li>a/b = c/d ⇔ <b>ad = bc</b>.</li>
+  <li><b>Compare</b> a/b vs c/d (b, d &gt; 0): compare <b>ad</b> vs <b>bc</b>.</li>
+  <li>Add: a/b + c/d = (ad + bc)/bd (or use the LCM of denominators).</li>
+  <li>Same numerator → bigger denominator = smaller fraction.</li>
+  <li>For a proper fraction, adding the same positive number to top and bottom moves it <b>up towards 1</b>.</li>
+  <li>Terminating decimal ⇔ denominator (lowest terms) has <b>only 2s and 5s</b>.</li>
+</ul>
+<div>
+<ul>
+  <li>Recurring → fraction: <span class="m">0.<span class="ol">ab</span> = ab/99</span>, <span class="m">0.a<span class="ol">b</span> = (ab − a)/90</span>.<br>
+  <span class="small">Rule: (all digits − non-repeating part) ÷ (one 9 per repeating digit, then one 0 per non-repeating digit).</span></li>
+</ul>
+<table>
+  <tr><th>1/n</th><th>decimal</th><th>1/n</th><th>decimal</th></tr>
+  <tr><td>1/3</td><td>0.333</td><td>1/8</td><td>0.125</td></tr>
+  <tr><td>1/6</td><td>0.1667</td><td>1/9</td><td>0.111</td></tr>
+  <tr><td>1/7</td><td>0.142857</td><td>1/11</td><td>0.0909</td></tr>
+  <tr><td>1/12</td><td>0.0833</td><td>1/16</td><td>0.0625</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+<h2><span class="id">3</span>Divisibility tests</h2>
+<table>
+  <tr><th style="width:11%">By</th><th>Rule</th><th style="width:11%">By</th><th>Rule</th></tr>
+  <tr><td>2 / 4 / 8</td><td>last 1 / 2 / 3 digits divisible</td><td>5 / 10</td><td>ends in 0 or 5 / ends in 0</td></tr>
+  <tr><td>3 / 9</td><td>digit sum divisible by 3 / 9</td><td>25</td><td>ends in 00, 25, 50, 75</td></tr>
+  <tr><td>11</td><td>(sum of odd-place digits) − (sum of even-place digits) = 0 or multiple of 11</td><td>7</td><td>double last digit, subtract from the rest; repeat (343 → 34 − 6 = 28 ✓)</td></tr>
+  <tr><td>6</td><td>by 2 and 3</td><td>12 / 15 / 18</td><td>3 &amp; 4 / 3 &amp; 5 / 2 &amp; 9</td></tr>
+</table>
+<ul>
+  <li><b>Composite divisor:</b> split into <b>co-prime</b> factors (24 = 3 × 8 ✓, not 4 × 6 ✗).</li>
+  <li><b>1001 = 7 × 11 × 13</b> → any "abcabc" number is divisible by 7, 11, 13.</li>
+  <li>aⁿ − bⁿ is divisible by (a − b) always, and by (a + b) when n is even · aⁿ + bⁿ is divisible by (a + b) when n is odd.</li>
+  <li>Product of n consecutive integers is divisible by <b>n!</b> (any 3 consecutive → divisible by 6).</li>
+  <li>Missing digit: write the test as an equation in the digit, try 0–9.</li>
+</ul>
+<div class="trick"><b>Counting in a range:</b> multiples of k in 1…N = <b>⌊N/k⌋</b>; in A…B = ⌊B/k⌋ − ⌊(A−1)/k⌋.<br>
+Divisible by a or b = ⌊N/a⌋ + ⌊N/b⌋ − ⌊N/LCM(a,b)⌋ · <b>not</b> divisible by either = N − that. (3 numbers: add singles, subtract pairs, add the triple.)</div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+<h2><span class="id">4</span>Factors, HCF and LCM</h2>
+<ul>
+  <li>Write n = p<sup>a</sup> · q<sup>b</sup> · r<sup>c</sup> (prime factorisation).</li>
+</ul>
+<table>
+  <tr><th>Number of factors</th><td>(a+1)(b+1)(c+1)</td><th>Odd factors</th><td>same, dropping the power of 2</td></tr>
+  <tr><th>Sum of factors</th><td>(1+p+…+p<sup>a</sup>)(1+q+…+q<sup>b</sup>)…</td><th>Even factors</th><td>total − odd</td></tr>
+</table>
+<ul>
+  <li><b>Perfect square ⇔ every exponent even</b> (⇔ odd number of factors). Perfect cube ⇔ every exponent a multiple of 3.</li>
+  <li>Smallest <b>multiplier</b> to make a square/cube = the missing prime powers. Smallest <b>divisor</b> = the extra prime powers.<br>
+  <span class="small">e.g. 72 = 2³·3² → ×2 gives a square (144); ×3 gives a cube (216).</span></li>
+  <li><b>HCF</b> = common primes, <b>lowest</b> powers. <b>LCM</b> = all primes, <b>highest</b> powers. HCF always divides LCM.</li>
+  <li><b>HCF × LCM = a × b</b> (two numbers only).</li>
+  <li>Euclid: HCF(a, b) = HCF(b, a − b) = HCF(b, a mod b) → the HCF divides every difference.</li>
+  <li>Fractions: HCF = HCF(numerators)/LCM(denominators) · LCM = LCM(numerators)/HCF(denominators).</li>
+  <li>Greatest prime factor of a big number: factor with <b>a² − b² = (a − b)(a + b)</b>, a³ ± b³ = (a ± b)(a² ∓ ab + b²) before dividing.</li>
+</ul>
+<div class="trap"><b>Trap:</b> HCF × LCM = product is <b>false for three numbers</b>.</div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+<h2><span class="id">5</span>Remainders</h2>
+<ul>
+  <li><b>a = q·b + r</b>, with <b>0 ≤ r &lt; b</b>.</li>
+  <li>Remainders <b>add, subtract, multiply</b>: (a × b) mod n = [(a mod n) × (b mod n)] mod n. Powers too: aᵏ mod n = (a mod n)ᵏ mod n.</li>
+  <li><b>Negative remainder trick:</b> if a ≡ −1 (mod n) then aᵏ ≡ (−1)ᵏ. <span class="small">2¹⁰⁰ mod 3: 2 ≡ −1 → (−1)¹⁰⁰ = 1.</span> A negative answer: add n.</li>
+  <li>Fermat: p prime, p ∤ a → a<sup>p−1</sup> mod p = 1.</li>
+  <li>N mod d known, f divides d → N mod f = (N mod d) mod f.</li>
+</ul>
+<table>
+  <tr><th style="width:55%">Question</th><th>Answer</th></tr>
+  <tr><td>Smallest N leaving remainder r when divided by a, b, c</td><td><b>LCM(a,b,c) + r</b>; all such N = k·LCM + r</td></tr>
+  <tr><td>Remainders differ but (divisor − remainder) = d for each</td><td><b>k·LCM − d</b></td></tr>
+  <tr><td>Smallest N that becomes divisible by a, b, c when increased by x</td><td>LCM − x</td></tr>
+  <tr><td>Largest number dividing a, b, c leaving the <b>same</b> remainder</td><td><b>HCF(b − a, c − b, c − a)</b></td></tr>
+  <tr><td>Largest number dividing a, b leaving remainders r₁, r₂</td><td>HCF(a − r₁, b − r₂)</td></tr>
+  <tr><td>Events every a, b, c units happen together again</td><td>after <b>LCM</b>; times together in T (start included) = ⌊T/LCM⌋ + 1</td></tr>
+  <tr><td>Largest n-digit number divisible by k</td><td>(largest n-digit) − its remainder</td></tr>
+  <tr><td>Smallest n-digit number divisible by k</td><td>(smallest n-digit) + (k − remainder), if remainder ≠ 0</td></tr>
+</table>
+</div>
+
+<!-- 6 -->
+<div class="card">
+<h2><span class="id">6</span>Powers and unit digit</h2>
+<ul>
+  <li>aⁿ = a × a × … (n times) · aᵐ·aⁿ = aᵐ⁺ⁿ · (aᵐ)ⁿ = aᵐⁿ · a⁰ = 1.</li>
+</ul>
+<table>
+  <tr><th>n</th><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+  <tr><th>n²</th><td>121</td><td>144</td><td>169</td><td>196</td><td>225</td><td>256</td><td>289</td><td>324</td><td>361</td><td>400</td></tr>
+  <tr><th>n</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td></td></tr>
+  <tr><th>n³</th><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td><td>1000</td><td></td></tr>
+  <tr><th>2ⁿ (n=6…10)</th><td colspan="10">64 · 128 · 256 · 512 · 1024 &nbsp;&nbsp;|&nbsp;&nbsp; 3⁴ = 81 · 3⁵ = 243 · 5⁴ = 625</td></tr>
+</table>
+<div class="two">
+<table>
+  <tr><th>Last digit</th><th>Cycle</th><th>Period</th></tr>
+  <tr><td>0, 1, 5, 6</td><td>itself</td><td>1</td></tr>
+  <tr><td>4</td><td>4, 6 (odd → 4, even → 6)</td><td>2</td></tr>
+  <tr><td>9</td><td>9, 1 (odd → 9, even → 1)</td><td>2</td></tr>
+  <tr><td>2</td><td>2, 4, 8, 6</td><td>4</td></tr>
+  <tr><td>3</td><td>3, 9, 7, 1</td><td>4</td></tr>
+  <tr><td>7</td><td>7, 9, 3, 1</td><td>4</td></tr>
+  <tr><td>8</td><td>8, 4, 2, 6</td><td>4</td></tr>
+</table>
+<div>
+<div class="trick" style="margin-top:1mm"><b>Unit digit of aⁿ:</b> keep only a's last digit; r = n mod 4; r = 1, 2, 3 → 1st, 2nd, 3rd term; <b>r = 0 → 4th term</b> (not "1").<br>
+<span class="small">7⁹⁵: 95 mod 4 = 3 → 3rd term → 3.</span></div>
+<ul style="margin-top:1.4mm">
+  <li>Product / sum: multiply / add <b>last digits only</b>.</li>
+  <li>An even number × a multiple of 5 → ends in <b>0</b>.</li>
+  <li>Squares end only in 0, 1, 4, 5, 6, 9 (never 2, 3, 7, 8); a square ends in an even number of zeros.</li>
+  <li>Trailing zeros of n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + …</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="card">
+<h2><span class="id">7</span>Digits and place value</h2>
+<div class="two">
+<ul>
+  <li>Two digits "ab" = <b>10a + b</b>; reverse = 10b + a.</li>
+  <li>Sum = <b>11(a + b)</b>; difference = <b>9(a − b)</b>.</li>
+  <li>Three digits "abc" = <b>100a + 10b + c</b>; abc − cba = <b>99(a − c)</b>.</li>
+</ul>
+<ul>
+  <li>Leading digit 1–9, other digits 0–9.</li>
+  <li>Count of n-digit numbers = 9 × 10ⁿ⁻¹ (90 two-digit, 900 three-digit).</li>
+  <li>N − (digit sum of N) is always divisible by 9.</li>
+</ul>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="card">
+<h2><span class="id">8</span>Number bases</h2>
+<ul>
+  <li>In base b, digits are <b>0 … b−1</b>; places are worth b⁰, b¹, b², … from the right. Above 9: A = 10, B = 11, … F = 15.</li>
+  <li><b>Base b → 10:</b> (d₂d₁d₀)<sub>b</sub> = d₂b² + d₁b + d₀. <span class="small">(243)₈ = 2·64 + 4·8 + 3 = 163.</span></li>
+  <li><b>Base 10 → b:</b> divide by b repeatedly, read remainders <b>bottom to top</b>. Base p → base q: go through base 10.</li>
+  <li>Binary ↔ octal / hex: group bits in 3s / 4s from the right.</li>
+  <li>(10)<sub>b</sub> = b, (100)<sub>b</sub> = b² · largest k-digit number in base b = bᵏ − 1 · (121)<sub>b</sub> = (b + 1)², a perfect square in every base.</li>
+  <li><b>Unknown base:</b> b &gt; largest digit shown; expand both sides as polynomials in b and solve.</li>
+  <li>Arithmetic in base b: carry when a column reaches b; <b>a borrow adds b</b> (not 10).</li>
+</ul>
+<div class="trap"><b>Trap:</b> borrowing 10 in a base-8 subtraction gives the classic wrong option. Seeing digit 5 means b ≥ 6.</div>
+</div>
+
+<!-- 9 -->
+<div class="card">
+<h2><span class="id">9</span>Operators defined by a formula</h2>
+<ul>
+  <li>Substitute exactly as defined; <b>order matters</b> (p ⊙ q may ≠ q ⊙ p); evaluate <b>innermost brackets first</b>.</li>
+  <li><b>Identity</b> e: a ∗ e = a for <b>every</b> a → e must be a constant, independent of a. <span class="small">a∗x = ax + a + x: ax + x = 0 ⇒ x(a+1) = 0 for all a ⇒ x = 0.</span></li>
+  <li>Clear denominators before solving; then <b>plug the options back in</b> to check.</li>
+</ul>
+</div>
+
+</body>
+</html>
