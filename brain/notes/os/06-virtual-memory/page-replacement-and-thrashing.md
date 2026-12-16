@@ -32,10 +32,14 @@ Stack algorithms (LRU, OPT) satisfy $M(t, n) \subseteq M(t, n+1)$ and never suff
 - **Local replacement and thrashing:**
   - *Confusion:* Thinking local replacement allows a thrashing process to directly steal page frames from others.
   - *The click:* Frame stealing is prohibited under local replacement by definition. Thrashing can indirectly slow other processes via disk queue contention, but it cannot steal their allocated memory frames. Only global replacement allows direct frame theft.
+- **Dirty bit tracking on read hits (`os-mock-01` Q18):**
+  - *Confusion:* In a hurry, counted $3$ write-backs instead of $4$.
+  - *The click:* Write `(page, D)` explicitly in every LRU slot on paper: `W` sets `D = 1`, `R` on a hit **keeps `D` unchanged** (`1` stays `1`), and write-backs happen only when a `D = 1` frame is **evicted**.
 
 ## GATE traps
 - **Belady's anomaly in Clock:** Clock approximates LRU, but because it relies on FIFO pointer movement, it is NOT a stack algorithm and can suffer Belady's anomaly.
 - **Clock pointer advance:** When clearing $R = 1 \to 0$, the pointer *must* advance. It does not stop until it finds an $R = 0$.
+- **Dirty bit `D` in replacement traces:** A read hit `R(p)` **never clears `D = 1`** (`D` clears only on eviction/write-back); do not count a dirty page still resident at the end as a write-back.
 - **Working set window $\Delta$:**
   - $\Delta$ too small $\implies$ misses portions of active locality.
   - $\Delta$ too large $\implies$ overlaps multiple distinct execution phases, wasting memory.
