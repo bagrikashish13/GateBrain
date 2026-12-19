@@ -3,7 +3,7 @@
 Updated Sat 19 Dec 2026.
 
 - Exam planned for Sat 6 Feb. Main block: Complexity → DS → Algo by 1 Jan, DL/COA/CN 2–11 Jan (25 items skipped); mocks 12 Jan–1 Feb. DBMS by 16 Dec, CD by 23 Dec.
-- Cleaned up old mock tests/results; ready to take: `os-mock-02` (50 Qs, 78m). Kept all syllabus unit tests (`c-ut-*`, `c-stage`, `dbms-ut-01`) and study notes.
+- Cleaned up old mock tests/results; ready to take: `os-mock-02` (50 Qs, 78m) and `c-core-mock-01` (30 Qs, 45m). Kept all syllabus unit tests (`c-ut-*`, `c-stage`, `dbms-ut-01`) and study notes.
 - Next items: Aptitude `GA02.11`, DS `D01.10`, CD `CD02.1`, DBMS `DB04.3`.
 - Teaching style (her rule, 25 Nov): from zero, step by step, no line cap, "Got it?" per step, full theory before questions.
 - Fri 27: Heavy self-doubt check-in (ability/IQ worry); keep pace zero-pressure and step-by-step.
