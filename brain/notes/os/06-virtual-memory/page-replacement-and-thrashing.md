@@ -40,6 +40,7 @@ Stack algorithms (LRU, OPT) satisfy $M(t, n) \subseteq M(t, n+1)$ and never suff
 - **Belady's anomaly in Clock:** Clock approximates LRU, but because it relies on FIFO pointer movement, it is NOT a stack algorithm and can suffer Belady's anomaly.
 - **Clock pointer advance:** When clearing $R = 1 \to 0$, the pointer *must* advance. It does not stop until it finds an $R = 0$.
 - **Dirty bit `D` in replacement traces:** A read hit `R(p)` **never clears `D = 1`** (`D` clears only on eviction/write-back); do not count a dirty page still resident at the end as a write-back.
+- **LRU vs. FIFO off-by-1 slips:** In LRU, **every hit moves the page to MRU** (do not leave it in FIFO order); mark hits with `H` vs. faults with `F` explicitly before summing expressions like $F_{\text{FIFO}} + F_{\text{LRU}} - F_{\text{OPT}}$.
 - **Working set window $\Delta$:**
   - $\Delta$ too small $\implies$ misses portions of active locality.
   - $\Delta$ too large $\implies$ overlaps multiple distinct execution phases, wasting memory.
