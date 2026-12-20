@@ -1,6 +1,6 @@
 ---
 title: OS · Paging Address Translation Quiz 01
-duration: 18
+duration: 35
 created: 2026-12-20
 description: 6 GATE-calibrated questions (2×1-mark + 4×2-mark = 10 marks; 2 MCQ, 1 MSQ, 3 NAT) focused on paging logical-to-physical address translation, non-nibble page splits, and PTE/page-table sizing.
 ---
