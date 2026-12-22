@@ -1,12 +1,12 @@
 # Prep summary
 
-Through: 2026-W50
+Through: 2026-W51
 
 ## Where she is
 - OS, TOC done before GateBrain started (15 Oct). Compiler Design in progress (CD01 cleared, CD02 next).
 - C Programming: 100% completed (188/188 items done, `c-stage` analysed at 72%).
 - Data Structures: in progress (`D01.10` next); Complexity & Searching paused at `X01.6` (any main-block subject in any order).
-- 2nd block: GA numbers (`GA01.11`), CD grammars (`CD02.1`), DBMS relational algebra (`DB03.8`).
+- 2nd block: GA (`GA02.11`), CD (`CD02.1`), DBMS (`DB04.3`).
 - Teaching: from zero, step by step, no line cap, full theory before questions (her rule, 25 Nov).
 - Target: Top 7 IITs (65–70 marks).
 
@@ -33,3 +33,4 @@ Through: 2026-W50
 - W48 (23–29 Nov): Teaching style updated (no line cap, from zero, "Got it?" per step, full theory before questions). Self-doubt check-in (Fri 27) reassured from repo evidence; `X01.1–X01.5` completed.
 - W49 (30 Nov–6 Dec): Main block subjects opened in any order (strict inside each); DS started (`D01.1–D01.9`) and GA/DBMS progressed. Spread 16 revision backlog notes over 2–31 Dec (`revision-hold.json`).
 - W50 (7–13 Dec): Cleaned test data & old DBMS/TOC revision notes; created `os-c-mock-01` (OS Q4 analysed, `[[bankers-algorithm]]`). Rescheduled plan (GA 1 unit/day, DBMS by 16 Dec, CD by 23 Dec, main block by 11 Jan). Completed GA01 (`[[numbers-and-bases]]`); pushed task drag-to-reorder.
+- W51 (14–20 Dec): Finished DBMS DB03 (`DB04.3` next). Cleaned old mocks; built `os-mock-02`, `c-core-mock-01`, `os-mem-vm-mock-01` (`21/35`, Q7/Q12 analysed), `os-paging-translation-quiz-01` (`6.67/10`). Notes across RR I/O, paging translation, SJF/SRTF, Peterson's, semaphores, RA.
