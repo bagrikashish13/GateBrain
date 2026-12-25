@@ -29,6 +29,7 @@ Hard links share the same inode and increment `i_nlink`; they cannot span filesy
 - **Target `i_nlink` during soft linking:** Creating 100 soft links to a file leaves the original file's `i_nlink` unchanged at 1.
 - **Dangling links:** When the original file is deleted, soft links still exist on disk (their own inode is untouched), but attempting to open them throws `ENOENT` (file not found).
 - **Directory cycles:** GATE MSQs often state "users can hard-link directories to create shortcuts" — always **FALSE**.
+- **Recreating a deleted filename (`os-dbms-toc-c-cd-mock-01` Q7):** If `a.txt` is deleted and a new `a.txt` is created later (new inode), an existing hard link still reads the **old** inode's data (`i_nlink = 1`), whereas a soft link resolves to the **new** `a.txt`.
 
 ## Example
 File `report.txt` (Inode #50, `i_nlink = 1`):
