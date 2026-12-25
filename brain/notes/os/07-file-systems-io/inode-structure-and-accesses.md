@@ -20,6 +20,12 @@ Pointers per block $P = \frac{\text{Block Size}}{\text{Pointer Size}}$. Assuming
   | $D \le B_i < D + P$ | Single Indirect | **2** (1 Index block + 1 Data block) |
   | $D + P \le B_i < D + P + P^2$ | Double Indirect | **3** (2 Index blocks + 1 Data block) |
   | $B_i \ge D + P + P^2$ | Triple Indirect | **4** (3 Index blocks + 1 Data block) |
+- **Counting total allocated blocks (data + indirect) for file size $S$ (`os-dbms-toc-c-cd-mock-01` Q10):**
+  1. Data blocks $N_{\text{data}} = \lceil S / B \rceil$.
+  2. Fill tiers in order ($D$, $P$, $P^2$, $P^3$); unused tiers take $0$ index blocks.
+  3. For any partially filled tier with $r$ remaining data blocks:
+     - **Double-indirect:** $1 + \lceil r / P \rceil$ index blocks.
+     - **Triple-indirect (bottom-up):** $L_3 = \lceil r / P \rceil$, $L_2 = \lceil L_3 / P \rceil$, $L_1 = 1 \implies L_1 + L_2 + L_3$ index blocks.
 
 ## Where I got confused → what made it click
 - **Offset to block mapping:**
