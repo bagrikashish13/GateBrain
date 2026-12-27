@@ -16,4 +16,5 @@
 
 ## GATE traps
 - **Reassembly trap (`0x57` + `13`-bit offset $\neq$ `0x573A8`):** With $8\text{ KB}$ ($13$-bit offset), the $13$th offset bit shares the middle hex digit with the lowest bit of the $7$-bit VPN. Pack the bits `[1010111 | 1 | 3A8]` = `1010 1111 3A8` = `0xAF3A8` before writing hex.
+- **Reverse translation paste trap (`0x1A3` + `14`-bit offset $\neq$ `0x1A3B8C`):** Never paste a $10$-bit VPN straight before the lower $12$-bit hex offset (`B8C`), or you drop the $2$ upper offset bits (`00` from the border hex digit `4`) and get a $22$-bit address. Glue those $2$ bits onto the right of VPN (`0x1A3` $\times 4 + 0 = \text{0x68C}$) $\to$ `0x68CB8C`. Always verify total hex digits match the address width ($20$ bits $= 5$ hex digits; $24$ bits $= 6$).
 - **Word-addressable trap:** Convert page size into **words** first ($\text{words/page} = \text{page size} / \text{word size}$) before taking $\log_2$ for offset bits.
