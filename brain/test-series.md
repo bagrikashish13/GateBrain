@@ -8,6 +8,8 @@ Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syl
 - About 7.5 hours a day: she added Aptitude and English on top and chose not to cut anything (28 Dec).
 - Aptitude 1 hour a day from 29 Dec, plus English 15 min a day: see "Aptitude and English". Neither is in the mixed or focus tests.
 
+- DBMS queries (algebra, SQL, calculus) as lessons: only when she asks, never in a plan file (`brain/syllabus/README.md`, "DBMS queries, her way"). They still come in the tests.
+
 ## Two tests a day
 1. **Morning, mixed (`series-mix-NN`):** 20 questions, 30 marks, 55 min. 4 per subject: two 1-mark, two 2-mark. All 1-mark questions first, then the 2-mark ones.
 2. **Evening, focus (`series-focus-NN`):** 10 questions, 15 marks (5 + 5), 30 min, one subject. The agent chooses: the weakest topics with the most marks. No subject waits more than 6 days. No focus test on Sundays from 10 Jan (Aptitude section instead).

@@ -21,6 +21,7 @@ import {
   drill,
   isAnytime,
   isAptitude,
+  isQuery,
   isLaned,
   isLater,
   laneKey,
@@ -58,7 +59,7 @@ const today = dayKey(new Date());
 const HELP = `npm run syllabus -- <command>
 
   next [track|subject]  the exact next step on every dated track (the default), or on one track:
-                        main; the 2nd block's ga, cd, dbms; the untimed os, toc, verbal (Anytime,
+                        main; the 2nd block's ga, cd; the untimed dbms, os, toc, verbal (Anytime,
                         only when she asks); maths (Last, only once the 2nd block is done).
                         The main block's subjects can be taken in any order, each strictly in its own:
                         c, cx, ds, algo, dl, coa, cn
@@ -131,7 +132,8 @@ function printItem(item: Item, s: State): void {
   console.log(`${item.id} [${KIND_NAME[item.kind]}${SEEN().has(item.id) ? ", seen before this syllabus" : ""}] ${item.text}`);
   if (!item.pyqs.length) return;
   const { must, extra, held } = drill(item, s.pyqs);
-  console.log(`  Solve with the student, one at a time, ${isAptitude(item) ? "CS papers first" : "newest first"}:`);
+  if (must.length) console.log(`  Solve with the student, one at a time, ${isAptitude(item) ? "CS papers first" : "newest first"}:`);
+  else console.log(`  No PYQ to show yet: use fresh questions of your own, in GATE style.`);
   for (const p of must) console.log(`    ${p.id.padEnd(12)} ${marksText(p).padEnd(10)} ${p.url ?? "(no link: search the id)"}`);
   if (extra.length) console.log(`  ${isAptitude(item) ? "More" : "Older"}, for extra practice only if the student wants: ${extra.map((p) => p.id).join(", ")}`);
   if (held.length) console.log(`  Held back for the mocks, never show or mention: ${held.map((p) => p.id).join(", ")}`);
@@ -167,9 +169,11 @@ function printNext(n: Next): void {
       printOrder(n.item);
       const after = n.pending.slice(1, 4);
       if (after.length) console.log(`\nThen, in this order:\n${after.map((i) => `  ${i.id} [${KIND_NAME[i.kind]}] ${i.text}`).join("\n")}`);
-      const anytime = isAnytime(trackOfUnit(state.sequence, n.unit.id));
+      const anytime = ["os", "toc"].includes(trackOfUnit(state.sequence, n.unit.id)); // finished before the syllabus: practice only
       const how = isAptitude(n.item)
         ? `How: her way for aptitude (brain/test-series.md, "Aptitude and English"). Tiny messages of 2-4 short lines, one idea each, then wait. Teach first, always. ${n.item.kind === "Q" ? "Show one question of this kind fully solved, solve the next one together, then she tries one alone" : "After the idea, one tiny example together, then one easy one alone"}. Stuck: one small hint first, then the solution in tiny steps.`
+        : isQuery(n.item)
+        ? "How: her way for DBMS queries (brain/syllabus/README.md, \"DBMS queries, her way\"). A story with two tiny tables, 2-4 short lines a message, one step of the query at a time, then wait. Teach first; then she plays the database and says which rows survive the step. Stuck: one small hint, then the answer in tiny steps."
         : anytime && n.item.kind === "Q"
           ? `How: practice. She finished this subject before the syllabus, so she solves these PYQs herself, one at a time, newest first, before you show any method. Tick when she gets the last one right without a hint. If she misses one, find the gap, teach just that from her notes (brain/notes/${n.unit.notes}/), then she redoes it.`
           : anytime && n.item.kind === "L"

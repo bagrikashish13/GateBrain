@@ -224,9 +224,11 @@ export function validate(catalog: Catalog, pyqs: Map<string, Pyq>, sequence: Seq
 
 /** Aptitude patterns draw on every branch's papers: at least this many must-solve PYQs each, CS papers first. */
 export const BRANCH_MUST = 2;
-/** CS aptitude questions from this year on are held back for the mocks before the exam: never shown while teaching. */
+/** CS questions from this year on are held back for the mocks before the exam: never shown while teaching. */
 export const HELD_FROM = 2025;
 export const isAptitude = (item: Item): boolean => /^(GA|VA)/.test(item.unit);
+/** DBMS queries: relational algebra, SQL and tuple calculus, taught in a style of their own. */
+export const isQuery = (item: Item): boolean => /^DB0[3-8]$/.test(item.unit);
 
 /**
  * Must-solve PYQs first: everything since 2014 from the CS papers, plus an older one when there are few. Newest
@@ -238,7 +240,7 @@ export function drill(item: Item, pyqs: Map<string, Pyq>): { must: Pyq[]; extra:
   const aptitude = isAptitude(item);
   // Branches often reprint the CS question in the same year, so a same-year one in the same pattern may be its twin.
   const heldYears = new Set(cited.filter((p) => p.paper === "CS" && p.year >= HELD_FROM).map((p) => p.year));
-  const isHeld = (p: Pyq) => aptitude && heldYears.has(p.year);
+  const isHeld = (p: Pyq) => heldYears.has(p.year);
   const held = cited.filter(isHeld);
   const all = cited.filter((p) => !isHeld(p));
   if (item.kind === "L") return { must: all.slice(0, 1), extra: all.slice(1), held };

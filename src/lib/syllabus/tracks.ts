@@ -1,8 +1,8 @@
 // Tracks run side by side, each in its own strict order with its own tests:
 // - the main block (C, Complexity, DS, Algorithms, then Digital Logic, COA, Networks), whose subjects are lanes:
 //   any of them may be studied at any time, each in its own strict order and held only by its own tests;
-// - the 2nd block: Aptitude (quant, analytical, spatial), Compiler Design and DBMS, all three every day;
-// - Anytime: OS, TOC and Verbal Aptitude, practised whenever the student likes (no dates, never in the plan);
+// - the 2nd block: Aptitude (quant, analytical, spatial) and Compiler Design, every day;
+// - Anytime: DBMS (no dates since 29 Dec 2026, her ask), OS, TOC and Verbal Aptitude, studied whenever the student likes (no dates, never in the plan);
 // - Last: Maths, the lowest priority, taken up only once the 2nd block is done (no dates; it may be dropped).
 // A step without a track is on the main one. Pure, and shared by syllabus.ts and order.ts.
 
@@ -19,10 +19,10 @@ export const TRACK_NAME: Record<Track, string> = {
   verbal: "Verbal",
 };
 /** The 2nd block: dated tracks done every day side by side, after the main block's hours. */
-export const SECOND_BLOCK: Track[] = ["ga", "cd", "dbms"];
+export const SECOND_BLOCK: Track[] = ["ga", "cd"];
 export const SECOND_BLOCK_NAME = "2nd block";
 /** The untimed tracks: no target dates, never in the day's plan, shown together as "Anytime". */
-export const ANYTIME: Track[] = ["os", "toc", "verbal"];
+export const ANYTIME: Track[] = ["dbms", "os", "toc", "verbal"];
 export const ANYTIME_NAME = "Anytime";
 /** Lowest priority: no dates, never in the day's plan, started only when the 2nd block is finished. */
 export const LATER: Track[] = ["maths"];

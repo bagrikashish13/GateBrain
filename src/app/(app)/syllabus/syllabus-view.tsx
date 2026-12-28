@@ -77,8 +77,8 @@ const toggleIn = (set: Dispatch<SetStateAction<Set<string>>>, id: string) =>
   });
 
 /**
- * The tracks shown together: the main block; the 2nd block (Aptitude, CD, DBMS, all three every day); the untimed
- * ones as one "Anytime" group (OS, TOC, Verbal); and "Last, if time allows" (Maths). Undated groups get one card.
+ * The tracks shown together: the main block; the 2nd block (Aptitude and CD, every day); the untimed
+ * ones as one "Anytime" group (DBMS, OS, TOC, Verbal); and "Last, if time allows" (Maths). Undated groups get one card.
  */
 type Group = { key: string; name: string; undated: boolean; tracks: TrackView[] };
 function groupsOf(tree: SyllabusTree): Group[] {

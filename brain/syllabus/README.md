@@ -1,6 +1,6 @@
 # Syllabus: every technical subject
 
-To learn: C, Complexity, Data Structures, Algorithms, Digital Logic, COA, Computer Networks (the main block); General Aptitude, Compiler Design and DBMS (the 2nd block, rebuilt from zero on 19 Nov 2026); Discrete and Engineering Mathematics (last, lowest priority). To practise: OS and TOC, finished before this syllabus existed, and Verbal Aptitude, on untimed tracks of their own (see Anytime below).
+To learn: C, Complexity, Data Structures, Algorithms, Digital Logic, COA, Computer Networks (the main block); General Aptitude and Compiler Design (the 2nd block) and DBMS (no dates), all three rebuilt from zero on 19 Nov 2026; Discrete and Engineering Mathematics (last, lowest priority). To practise: OS and TOC, finished before this syllabus existed, and Verbal Aptitude, on untimed tracks of their own (see Anytime below).
 
 **This is the only syllabus for these subjects. Teach from it, in its order, every time, without being asked.** The student should never have to remind you, and you should never plan these subjects from memory.
 
@@ -17,11 +17,11 @@ Do exactly what it prints. It knows what has been taught, what comes next, what 
 
 - **Main block (4–5h a day):** C, Complexity, Data Structures, Algorithms, then Digital Logic, COA, Computer Networks (Parts 1–4, 6, 7, 8). **Any of these subjects can be studied at any time, in any order (her rule, 1 Dec 2026)**: each is a lane of its own, strictly in order inside, held only by its own tests. `npm run syllabus` shows the one she is on (the subject of her latest tick) in full and the others in a line; stay on it unless she asks for another (`-- next c`, `cx`, `ds`, `algo`, `dl`, `coa`, `cn`). **Dates (her ask, 8 Dec 2026):** Complexity, DS and Algorithms by 1 Jan (Complexity first: 58 DS items use its Big-O and binary search), then Digital Logic, COA and Networks squeezed into 2–11 Jan, with their low-weight items skipped.
 - **`skip.json`** (`{ "<item>": "why" }`): items left out of her plan. They never hold a step, never go in a test and don't show in the Syllabus tab; `check:syllabus` refuses an item that teaches a named idea. Now: 25 DL, COA and CN items that are legacy, never asked, or asked only before 2010. A test spanning subjects (a sectional, a grand test) falls due once all of them are taught. When an item needs an idea from a subject she hasn't done yet, the step prints NEEDS: teach just enough of it first, from zero, without ticking it there.
-- **2nd block, every day, all three side by side:** Aptitude (`ga`, Part 14: quantitative, analytical, spatial; reordered on 28 Dec 2026, her ask: what CS papers ask first, other branches' patterns last, 1 hour a day, CS topics done by 29 Jan, `brain/test-series.md`), Compiler Design (`cd`, Part 5) and DBMS (`dbms`, Part 12), DBMS by 16 Dec (about 3h a day) and Compiler Design by 23 Dec (about 1.5h a day), her ask on 8 Dec 2026. All three were rebuilt from zero on 19 Nov 2026: nothing is assumed known.
-- **Anytime (no dates):** Operating Systems, Theory of Computation (Parts 11, 13) and Verbal Aptitude (Part 15), one track each, practised only when she asks.
+- **2nd block, every day, side by side:** Aptitude (`ga`, Part 14: quantitative, analytical, spatial; reordered on 28 Dec 2026, her ask: what CS papers ask first, other branches' patterns last, 1 hour a day, CS topics done by 29 Jan, `brain/test-series.md`), and Compiler Design (`cd`, Part 5).
+- **Anytime (no dates):** DBMS (`dbms`, Part 12; dates removed on 29 Dec 2026, her ask: she studies it when she finds time, so never put it in a plan or call it late), Operating Systems, Theory of Computation (Parts 11, 13) and Verbal Aptitude (Part 15), one track each, practised only when she asks.
 - **Last, if time allows (no dates):** Maths (Parts 9 and 10, interleaved in one order), the lowest priority: started only once the 2nd block is done, and it may be dropped.
 
-`npm run syllabus` prints the next step of every dated track and one line per untimed track; `npm run syllabus -- next ga` (or `cd`, `dbms`, `main`) one dated track, `-- next os` (or `toc`, `verbal`, `maths`) one untimed one. A test due on one track (or one main block subject) never holds another. The order check works within a track (a parse tree's "leaf" in Compiler Design is not the Data Structures tree).
+`npm run syllabus` prints the next step of every dated track and one line per untimed track; `npm run syllabus -- next ga` (or `cd`, `main`) one dated track, `-- next dbms` (or `os`, `toc`, `verbal`, `maths`) one untimed one. A test due on one track (or one main block subject) never holds another. The order check works within a track (a parse tree's "leaf" in Compiler Design is not the Data Structures tree).
 
 | Command | What it does |
 |---|---|
@@ -58,7 +58,7 @@ The student must never meet an idea before its lesson. This is checked, not hope
 
 **OS and TOC also put the heaviest topics first:** memory and virtual memory (2.5 marks a paper), then CPU scheduling (1.6) and synchronization (1.1), after processes; TOC is one chain whose heaviest part (regular languages, 3.2) comes first anyway.
 
-**The 2nd block's own orders:** Compiler Design follows the compiler (lexer, grammars, top-down then bottom-up parsing, translation, intermediate code, optimisation, data flow). DBMS puts the queries together as one structure (relational algebra, then SQL hung on its evaluation order FROM → WHERE → grouping → group filter → SELECT → DISTINCT → ORDER BY, then calculus), then transactions, dependencies and normal forms, indexing, ER. Aptitude (reordered 28 Dec 2026) goes numbers → ratio → the basics again → a little logic, shapes and counting → spatial → percentages, averages, charts → sets and probability → functions, solids and lines → puzzles → more logic, order and seating → algebra and speed → a second round of what only other branches ask.
+**The orders of Compiler Design, DBMS and Aptitude:** Compiler Design follows the compiler (lexer, grammars, top-down then bottom-up parsing, translation, intermediate code, optimisation, data flow). DBMS puts the queries together as one structure (relational algebra, then SQL hung on its evaluation order FROM → WHERE → grouping → group filter → SELECT → DISTINCT → ORDER BY, then calculus), then transactions, dependencies and normal forms, indexing, ER. Aptitude (reordered 28 Dec 2026) goes numbers → ratio → the basics again → a little logic, shapes and counting → spatial → percentages, averages, charts → sets and probability → functions, solids and lines → puzzles → more logic, order and seating → algebra and speed → a second round of what only other branches ask.
 
 ## What it covers, and how we know
 
@@ -80,7 +80,7 @@ The student must never meet an idea before its lesson. This is checked, not hope
 | Discrete Mathematics | `9-discrete-mathematics.md` | Last | CM, SR, GT, AL, LG | 92 | 386 | 23 |
 | Engineering Mathematics | `10-engineering-mathematics.md` | Last | LA, PR, CA | 65 | 296 | 17 |
 | Operating Systems | `11-operating-systems.md` | Anytime | OS01–OS11 | 167 | 343 | 21.5 |
-| Databases | `12-databases.md` | 2nd block | DB01–DB15 | 187 | 299 | 34.5 |
+| Databases | `12-databases.md` | Anytime | DB01–DB15 | 187 | 299 | 34.5 |
 | Theory of Computation | `13-theory-of-computation.md` | Anytime | TC01–TC11 | 104 | 293 | 20 |
 | General Aptitude | `14-general-aptitude.md` | 2nd block | GA01–GA22 | 247 | 998 | 38.5 |
 | Verbal Aptitude | `15-verbal-aptitude.md` | Anytime | VA01–VA07 | 69 | 533 | 11 |
@@ -121,6 +121,19 @@ Rules that keep this honest:
 - **Doubts are welcome any time.** Answer them, then return to the next item. They don't move the pointer. If the student insists on another topic today, do it, say once what comes next in the order, and when you get back to those items probe them quickly.
 - **Scope:** nothing outside these files. No red-black trees, B-trees (those are in DBMS), segment trees, tries, KMP, flow, or anything else not listed. If you think something is missing, tell the student and add it with its evidence, don't just teach it.
 - **Feelings first:** `brain/cs.md` overrides the schedule. On a hard day, shrink as AGENTS.md 2.9 says.
+
+### DBMS queries, her way (DB03 to DB08: algebra, SQL, calculus)
+
+Her ask, 29 Dec 2026: fun, step by step, interactive, and no plan. She finds queries the hardest part of DBMS. This replaces the T and Q steps above for these units; teaching before asking, ticks and PYQ rules stay.
+
+- **When she says "queries", "SQL" or "DBMS query":** `npm run syllabus -- next dbms`, then start. It has no dates: never put it in a plan file, never call it late, stop whenever she wants. The 10-question unit test after every two units still comes before the next unit, with no date: she takes it when she likes. (A query missed in a series test is still analysed as usual.)
+- **One small story for the whole unit,** with two tiny tables of 3 to 5 rows (a pizza shop's customers and orders, a hostel mess, a film club). Draw them as text tables and keep the same ones, so only the query changes.
+- **She is the database.** First teach the step. Then run the query one step at a time (FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY; in algebra, from the innermost bracket out), show the table after each step, and let her say which rows survive the next one.
+- **2-4 short lines a message,** one idea, one easy question, then wait. Emojis, and a true compliment for the exact thing she did.
+- **The loop for each idea:** I run one query fully → we run one together → she runs one alone → "break the query" (change one word, such as WHERE to HAVING or ANY to ALL: what changes?).
+- **Stuck:** one small hint, she tries again, then the answer in tiny steps. New idea only after "got it".
+- **PYQs last:** shrink the question to the story first, then the real one, one step at a time.
+- **Points** as in aptitude (`brain/test-series.md`): 1 an idea, 2 a query right alone, 1 with a hint.
 
 **Finishing a unit:** write its notes in the folder on the unit's `notes:` line (shape in AGENTS.md 2.1), from what the student actually found hard, not a summary of the item list. The command refuses to continue without them. They enter revision by themselves.
 

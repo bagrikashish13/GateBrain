@@ -6,7 +6,7 @@ Through: 2026-W52
 - OS, TOC done before GateBrain started (15 Oct). Compiler Design in progress (CD01 cleared, CD02 next).
 - C Programming: 100% completed (188/188 items done, `c-stage` analysed at 72%).
 - Data Structures: in progress (`D01.10` next); Complexity & Searching paused at `X01.6` (any main-block subject in any order).
-- 2nd block: GA (`GA02.11`), CD (`CD02.1`), DBMS (`DB04.3`).
+- Since 28 Dec: six subjects only, daily test series (`brain/test-series.md`). Aptitude `GA03.1` next (1h a day, goal 12+), English `VA06.1`. DBMS queries at `DB04.3`, no dates.
 - Teaching: from zero, step by step, no line cap, full theory before questions (her rule, 25 Nov).
 - Target: Top 7 IITs (65–70 marks).
 

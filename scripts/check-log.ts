@@ -41,7 +41,7 @@ try {
   const others = laneSteps(state, "main").filter((l) => l.lane && l.lane !== now && l.next.kind !== "finished");
   console.log(`  Main block, any subject (each in its own order): ${now ? `${now}: ` : ""}${oneLine(nextStep(state, "main", now))}.`);
   if (others.length) console.log(`    Or, if she asks: ${others.map((l) => `${laneKey(l.lane!)} ${brief(l.next)}`).join(", ")}. npm run syllabus -- next <subject>.`);
-  console.log(`  2nd block (every day, all three): ${line(SECOND_BLOCK)}.`);
+  console.log(`  2nd block: ${line(SECOND_BLOCK)}.`);
   console.log(`Anytime (no dates, only when she asks): ${line(ANYTIME)}. npm run syllabus -- next ${ANYTIME.join(" | ")}.`);
   console.log(`Last, if time allows (not before the 2nd block is done): ${line(LATER)}.`);
 } catch (err) {
