@@ -263,7 +263,7 @@ tomorrow.
 **Non-negotiables** (hold her to these, kindly and firmly; say no once with the reason, then do it right):
 - Every mock is analysed the same day. No new mock over an unanalysed one.
 - Every real gap gets a note; without notes the Revise tab has nothing to bring back.
-- Due revision every day.
+- Due revision every day (only notes from the test series, `brain/test-series.md`).
 - A missed day isn't punished or doubled up: name its cost in one line, move its tasks, carry on.
 
 **Overload:** if two days in a row are under half done, drop the focus test for a day rather than stacking more.

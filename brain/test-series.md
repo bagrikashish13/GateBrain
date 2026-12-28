@@ -55,6 +55,11 @@ Up one level after **70% of that subject's marks in two mixed tests in a row**. 
 - Order: wrong and skipped, most marks first. Teach the top ones fully from zero, about 2 hours a day. Slips and slow ones: one short message each. What doesn't fit goes into the evening focus test or the next morning.
 - A note per real gap, as in AGENTS.md 2.4.
 
+## Revision: only from this series (her rule, 28 Dec)
+- Every note written before the series is in `brain/revision-skip.json`: never revise it or bring up its backlog. The notes and their history stay.
+- A gap from a series test: write a new note, or add to the old note that fits and **take that note out of the skip file**, in the same commit. Then it comes up for revision.
+- First revision is 30 Dec at the earliest. Nothing due = use the 30 minutes for learning.
+
 ## Gaps carried over from the closed mocks
 `os-mem-vm-mock-01`, `os-mem-vm-mock-02`, `os-mock-03` and `os-dbms-toc-c-cd-mock-01` were closed on 28 Dec at her choice. Bring these back with **fresh** questions; strike one off once she gets it right:
 - OS: address translation and multilevel tables, page replacement and faults, EMAT, scheduling numericals, semaphore min/max values, fork counting, Banker's, inode and disk numericals
