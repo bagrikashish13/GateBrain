@@ -2,7 +2,7 @@
 
 Official GATE 2027 wording: "Verbal aptitude: basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, and other parts of speech); basic vocabulary (words, idioms, and phrases in context); reading and comprehension; narrative sequencing."
 
-10 min a day from 29 Dec 2026 until the exam (her ask, `brain/test-series.md`), no dates. Built from zero on 19 Nov 2026, from every GATE paper's verbal PYQs (all branches, 2010–2026). About 3–4 of the 15 GA marks in the CS papers, 1–2 questions a set since 2023.
+15 min a day from 29 Dec 2026 until the exam (her ask, `brain/test-series.md`), no dates. Built from zero on 19 Nov 2026, from every GATE paper's verbal PYQs (all branches, 2010–2026). About 3–4 of the 15 GA marks in the CS papers, 1–2 questions a set since 2023.
 Order (28 Dec 2026), most marks in the CS papers first: reading and inference (VA06), sentence completion (VA05), vocabulary (VA04), ordering sentences (VA07), then grammar (VA03, VA02, VA01).
 
 ## VA01 · Verbs and tenses

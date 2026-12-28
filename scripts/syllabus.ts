@@ -246,7 +246,7 @@ function printBoth(): void {
   }
   const anytime = tracks.filter(isAnytime);
   if (anytime.length) {
-    console.log(`\n════ ANYTIME (no dates: only when she asks; Verbal is 10 min a day until the exam, brain/test-series.md) ════`);
+    console.log(`\n════ ANYTIME (no dates: only when she asks; Verbal is 15 min a day until the exam, brain/test-series.md) ════`);
     for (const t of anytime) console.log(`${TRACK_NAME[t]}: ${oneLine(nextStep(state, t))}.`);
     console.log(`Full next step for one: npm run syllabus -- next ${anytime.join(" | ")}`);
   }

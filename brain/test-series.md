@@ -5,12 +5,12 @@ Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syl
 ## Scope
 - Only OS, DBMS, TOC, Compiler Design, C, and General Aptitude. No DS, Algorithms, DL, COA, CN or Maths. She was told these six carry about 49 marks and chose them as final.
 - Marks a paper, average of the ten CS papers 2021-2026: OS 8.0, TOC 7.4, DBMS 7.1, CD 6.8, C 4.6, GA 15.
-- 6-7 hours a day.
-- Aptitude 30 min a day from 29 Dec, 45 min from 4 Jan, plus English 10 min a day: see "Aptitude and English". Neither is in the mixed or focus tests.
+- About 7.5 hours a day: she added Aptitude and English on top and chose not to cut anything (28 Dec).
+- Aptitude 1 hour a day from 29 Dec, plus English 15 min a day: see "Aptitude and English". Neither is in the mixed or focus tests.
 
 ## Two tests a day
 1. **Morning, mixed (`series-mix-NN`):** 20 questions, 30 marks, 55 min. 4 per subject: two 1-mark, two 2-mark. All 1-mark questions first, then the 2-mark ones.
-2. **Evening, focus (`series-focus-NN`):** 10 questions, 15 marks (5 + 5), 30 min, one subject. The agent chooses: the weakest topics with the most marks. No subject waits more than 5 days.
+2. **Evening, focus (`series-focus-NN`):** 10 questions, 15 marks (5 + 5), 30 min, one subject. The agent chooses: the weakest topics with the most marks. No subject waits more than 6 days. No focus test on Sundays from 10 Jan (Aptitude section instead).
 
 Write the mixed test the evening before. Write the focus test after the morning's analysis.
 
@@ -46,9 +46,10 @@ Up one level after **70% of that subject's marks in two mixed tests in a row**. 
 | C | 1 | 0 |
 
 ## Aptitude and English (her decisions, 28 Dec)
-Goal: **12+ of 15** (about 11.5 marks aptitude, 3.5 English). She is weak here and must not feel dragged down.
+Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: every CS topic done by 29 Jan; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.
 - **When:** first thing in the morning, before the mixed test. Aptitude `npm run syllabus -- next ga`, then English `-- next verbal`. It carries on during the longer mocks.
-- **Order:** exactly as the command prints. GA03 re-teaches the forgotten basics from zero; then the small basics a topic needs, then the topics with the most marks. Patterns not asked in a CS paper since 2014 are the second round (GA19-GA22), only if time is left.
+- **Order:** exactly as the command prints. GA03 re-teaches the forgotten basics from zero; then the small basics a topic needs, then the topics with the most marks. Patterns not asked in a CS paper since 2014 are the second round (GA19-GA22), only once nothing taught is weak.
+- **Full section every Sunday from 10 Jan** (`ga-sec-NN`): 10 questions, 15 marks, 25 min, like the real one, on taught topics, analysed the same day. It takes the focus test's place that day. Report the marks against 12. From 25 Jan each longer mock has one.
 - **Never ask before teaching.** Idea → one example fully solved → one solved together → an easy one alone.
 - **Messages of 2-4 short lines**, one idea, then wait. Never a long paragraph. Daily-life stories, little text drawings, emojis, a true compliment for what she did.
 - **Stuck:** one small hint, she tries again, then the solution in tiny steps. Shortcut tricks only after the normal method makes sense.
