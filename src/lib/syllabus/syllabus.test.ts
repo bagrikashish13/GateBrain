@@ -157,14 +157,15 @@ describe("drill", () => {
     expect(d.extra.map((p) => p.id)).toEqual(["1989-1"]);
   });
 
-  it("tops a GA pattern up from the other branches' papers to four, CS first, the rest extra", () => {
+  it("tops a GA pattern up from the other branches' papers to two, CS first, the rest extra, and holds back new CS ones", () => {
     const branch = (id: string, year: number, paper: Pyq["paper"]): Pyq => ({ ...pyq(id, year), paper });
-    const ga = [pyq("2024s1-ga3", 2024), branch("CE2025s1-ga10", 2025, "CE"), branch("ME2023-ga4", 2023, "ME"), branch("EE2019-ga2", 2019, "EE"), branch("EC2016-ga1", 2016, "EC"), pyq("2012-60", 2012)];
+    const ga = [pyq("2026s1-ga5", 2026), branch("EE2026-ga5", 2026, "EE"), pyq("2024s1-ga3", 2024), branch("BT2024-ga3", 2024, "BT"), branch("CE2025s1-ga10", 2025, "CE"), branch("ME2023-ga4", 2023, "ME"), branch("EE2019-ga2", 2019, "EE"), branch("EC2016-ga1", 2016, "EC"), pyq("2012-60", 2012)];
     const map = new Map(ga.map((p) => [p.id, p]));
     const item = { id: "GA01.2", unit: "GA01", kind: "Q" as const, text: "x", pyqs: ga.map((p) => p.id), teaches: [], subtopic: null };
     const d = drill(item, map);
-    expect(d.must.map((p) => p.id)).toEqual(["2024s1-ga3", "CE2025s1-ga10", "ME2023-ga4", "EE2019-ga2"]);
-    expect(d.extra.map((p) => p.id)).toEqual(["EC2016-ga1", "2012-60"]);
+    expect(d.must.map((p) => p.id)).toEqual(["2024s1-ga3", "CE2025s1-ga10"]);
+    expect(d.extra.map((p) => p.id)).toEqual(["BT2024-ga3", "ME2023-ga4", "EE2019-ga2", "EC2016-ga1", "2012-60"]);
+    expect(d.held.map((p) => p.id)).toEqual(["2026s1-ga5", "EE2026-ga5"]);
   });
 });
 

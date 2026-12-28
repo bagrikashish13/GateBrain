@@ -222,30 +222,42 @@ export function validate(catalog: Catalog, pyqs: Map<string, Pyq>, sequence: Seq
 
 // ---- What a learner solves for a pattern
 
-/** GA patterns draw on every branch's papers: this many must-solve PYQs a pattern, CS papers first. */
-export const BRANCH_MUST = 4;
+/** Aptitude patterns draw on every branch's papers: at least this many must-solve PYQs each, CS papers first. */
+export const BRANCH_MUST = 2;
+/** CS aptitude questions from this year on are held back for the mocks before the exam: never shown while teaching. */
+export const HELD_FROM = 2025;
+export const isAptitude = (item: Item): boolean => /^(GA|VA)/.test(item.unit);
 
 /**
  * Must-solve PYQs first: everything since 2014 from the CS papers, plus an older one when there are few. Newest
- * first. A GA pattern also has the other branches' papers: they fill it up to BRANCH_MUST, newest first, and the
- * rest are extra practice (GA has some 1500 PYQs across the branches; all of them would not fit in 30 days).
+ * first. An aptitude pattern also has the other branches' papers (DA is one of them here): they fill it up to
+ * BRANCH_MUST, newest first, and the rest are extra practice. `held`: CS ones (and their reprints) kept unseen for the mocks.
  */
-export function drill(item: Item, pyqs: Map<string, Pyq>): { must: Pyq[]; extra: Pyq[] } {
-  const all = item.pyqs.map((id) => pyqs.get(id)).filter((p): p is Pyq => !!p);
-  if (item.kind === "L") return { must: all.slice(0, 1), extra: all.slice(1) };
-  const cs = all.filter((p) => isCsPaper(p.paper));
-  const branch = all.filter((p) => !isCsPaper(p.paper));
+export function drill(item: Item, pyqs: Map<string, Pyq>): { must: Pyq[]; extra: Pyq[]; held: Pyq[] } {
+  const cited = item.pyqs.map((id) => pyqs.get(id)).filter((p): p is Pyq => !!p);
+  const aptitude = isAptitude(item);
+  // Branches often reprint the CS question in the same year, so a same-year one in the same pattern may be its twin.
+  const heldYears = new Set(cited.filter((p) => p.paper === "CS" && p.year >= HELD_FROM).map((p) => p.year));
+  const isHeld = (p: Pyq) => aptitude && heldYears.has(p.year);
+  const held = cited.filter(isHeld);
+  const all = cited.filter((p) => !isHeld(p));
+  if (item.kind === "L") return { must: all.slice(0, 1), extra: all.slice(1), held };
+  const isCs = (p: Pyq) => (aptitude ? p.paper === "CS" : isCsPaper(p.paper));
+  const cs = all.filter(isCs);
+  const branch = all.filter((p) => !isCs(p));
   const modern = cs.filter((p) => p.year >= 2014);
   const older = cs.filter((p) => p.year < 2014);
   if (branch.length) {
     const fill = Math.max(0, BRANCH_MUST - modern.length);
     const pool = [...branch.filter((p) => p.year >= 2014), ...older, ...branch.filter((p) => p.year < 2014)];
-    const must = [...modern, ...pool.slice(0, fill)];
+    const years = new Set(modern.map((p) => p.year));
+    const fresh = pool.filter((p) => !years.has(p.year) && years.add(p.year)); // one a year: no reprints
+    const must = [...modern, ...[...fresh, ...pool.filter((p) => !fresh.includes(p))].slice(0, fill)];
     const taken = new Set(must.map((p) => p.id));
-    return { must, extra: all.filter((p) => !taken.has(p.id)) };
+    return { must, extra: all.filter((p) => !taken.has(p.id)), held };
   }
   const fromOlder = Math.max(0, 2 - modern.length);
-  return { must: [...modern, ...older.slice(0, fromOlder)], extra: older.slice(fromOlder) };
+  return { must: [...modern, ...older.slice(0, fromOlder)], extra: older.slice(fromOlder), held };
 }
 
 const newestYear = (item: Item, pyqs: Map<string, Pyq>) => Math.max(0, ...item.pyqs.map((id) => pyqs.get(id)?.year ?? 0));

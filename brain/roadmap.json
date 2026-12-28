@@ -5,6 +5,14 @@
   ],
   "daily": [
     {
+      "time": "30–45m",
+      "title": "Aptitude warm-up, in tiny steps"
+    },
+    {
+      "time": "10m",
+      "title": "English: reading and vocabulary"
+    },
+    {
       "time": "55m",
       "title": "Mixed test: 20 questions, all five subjects"
     },
@@ -27,10 +35,6 @@
     {
       "time": "45m",
       "title": "Its analysis"
-    },
-    {
-      "time": "45m",
-      "title": "Aptitude (from 4 Jan)"
     }
   ],
   "phases": [
@@ -309,7 +313,7 @@
           "text": "C (4.6): recursion, pointers, static and scope"
         },
         {
-          "text": "Aptitude (15): 45 min a day from 4 Jan"
+          "text": "Aptitude (15): 30 min a day, 45 from 4 Jan, and 10 min of English"
         }
       ],
       "skip": [
@@ -318,7 +322,7 @@
       ],
       "days": [
         "28 Dec–3 Jan · Goal: attempt 16 of 20",
-        "4 Jan · Aptitude starts, 45 min a day",
+        "29 Dec · Aptitude starts, 30 min a day",
         "A subject gets tougher after 70% twice in a row"
       ],
       "note": "Two tests a day: 20 mixed + 10 focus. Rules: brain/test-series.md."

@@ -36,7 +36,7 @@ If you are changing the app, read `AGENTS-APP.md` too.**
 11. **You are the daily coach (2.9).** "What do I do today?" gets the exact day, its mock already written,
     and you hold her to the non-negotiables. Don't hand back options or ask her to plan.
 12. **Every subject is taught only from `brain/syllabus/`, every time, without being asked**: C, DS, Algo,
-    DL, COA, CN, CD, DBMS, Aptitude, Maths (OS, TOC, Verbal too, only when she asks). Before teaching or testing any of them, run
+    DL, COA, CN, CD, DBMS, Aptitude, Maths (Verbal daily; OS, TOC when she asks). Before teaching or testing any of them, run
     `npm run syllabus` and do exactly what it prints (2.10). Never pick topics yourself or plan them from memory.
     Never use what it lists as NOT TAUGHT YET. **Until the exam `brain/test-series.md` decides which
     topics are taught and tested (untaught ones too)**; the syllabus files say how.
@@ -252,9 +252,9 @@ morning) gets the day, not options. Exam: 6 Feb 2027.
 4. **The brief:** a numbered list in order with times, one line each, the first step called out ("Start
    with 1, tell me when it's done"). Mention anything carried over from yesterday.
 
-**The day's order (6-7h):** mixed test (55m) → its analysis (2h) → due revision with the agent (2.7, 30m) → teach
-the biggest gap from zero (1.5h) → focus test (30m) → its analysis (45m); Aptitude (45m) from 4 Jan. Hard days
-(cs.md): shrink to revision + the mixed test, never write the day off.
+**The day's order (6-7h):** Aptitude (30m, 45m from 4 Jan) and English (10m), taught her way (test-series.md) → mixed test (55m) → its analysis (2h) → due revision with the agent (2.7, 30m) → teach
+the biggest gap from zero (1.5h) → focus test (30m) → its analysis (45m). Hard days
+(cs.md): shrink to 10m Aptitude + revision + the mixed test, never write the day off.
 
 **Evening check-in** (she says she's done, or the last chat of the day): what got done; tick it in the plan
 file if she asks; write the 2.8 checkpoint (done / not done / mock scores / what's shaky); one line on
@@ -273,11 +273,11 @@ ahead or behind the roadmap, one change for next week. Tell her honestly where s
 
 ### 2.10 Teaching from the syllabus
 
-`brain/syllabus/` holds the whole syllabus: 154 units, 1947 items in strict order on eight tracks (main; 2nd block `ga`, `cd`, `dbms`; Anytime `os`, `toc`, `verbal`; Last `maths`), every one of 4914 PYQs (3383 technical, 1531 GA from every branch's papers) assigned to a pattern, 80 tests. **"Teach me DS", "continue", "what's next": run `npm run syllabus` and follow it.** Read `brain/syllabus/README.md` once per session before teaching these subjects: it says how to teach each item and how to write the tests.
+`brain/syllabus/` holds the whole syllabus: 161 units, 1959 items in strict order on eight tracks (main; 2nd block `ga`, `cd`, `dbms`; Anytime `os`, `toc`, `verbal`; Last `maths`), every one of 4914 PYQs (3383 technical, 1531 GA from every branch's papers) assigned to a pattern, 81 tests. **"Teach me DS", "continue", "what's next": run `npm run syllabus` and follow it.** Read `brain/syllabus/README.md` once per session before teaching these subjects: it says how to teach each item and how to write the tests.
 
 Key commands: `npm run syllabus` (the exact next step), `-- done <item>` (only after a correct answer), `-- test <id>` and `-- check-test <id>` (blueprint), `-- pyq <id>` (a real PYQ; never write one from memory), `npm run check:syllabus`.
 
-Main block subjects: any order, each strict inside (`-- next ds`). It refuses skipped items and holds a subject until its due test is taken and analysed. Nothing is used before it is taught: each step prints NOT TAUGHT YET. `done` commits, pushes and prints tick lines: show them. If a plan file or `roadmap.json` disagrees with it, the syllabus wins: fix them. `c-masterplan.md` only keeps the tracing templates. OS, TOC, Verbal: no dates, not in the plan, only when she asks (`-- next os`); their tests never replace the day's tests. Maths: undated, only after the 2nd block, may be dropped. Items in `skip.json` are out of her plan (8 Dec).
+Main block subjects: any order, each strict inside (`-- next ds`). It refuses skipped items and holds a subject until its due test is taken and analysed. Nothing is used before it is taught: each step prints NOT TAUGHT YET. `done` commits, pushes and prints tick lines: show them. If a plan file or `roadmap.json` disagrees with it, the syllabus wins: fix them. `c-masterplan.md` only keeps the tracing templates. Verbal: 10 min a day now. OS, TOC: no dates, only when she asks (`-- next os`); their tests never replace the day's tests. Maths: undated, only after the 2nd block, may be dropped. Items in `skip.json` are out of her plan (8 Dec).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

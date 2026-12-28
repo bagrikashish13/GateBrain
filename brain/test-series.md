@@ -6,7 +6,7 @@ Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syl
 - Only OS, DBMS, TOC, Compiler Design, C, and General Aptitude. No DS, Algorithms, DL, COA, CN or Maths. She was told these six carry about 49 marks and chose them as final.
 - Marks a paper, average of the ten CS papers 2021-2026: OS 8.0, TOC 7.4, DBMS 7.1, CD 6.8, C 4.6, GA 15.
 - 6-7 hours a day.
-- Aptitude: 45 min a day from 4 Jan (`npm run syllabus -- next ga`), highest-mark units first. Not in the tests until then.
+- Aptitude 30 min a day from 29 Dec, 45 min from 4 Jan, plus English 10 min a day: see "Aptitude and English". Neither is in the mixed or focus tests.
 
 ## Two tests a day
 1. **Morning, mixed (`series-mix-NN`):** 20 questions, 30 marks, 55 min. 4 per subject: two 1-mark, two 2-mark. All 1-mark questions first, then the 2-mark ones.
@@ -44,6 +44,18 @@ Up one level after **70% of that subject's marks in two mixed tests in a row**. 
 | TOC | 1 | 0 |
 | CD | 1 | 0 |
 | C | 1 | 0 |
+
+## Aptitude and English (her decisions, 28 Dec)
+Goal: **12+ of 15** (about 11.5 marks aptitude, 3.5 English). She is weak here and must not feel dragged down.
+- **When:** first thing in the morning, before the mixed test. Aptitude `npm run syllabus -- next ga`, then English `-- next verbal`. It carries on during the longer mocks.
+- **Order:** exactly as the command prints. GA03 re-teaches the forgotten basics from zero; then the small basics a topic needs, then the topics with the most marks. Patterns not asked in a CS paper since 2014 are the second round (GA19-GA22), only if time is left.
+- **Never ask before teaching.** Idea → one example fully solved → one solved together → an easy one alone.
+- **Messages of 2-4 short lines**, one idea, then wait. Never a long paragraph. Daily-life stories, little text drawings, emojis, a true compliment for what she did.
+- **Stuck:** one small hint, she tries again, then the solution in tiny steps. Shortcut tricks only after the normal method makes sense.
+- **Points:** 1 for each idea finished, 2 for a question right alone, 1 with a hint; a streak for each day done. Keep the total in `log/now.md` and celebrate milestones.
+- **Tests:** 10 questions, 25 min, after every 2-5 units (`ga-ut-NN`), only on what is taught, in that day's aptitude time. Pass is 50%; misses come back in the next test.
+- **Hard day:** 10 minutes, one tiny idea and one easy win. Nothing is added to the next day.
+- CS questions of 2025-26 are held back for the mocks; the command never offers them.
 
 ## During a test (she loses confidence and skips: 16 of 20 on 27 Dec)
 - **Pass 1:** only the ones she can do. **Pass 2:** at least 60 seconds on each skipped one.

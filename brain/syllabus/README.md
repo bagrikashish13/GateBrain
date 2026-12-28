@@ -17,7 +17,7 @@ Do exactly what it prints. It knows what has been taught, what comes next, what 
 
 - **Main block (4–5h a day):** C, Complexity, Data Structures, Algorithms, then Digital Logic, COA, Computer Networks (Parts 1–4, 6, 7, 8). **Any of these subjects can be studied at any time, in any order (her rule, 1 Dec 2026)**: each is a lane of its own, strictly in order inside, held only by its own tests. `npm run syllabus` shows the one she is on (the subject of her latest tick) in full and the others in a line; stay on it unless she asks for another (`-- next c`, `cx`, `ds`, `algo`, `dl`, `coa`, `cn`). **Dates (her ask, 8 Dec 2026):** Complexity, DS and Algorithms by 1 Jan (Complexity first: 58 DS items use its Big-O and binary search), then Digital Logic, COA and Networks squeezed into 2–11 Jan, with their low-weight items skipped.
 - **`skip.json`** (`{ "<item>": "why" }`): items left out of her plan. They never hold a step, never go in a test and don't show in the Syllabus tab; `check:syllabus` refuses an item that teaches a named idea. Now: 25 DL, COA and CN items that are legacy, never asked, or asked only before 2010. A test spanning subjects (a sectional, a grand test) falls due once all of them are taught. When an item needs an idea from a subject she hasn't done yet, the step prints NEEDS: teach just enough of it first, from zero, without ticking it there.
-- **2nd block, every day, all three side by side:** Aptitude (`ga`, Part 14: quantitative, analytical, spatial; one unit a day from 8 Dec, her ask: GA01 8 Dec to GA15 22 Dec, stage test 23 Dec, about 1.5h a day), Compiler Design (`cd`, Part 5) and DBMS (`dbms`, Part 12), DBMS by 16 Dec (about 3h a day) and Compiler Design by 23 Dec (about 1.5h a day), her ask on 8 Dec 2026. All three were rebuilt from zero on 19 Nov 2026: nothing is assumed known.
+- **2nd block, every day, all three side by side:** Aptitude (`ga`, Part 14: quantitative, analytical, spatial; reordered on 28 Dec 2026, her ask: what CS papers ask first, other branches' patterns last, 30-45 min a day to the exam, `brain/test-series.md`), Compiler Design (`cd`, Part 5) and DBMS (`dbms`, Part 12), DBMS by 16 Dec (about 3h a day) and Compiler Design by 23 Dec (about 1.5h a day), her ask on 8 Dec 2026. All three were rebuilt from zero on 19 Nov 2026: nothing is assumed known.
 - **Anytime (no dates):** Operating Systems, Theory of Computation (Parts 11, 13) and Verbal Aptitude (Part 15), one track each, practised only when she asks.
 - **Last, if time allows (no dates):** Maths (Parts 9 and 10, interleaved in one order), the lowest priority: started only once the 2nd block is done, and it may be dropped.
 
@@ -58,13 +58,13 @@ The student must never meet an idea before its lesson. This is checked, not hope
 
 **OS and TOC also put the heaviest topics first:** memory and virtual memory (2.5 marks a paper), then CPU scheduling (1.6) and synchronization (1.1), after processes; TOC is one chain whose heaviest part (regular languages, 3.2) comes first anyway.
 
-**The 2nd block's own orders:** Compiler Design follows the compiler (lexer, grammars, top-down then bottom-up parsing, translation, intermediate code, optimisation, data flow). DBMS puts the queries together as one structure (relational algebra, then SQL hung on its evaluation order FROM → WHERE → grouping → group filter → SELECT → DISTINCT → ORDER BY, then calculus), then transactions, dependencies and normal forms, indexing, ER. Aptitude goes numbers → ratio and percentages → commercial arithmetic → speed and work → algebra → functions and series → counting → probability → geometry → solids and coordinates → data interpretation → logic → arrangements → puzzles → spatial.
+**The 2nd block's own orders:** Compiler Design follows the compiler (lexer, grammars, top-down then bottom-up parsing, translation, intermediate code, optimisation, data flow). DBMS puts the queries together as one structure (relational algebra, then SQL hung on its evaluation order FROM → WHERE → grouping → group filter → SELECT → DISTINCT → ORDER BY, then calculus), then transactions, dependencies and normal forms, indexing, ER. Aptitude (reordered 28 Dec 2026) goes numbers → ratio → the basics again → a little logic, shapes and counting → spatial → percentages, averages, charts → sets and probability → functions, solids and lines → puzzles → more logic, order and seating → algebra and speed → a second round of what only other branches ask.
 
 ## What it covers, and how we know
 
 - **Official scope:** GATE 2027 CS syllabus from IIT Madras ([PDF](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf)), quoted at the top of each part. Topics the 2027 wording dropped (disks in COA; UDP, ARP, DHCP, ICMP, email, FTP, framing and bridges in Networks; assemblers and register allocation in Compiler Design) are legacy lines.
 - **Every technical PYQ:** 3383 questions from 1987 to 2026 (GATE CS, GATE IT 2004–2008, the DS&AI papers and sample paper), each assigned to exactly the pattern it tests. Source: GATE Overflow's public books (2022, 2026 and 2027 editions, merged by paper, year, set and question; links from the PDFs). A few PYQs GATE Overflow files under one subject are taught where the 2027 syllabus puts them (memory chips under COA, not Digital Logic); a few others stay where GATE Overflow filed them as legacy lines, marked as another subject's material (interrupt and DMA hardware under OS, a state machine's next-state equation under TOC). P and NP questions sit in one TOC legacy line: they are outside the 2027 syllabus.
-- **General Aptitude PYQs come from every GATE paper**, not just CS: GA is one syllabus for all branches, so the CE, EC, ME, EE, CH, IN, BT and DA papers' GA questions count too (1531 of them, 2010–2026, from GATE Overflow's common GA book and the branch books; ids like `CE2025s1-ga10`). A GA pattern's must-solve PYQs are its CS ones since 2014, topped up from the other branches to four, newest first; the rest are extra practice. `npm run syllabus -- pyq <id>` prints any of them.
+- **General Aptitude PYQs come from every GATE paper**, not just CS: GA is one syllabus for all branches, so the CE, EC, ME, EE, CH, IN, BT and DA papers' GA questions count too (1531 of them, 2010–2026, from GATE Overflow's common GA book and the branch books; ids like `CE2025s1-ga10`). A GA pattern's must-solve PYQs are its CS ones since 2014, topped up from the other branches to two, newest first, one a year (branches reprint each other); the rest are extra practice. Aptitude and Verbal CS questions of 2025-26, and their reprints, are held back for the last mocks. `npm run syllabus -- pyq <id>` prints any of them.
 - **The proof is mechanical:** `pyq-index.jsonl` lists every PYQ, and `npm run check:syllabus` fails if any PYQ is not assigned to a syllabus item, or if a unit has no test. `npm test` runs the same check. The repo is public, so it stores ids and links only, never question text.
 
 | Part | File | Track | Units | Items | PYQs | Hours |
@@ -82,10 +82,10 @@ The student must never meet an idea before its lesson. This is checked, not hope
 | Operating Systems | `11-operating-systems.md` | Anytime | OS01–OS11 | 167 | 343 | 21.5 |
 | Databases | `12-databases.md` | 2nd block | DB01–DB15 | 187 | 299 | 34.5 |
 | Theory of Computation | `13-theory-of-computation.md` | Anytime | TC01–TC11 | 104 | 293 | 20 |
-| General Aptitude | `14-general-aptitude.md` | 2nd block | GA01–GA15 | 235 | 998 | 36 |
+| General Aptitude | `14-general-aptitude.md` | 2nd block | GA01–GA22 | 247 | 998 | 38.5 |
 | Verbal Aptitude | `15-verbal-aptitude.md` | Anytime | VA01–VA07 | 69 | 533 | 11 |
 
-80 tests sit between the units: unit tests, stage tests, two sectionals for C/DS/Algo, one for Maths, the two DSA grand tests, five unit tests and a stage test for Compiler Design, seven and a stage test for DBMS and for Aptitude, and unit tests and a stage test for each Anytime subject.
+81 tests sit between the units: unit tests, stage tests, two sectionals for C/DS/Algo, one for Maths, the two DSA grand tests, five unit tests and a stage test for Compiler Design, seven and a stage test for DBMS, nine unit tests for Aptitude, and unit tests and a stage test for each Anytime subject.
 
 Each unit is a topic, each `###` a subtopic, each line one minor topic with one idea. The kinds:
 
@@ -151,8 +151,8 @@ A test comes after about every 3–8 hours of new teaching, and **no new teachin
 | Stage test | At the end of a stretch, covers all of it | 20 | 10 / 10 | 60 | 8–12 / 3–5 / 5–8 | 65% |
 | Subject sectional | End of C + DS, end of Complexity + Algorithms | 30 | 14 / 16 | 90 | 13–17 / 4–7 / 8–11 | 65% |
 | Grand test | Twice, over everything | 40 | 19 / 21 | 120 | 18–22 / 6–9 / 11–15 | 65% |
-| GA unit test (`ga-unit`) | After 1–3 Aptitude or Verbal units | 10 | 5 / 5 | 25 | 6–9 / 0–2 / 1–3 | 70% |
-| GA stage test (`ga-stage`) | End of Aptitude, end of Verbal | 20 | 10 / 10 | 50 | 12–17 / 1–3 / 2–5 | 65% |
+| GA unit test (`ga-unit`) | After 2–5 Aptitude or Verbal units | 10 | 5 / 5 | 25 | 6–9 / 0–2 / 1–3 | 50% |
+| GA stage test (`ga-stage`) | End of Verbal | 20 | 10 / 10 | 50 | 12–17 / 1–3 / 2–5 | 65% |
 
 The order is in `sequence.json`. Minutes follow the real paper's 1.8 minutes per mark (GA tests the GA section's pace: 15 marks in 25 minutes). GA questions use `subject: general-aptitude` and `section: General Aptitude`.
 
