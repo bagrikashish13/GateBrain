@@ -48,10 +48,12 @@ Up one level after **70% of that subject's marks in two mixed tests in a row**. 
 | C | 1 | 0 |
 
 ## Aptitude and English (her decisions, 28 Dec)
-Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: every CS topic done by 29 Jan; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.
+Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: every CS topic done by 2 Feb; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.
 - **When:** first thing in the morning, before the mixed test. Aptitude `npm run syllabus -- next ga`, then English `-- next verbal`. It carries on during the longer mocks.
 - **Order:** exactly as the command prints. GA03 re-teaches the forgotten basics from zero; then the small basics a topic needs, then the topics with the most marks. Patterns not asked in a CS paper since 2014 are the second round (GA19-GA22), only once nothing taught is weak.
 - **Full section every Sunday from 10 Jan** (`ga-sec-NN`): 10 questions, 15 marks, 25 min, like the real one, on taught topics, analysed the same day. It takes the focus test's place that day. Report the marks against 12. From 25 Jan each longer mock has one.
+- **The hour (agreed 29 Dec):** 10 min, 3 quick questions from older topics already taught (missed ones first) → 40 min of new ideas → 10 min, 2 timed questions on what was just learnt, about 1.8 min a mark. On the first day there is nothing older, so skip the first part. Folding and shapes: ask her to fold and draw on real paper.
+- **If `ga-ut-01` is below 50%,** change the method with her, never blame her.
 - **Never ask before teaching.** Idea → one example fully solved → one solved together → an easy one alone.
 - **Messages of 2-4 short lines**, one idea, then wait. Never a long paragraph. Daily-life stories, little text drawings, emojis, a true compliment for what she did.
 - **Stuck:** one small hint, she tries again, then the solution in tiny steps. Shortcut tricks only after the normal method makes sense.
