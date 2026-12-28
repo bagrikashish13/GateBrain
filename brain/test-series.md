@@ -1,0 +1,68 @@
+# Test series: 28 Dec 2026 to the exam (6 Feb 2027)
+
+Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syllabus dates and the "only what is ticked" test rule wherever they disagree. Don't reopen these choices; change them only when she asks.
+
+## Scope
+- Only OS, DBMS, TOC, Compiler Design, C, and General Aptitude. No DS, Algorithms, DL, COA, CN or Maths. She was told these six carry about 49 marks and chose them as final.
+- Marks a paper, average of the ten CS papers 2021-2026: OS 8.0, TOC 7.4, DBMS 7.1, CD 6.8, C 4.6, GA 15.
+- 6-7 hours a day.
+- Aptitude: 45 min a day from 4 Jan (`npm run syllabus -- next ga`), highest-mark units first. Not in the tests until then.
+
+## Two tests a day
+1. **Morning, mixed (`series-mix-NN`):** 20 questions, 30 marks, 55 min. 4 per subject: two 1-mark, two 2-mark. All 1-mark questions first, then the 2-mark ones.
+2. **Evening, focus (`series-focus-NN`):** 10 questions, 15 marks (5 + 5), 30 min, one subject. The agent chooses: the weakest topics with the most marks. No subject waits more than 5 days.
+
+Write the mixed test the evening before. Write the focus test after the morning's analysis.
+
+## What goes in
+- **Half real PYQs, half new**, in each subject too. Real ones: exact wording, `pyq: <id>`, never from memory (`npm run syllabus -- pyq <id>`; if symbols are missing, confirm them from another site; gateoverflow.in blocks automated reading). The solution starts by naming the year.
+- She has solved no paper properly. **Never use 2025 or 2026 questions**: they are kept for the mocks from 25 Jan. The C PYQs from 2014 on were met while learning C, so prefer older ones.
+- New ones: modelled on a PYQ, in GATE's short, plain wording. Her two complaints about old tests: **rarely asked topics and confusing wording**. If a topic had no question since 2014, leave it out.
+- **Everything may be tested from day one**, taught or not (her choice). An untaught miss is a topic to teach, not a failure.
+- `paper: pyq` in the frontmatter. It turns the checker's repeat errors into notes, so read them: a **new** question 80% alike to any other is still rewritten. Solve every question again before committing.
+
+High-mark topics, most marks first:
+- **OS:** paging, scheduling, semaphores, page replacement, threads and fork, deadlock, files
+- **DBMS:** serializability, FDs and keys, SQL subqueries, normal forms, indexing and B+ trees, relational algebra, TRC
+- **TOC:** context-free languages, regular expressions, minimal DFA, decidability, DFAs, closure, CFGs
+- **CD:** syntax-directed translation, basic blocks and DAGs, data flow and liveness, FIRST/FOLLOW/LL(1), LR parsers, grammars
+- **C:** recursion, arrays and pointers, functions and static, control flow, dynamic memory
+
+## Levels: each subject moves up on its own
+| Level | Easy / medium / hard |
+|---|---|
+| 1 | 25-40 / 50-75 / 0-10 |
+| 2 (GATE) | 30 / 50 / 20 |
+| 3 (tougher) | 10 / 40 / 50 |
+
+Up one level after **70% of that subject's marks in two mixed tests in a row**. Never down; a slump means more teaching. Update after each mixed test:
+
+| Subject | Level | Tests in a row at 70%+ |
+|---|---|---|
+| OS | 1 | 0 |
+| DBMS | 1 | 0 |
+| TOC | 1 | 0 |
+| CD | 1 | 0 |
+| C | 1 | 0 |
+
+## During a test (she loses confidence and skips: 16 of 20 on 27 Dec)
+- **Pass 1:** only the ones she can do. **Pass 2:** at least 60 seconds on each skipped one.
+- **3 minutes at most** on one question, then move on.
+- **To 3 Jan the goal is attempts: 16 of 20 or more.** Report attempts first, then marks. "Attempted" means a real try, not a blind MCQ guess (it costs marks). MSQ and NAT have no negative marks, so never leave them empty.
+
+## Analysis, same day
+- Her words: very small steps, interactive, full of compliments. One tiny idea per message, a small question for her, then wait. Praise the exact thing she did right, truthfully.
+- Order: wrong and skipped, most marks first. Teach the top ones fully from zero, about 2 hours a day. Slips and slow ones: one short message each. What doesn't fit goes into the evening focus test or the next morning.
+- A note per real gap, as in AGENTS.md 2.4.
+
+## Gaps carried over from the closed mocks
+`os-mem-vm-mock-01`, `os-mem-vm-mock-02`, `os-mock-03` and `os-dbms-toc-c-cd-mock-01` were closed on 28 Dec at her choice. Bring these back with **fresh** questions; strike one off once she gets it right:
+- OS: address translation and multilevel tables, page replacement and faults, EMAT, scheduling numericals, semaphore min/max values, fork counting, Banker's, inode and disk numericals
+- DBMS: recoverability, counting serializable schedules, index levels, B+ tree order, counting superkeys
+- TOC: DFA state counting, CFL classification, CNF steps, decidable or not
+- CD: LL(1) table, handles, SLR vs LALR vs CLR, counting parse trees; and never tested yet: SDT, optimisation, liveness
+- C: precedence, `switch` fall-through, string lengths, pointer arrays, recursion values, struct size
+
+## Last stretch
+- **25 Jan to 2 Feb:** a longer mock on the six subjects every second day, with the unused 2025-26 questions; analysis in between.
+- **3 to 5 Feb:** light revision only.

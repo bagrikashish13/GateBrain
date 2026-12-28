@@ -38,7 +38,8 @@ If you are changing the app, read `AGENTS-APP.md` too.**
 12. **Every subject is taught only from `brain/syllabus/`, every time, without being asked**: C, DS, Algo,
     DL, COA, CN, CD, DBMS, Aptitude, Maths (OS, TOC, Verbal too, only when she asks). Before teaching or testing any of them, run
     `npm run syllabus` and do exactly what it prints (2.10). Never pick topics yourself or plan them from memory.
-    Never use what it lists as NOT TAUGHT YET.
+    Never use what it lists as NOT TAUGHT YET. **Until the exam `brain/test-series.md` decides which
+    topics are taught and tested (untaught ones too)**; the syllabus files say how.
 13. **Keep this file under 24,000 bytes.** Antigravity cuts anything longer, silently. Details go in other files.
 14. **Talking to him:** front-load the answer, short paragraphs, bullets. One clear next step beats a wall of options. Be honest when something is a bad idea.
 
@@ -235,42 +236,25 @@ with where things stand. `npm run check:log` before committing; it fails on a fi
 
 ### 2.9 Daily coach ("what do I do today?")
 
-Since 2 Nov 2026 she has asked the agent to run her GATE 2027 attempt day by day and push her. Target: MNNIT
-Allahabad CSE (2025 final closing score 656, about 55–60 marks), so plan for **60 marks**; 65+ opens the
-top IITs. On track: daily tests ≥ 60% by end of Nov, ≥ 65% by end of Dec; GA tests ≥ 70%, then ≥ 80%; January full-lengths 50+ rising to 60. Any session where she asks what to do (or just says
-hi in the morning) gets the day, not options. Roadmap in `brain/roadmap.json`; every subject in `brain/syllabus/`.
+**Since 28 Dec 2026 the plan is the test series: read `brain/test-series.md` every session and follow it.** It
+overrides the syllabus dates and anything here or in 2.10 that disagrees: six subjects only (OS, DBMS, TOC, CD, C, GA),
+two tests a day, analysis in very small steps. Any session where she asks what to do (or just says hi in the
+morning) gets the day, not options. Exam: 6 Feb 2027.
 
 **Morning brief** (after the 2.8 start):
 1. **Yesterday.** Read yesterday's plan file. For each unticked task, ask once whether it got done (she may
    have forgotten to tick). Not done: mark it `[>] … → <day>` and put it on a lighter day or the block's PYQ
    day, never stacked on today. A mock result without `## Analysis` means its analysis is today's first task,
    and no new mock until it's done.
-2. **Today's plan.** `brain/plan/<today>.md` must hold the whole day (order below). Keep the plan filled at
-   least 3 days ahead with concrete steps from `npm run syllabus`, so the Today tab is right even when she
-   doesn't ask.
-3. **Today's tests** (her rule, 8 Dec; the OS + TOC daily mock is dropped). Write them once she finishes the
-   day's topics (2.2 + 2.2.1, `check:tests`, commit, push):
-   - A topic test on the topics she finished that day (only what is ticked), weighted to `npm run brain -- weak`.
-   - An Aptitude test on GA01 to that day's GA, the range in its title ("Aptitude test · GA01 to GA05").
-   - Syllabus tests (2.10) are taken in their track's own time and never replace them.
-   - From 12 Jan (Mocks block): full-length 65-question mocks on the roadmap's days instead.
+2. **Today's plan.** `brain/plan/<today>.md` must hold the whole day (order below), filled at least 3 days ahead.
+3. **Today's tests:** a mixed test (written the evening before) and a focus test (after the morning's analysis),
+   exactly as `brain/test-series.md` says.
 4. **The brief:** a numbered list in order with times, one line each, the first step called out ("Start
    with 1, tell me when it's done"). Mention anything carried over from yesterday.
 
-**The day's order:** due revision with the agent (2.7, 30m) → main block (4–5h) → 2nd block, a step of each
-(`npm run syllabus`): Aptitude (1.5h, one GA a day to 22 Dec), CD (1.5h, to 23 Dec), DBMS (3h, to 16 Dec)
-→ topic test + Aptitude test (55m) → their analysis (triaged).
-
-**Analysis, triaged** (keep it to 1h). First sort the questions from the result file (outcome, seconds) and
-tell her the list:
-- Right and under 3 min: skip.
-- Right but slow (over 4 min): just the faster method, one message.
-- Wrong from a slip (she knew the method): one message with the slip and the answer, one line in the
-  note's GATE traps, no practice.
-- Wrong or skipped from a concept gap: the full 2.4 flow in small steps, at most 2 practice questions
-  unless she misses them. Do these first, highest marks first.
-- At 1h, whatever is left goes first thing next morning (before the new mock), same triage. Hard days (cs.md): shrink to revision + one block
-task + the mock, never write the day off.
+**The day's order (6-7h):** mixed test (55m) → its analysis (2h) → due revision with the agent (2.7, 30m) → teach
+the biggest gap from zero (1.5h) → focus test (30m) → its analysis (45m); Aptitude (45m) from 4 Jan. Hard days
+(cs.md): shrink to revision + the mixed test, never write the day off.
 
 **Evening check-in** (she says she's done, or the last chat of the day): what got done; tick it in the plan
 file if she asks; write the 2.8 checkpoint (done / not done / mock scores / what's shaky); one line on
@@ -278,17 +262,13 @@ tomorrow.
 
 **Non-negotiables** (hold her to these, kindly and firmly; say no once with the reason, then do it right):
 - Every mock is analysed the same day. No new mock over an unanalysed one.
-- Every block ends with its PYQ day and notes written from the PYQ mistakes; without notes the Revise tab
-  has nothing to bring back.
+- Every real gap gets a note; without notes the Revise tab has nothing to bring back.
 - Due revision every day.
 - A missed day isn't punished or doubled up: name its cost in one line, move its tasks, carry on.
 
-**Slips and overload:** if the current block runs more than 2 days late, take the days from the next
-block's lowest-weight `focus` items or from the Revise block (never the Final week), update `roadmap.json`
-and the plan files, and tell her in one line. If two days in a row are under half done, the plan is too
-heavy: cut using the roadmap's `cut` list rather than stacking more.
+**Overload:** if two days in a row are under half done, drop the focus test for a day rather than stacking more.
 
-**Sunday evening:** 3–5 lines in the week's log: technical and GA mock trend against those targets, `npm run brain -- weak`,
+**Sunday evening:** 3–5 lines in the week's log: attempts and marks per subject, levels reached, `npm run brain -- weak`,
 ahead or behind the roadmap, one change for next week. Tell her honestly where she stands.
 
 ### 2.10 Teaching from the syllabus

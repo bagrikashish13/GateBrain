@@ -2,11 +2,10 @@
 
 Updated Mon 28 Dec 2026.
 
-- Exam planned for Sat 6 Feb. Main block: Complexity → DS → Algo by 1 Jan, DL/COA/CN 2–11 Jan (25 items skipped); mocks 12 Jan–1 Feb. DBMS by 16 Dec, CD by 23 Dec.
-- Attempted `os-mem-vm-mock-01` (`21/35`, starting **Q8**; left Q8, Q15, Q16, Q18, Q20 + slow Q1, Q11, Q13) and `os-mock-03` (`6.33/32`, unanalysed).
-- Ready to take: `os-mock-04` (new, 20 Qs, all OS), `os-mem-vm-mock-02` (20 Qs, 34 marks, 55 min; Memory Management & Virtual Memory), `os-mock-02`, `c-core-mock-01`.
-- Analysing `os-dbms-toc-c-cd-mock-01` (`28/85`): OS Q11, Q7, Q10 done; next OS Q9, Q1 (+ slow Q5, Q3), then DBMS/TOC/C/CD.
-- Next items: Aptitude `GA02.11`, DS `D01.10`, CD `CD02.1`, DBMS `DB04.3`.
-- Teaching style (her rule, 25 Nov): from zero, step by step, no line cap, "Got it?" per step, full theory before questions.
-- Revision backlog (16 notes) spread over 2–31 Dec (`brain/revision-hold.json`); 11 old DBMS/TOC notes skipped (`brain/revision-skip.json`).
+- **Plan changed on 28 Dec: daily test series to the exam (Sat 6 Feb).** Read `brain/test-series.md` first.
+- Subjects: OS, DBMS, TOC, CD, C; Aptitude from 4 Jan (`GA02.11` next). Everything else is dropped.
+- **Next:** she takes `series-mix-01` (Tue 29 Dec morning), then its analysis, then write `series-focus-01` and, in the evening, `series-mix-02`.
+- Goal to 3 Jan: attempt 16 of 20. Marks come second.
+- Old mocks are closed. Untaken older tests (`os-mock-02`, `os-mock-04`, `c-core-mock-01`, `cpu-scheduling-mock-01`) are not part of the series.
+- Revision: 16 notes due; 30 min a day, weakest first.
 - App code pushed but NOT deployed (no `24vm` on this laptop): deploy from the VM machine.

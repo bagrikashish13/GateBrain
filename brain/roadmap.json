@@ -5,36 +5,32 @@
   ],
   "daily": [
     {
-      "time": "30m",
-      "title": "Revise due notes, with the agent (first, every day)"
-    },
-    {
-      "time": "4–5h",
-      "title": "Main block: current subject + its PYQs"
+      "time": "55m",
+      "title": "Mixed test: 20 questions, all five subjects"
     },
     {
       "time": "2h",
-      "title": "2nd block · Aptitude (one GA unit a day: GA01 8 Dec → GA15 22 Dec)"
-    },
-    {
-      "time": "1.5h",
-      "title": "2nd block · Compiler Design (to 23 Dec)"
-    },
-    {
-      "time": "3h",
-      "title": "2nd block · DBMS (to 16 Dec)"
-    },
-    {
-      "time": "55m",
-      "title": "Topic test on what I finished today + Aptitude test GA01 to today's GA"
+      "title": "Its analysis, in small steps"
     },
     {
       "time": "30m",
-      "title": "Their analysis, triaged"
+      "title": "Revise due notes, with the agent"
     },
     {
-      "time": "Sun",
-      "title": "20-question sectional on finished subjects, lighter main block"
+      "time": "1.5h",
+      "title": "Learn the biggest gap"
+    },
+    {
+      "time": "30m",
+      "title": "Focus test: 10 questions, one subject"
+    },
+    {
+      "time": "45m",
+      "title": "Its analysis"
+    },
+    {
+      "time": "45m",
+      "title": "Aptitude (from 4 Jan)"
     }
   ],
   "phases": [
@@ -253,7 +249,7 @@
       "short": "Algo",
       "subject": "algorithms",
       "start": "2026-12-23",
-      "end": "2027-01-01",
+      "end": "2026-12-27",
       "marks": "6–8",
       "focus": [
         {
@@ -282,184 +278,79 @@
         "P, NP and NP-complete (off the syllabus: one line only)",
         "Formal correctness proofs"
       ],
-      "days": [
-        "23 Dec · A01 Elementary sorts, A02 Divide and conquer: the pattern, test algo-ut-01 · 2nd block: ga-stage, cd-ut-05, cd-stage",
-        "24 Dec · A03 Merge sort, A04 Quick sort",
-        "25 Dec · A05 Selection and more divide and conquer, test algo-ut-02, A06 Heap sort, non-comparison sorts, lower bounds",
-        "26 Dec · test algo-stage-01",
-        "27 Dec · A07 Graph traversals: BFS, DFS, topological sort, components, test algo-ut-03",
-        "28 Dec · A08 Greedy",
-        "29 Dec · A09 Minimum spanning trees, test algo-ut-04",
-        "30 Dec · A10 Shortest paths: Dijkstra and DAGs, test algo-stage-02",
-        "31 Dec · A11 Dynamic programming, A12 Dynamic programming on graphs",
-        "1 Jan · test algo-ut-05, A13 Design reasoning and off-syllabus awareness, test algo-sectional"
-      ],
-      "note": "Follows brain/syllabus/ item by item (npm run syllabus). Asymptotics, recurrences and searching were done before Data Structures. Dijkstra and Bellman-Ford come back in CN routing. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/."
+      "days": [],
+      "note": "Not started. Dropped on 28 Dec (her decision): the last stretch is the test series on six subjects."
     },
     {
-      "title": "Digital Logic",
-      "short": "DL",
-      "subject": "digital-logic",
-      "start": "2027-01-02",
-      "end": "2027-01-05",
-      "marks": "5–6",
+      "title": "Daily test series",
+      "short": "Tests",
+      "subject": null,
+      "start": "2026-12-28",
+      "end": "2027-01-24",
+      "marks": "~49",
       "focus": [
         {
-          "text": "Number representation: 2's complement range and overflow, IEEE 754 single precision",
+          "text": "OS (8): paging, scheduling, semaphores, page replacement",
           "top": true
         },
         {
-          "text": "Minimisation: K-maps, prime and essential prime implicants, don't-cares, tabular method",
+          "text": "TOC (7.4): context-free languages, regex, minimal DFA, decidability",
           "top": true
         },
         {
-          "text": "Counters: mod-N, ripple vs synchronous, trace the sequence"
+          "text": "DBMS (7.1): serializability, FDs and keys, SQL subqueries, normal forms",
+          "top": true
         },
         {
-          "text": "MUX as a function, decoders, adders and carry-lookahead delay"
+          "text": "Compiler Design (6.8): SDT, basic blocks and DAGs, liveness, parsing",
+          "top": true
         },
         {
-          "text": "Flip-flops: characteristic tables and conversions"
+          "text": "C (4.6): recursion, pointers, static and scope"
+        },
+        {
+          "text": "Aptitude (15): 45 min a day from 4 Jan"
         }
       ],
       "skip": [
-        "Hazards in combinational circuits",
-        "State minimisation and ASM charts"
+        "DS, Algorithms, Digital Logic, COA, Networks, Maths",
+        "Topics GATE has not asked since 2014"
       ],
       "days": [
-        "2 Jan · DL01 Number systems, DL02 Signed integers and binary arithmetic",
-        "3 Jan · DL03 Fixed and floating point, test dl-ut-01, DL04 Boolean algebra, DL05 Canonical forms and minimisation, test dl-ut-02",
-        "4 Jan · DL06 Combinational circuits, DL07 Sequential circuits",
-        "5 Jan · test dl-ut-03, test dsa-grand-01, test dl-stage"
+        "28 Dec–3 Jan · Goal: attempt 16 of 20",
+        "4 Jan · Aptitude starts, 45 min a day",
+        "A subject gets tougher after 70% twice in a row"
       ],
-      "note": "Follows brain/syllabus/ Part 6 (npm run syllabus, main block). 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
+      "note": "Two tests a day: 20 mixed + 10 focus. Rules: brain/test-series.md."
     },
     {
-      "title": "Computer Organization & Architecture",
-      "short": "COA",
-      "subject": "coa",
-      "start": "2027-01-06",
-      "end": "2027-01-09",
-      "marks": "8–12",
-      "focus": [
-        {
-          "text": "Cache: mapping, tag/index/offset bits, hit ratio, AMAT, write-back vs write-through",
-          "top": true
-        },
-        {
-          "text": "Pipelining: speedup, CPI with stalls, hazards, forwarding, branch penalty",
-          "top": true
-        },
-        {
-          "text": "Instruction formats and addressing modes (opcode bit counting)"
-        },
-        {
-          "text": "Control unit: hardwired vs microprogrammed, control-word size"
-        },
-        {
-          "text": "I/O: interrupts, DMA burst vs cycle stealing, % of CPU time"
-        },
-        {
-          "text": "Memory interfacing and interleaving"
-        }
-      ],
-      "skip": [
-        "Secondary storage and disks (dropped from the 2027 syllabus)",
-        "Microprogramming beyond control-word size",
-        "Device-level I/O details"
-      ],
-      "days": [
-        "6 Jan · CO01 Cache mapping, CO02 Cache performance, test coa-ut-01",
-        "7 Jan · CO03 Instructions and addressing modes, CO04 Datapath and control unit, test coa-ut-02",
-        "8 Jan · test dsa-grand-02, CO05 Pipelining, CO06 Input and output, CO07 Main memory and interfacing, test coa-ut-03",
-        "9 Jan · test coa-stage, CN01 Layers, switching and delay, CN02 IPv4 addressing and forwarding, CN03 IPv4 datagrams, fragmentation and NAT"
-      ],
-      "note": "Follows brain/syllabus/ Part 7 (npm run syllabus, main block): cache first, the heaviest topic. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
-    },
-    {
-      "title": "Computer Networks",
-      "short": "CN",
-      "subject": "computer-networks",
-      "start": "2027-01-10",
-      "end": "2027-01-11",
-      "marks": "8–9",
-      "focus": [
-        {
-          "text": "IPv4: CIDR, subnetting, longest prefix match, fragmentation, NAT",
-          "top": true
-        },
-        {
-          "text": "TCP: congestion window (slow start, AIMD, threshold), flow control, sequence numbers",
-          "top": true
-        },
-        {
-          "text": "Sliding window: stop-and-wait, Go-Back-N, Selective Repeat efficiency and sequence bits",
-          "top": true
-        },
-        {
-          "text": "Data link: error detection (CRC), CSMA/CD minimum frame size, Ethernet"
-        },
-        {
-          "text": "Switching and performance: transmission and propagation delay, throughput"
-        },
-        {
-          "text": "Routing: distance vector (count to infinity), link state"
-        },
-        {
-          "text": "Layering, socket API, DNS and HTTP (light)"
-        }
-      ],
-      "skip": [
-        "Not in the 2027 syllabus: UDP, ARP, DHCP, ICMP, SMTP, FTP, email",
-        "Header field trivia, port numbers"
-      ],
-      "days": [
-        "10 Jan · test cn-ut-01, CN04 Reliable delivery: stop-and-wait and sliding windows, CN05 TCP, CN06 TCP congestion control, test cn-ut-02",
-        "11 Jan · CN07 Routing, CN08 Data link: errors, medium access, Ethernet, CN09 DNS and HTTP, test cn-ut-03, test cn-stage"
-      ],
-      "note": "Follows brain/syllabus/ Part 8 (npm run syllabus, main block), on the trimmed 2027 syllabus: skip lectures on UDP, ARP, DHCP, ICMP, email and FTP. 2nd block every day (from 20 Nov): Aptitude (to 23 Dec), Compiler Design (to 23 Dec) and DBMS (to 16 Dec), each from brain/syllabus/. Squeezed into 2–11 Jan (her ask, 8 Dec): low-weight items skipped (brain/syllabus/skip.json)."
-    },
-    {
-      "title": "Full mocks, analysis and revision",
+      "title": "Longer mocks and revision",
       "short": "Mocks",
       "subject": null,
-      "start": "2027-01-12",
-      "end": "2027-02-01",
+      "start": "2027-01-25",
+      "end": "2027-02-02",
       "focus": [
         {
-          "text": "Full-length mock (65 Qs, 3 h) every other day, 9 Jan to 31 Jan: 12 mocks",
+          "text": "A longer mock on the six subjects every second day",
           "top": true
         },
         {
-          "text": "Same-day analysis, triaged; a note from every mistake"
-        },
-        {
-          "text": "Days between: revise subjects, weakest first; re-solve PYQs of topics under 60%"
-        },
-        {
-          "text": "GA inside the full-lengths: 1-markers under 1 min, 2-markers under 2 min"
-        },
-        {
-          "text": "A block that ran late takes its days from here, never from the final days"
+          "text": "Analysis and weak topics in between"
         }
       ],
       "skip": [],
-      "days": [],
-      "note": "Starts once the main block ends (12 Jan after the 19 Nov rebase). If the CS paper lands on 13 or 14 Feb, this block gets another week."
+      "days": []
     },
     {
       "title": "Final days",
       "short": "Final",
       "subject": null,
-      "start": "2027-02-02",
+      "start": "2027-02-03",
       "end": "2027-02-05",
       "focus": [
         {
-          "text": "Formula sheets and GATE traps only, no new topics",
+          "text": "Light revision: formulas and GATE traps, no new topics",
           "top": true
-        },
-        {
-          "text": "2 Feb: last half-length warm-up; 3–4 Feb light revision"
         },
         {
           "text": "5 Feb: rest, admit card, centre route, sleep early"
@@ -475,52 +366,30 @@
       "marks": "15"
     },
     {
-      "subject": "discrete-maths",
-      "label": "Maths",
-      "marks": "10–13"
-    },
-    {
-      "subject": "coa",
-      "marks": "8–12"
-    },
-    {
-      "subject": "programming-ds",
-      "marks": "8–11"
-    },
-    {
       "subject": "os",
-      "marks": "7–10"
-    },
-    {
-      "subject": "computer-networks",
-      "marks": "8–9"
+      "marks": "8"
     },
     {
       "subject": "toc",
-      "marks": "7–9"
-    },
-    {
-      "subject": "algorithms",
-      "marks": "6–8"
+      "marks": "7–8"
     },
     {
       "subject": "dbms",
-      "marks": "5–8"
+      "marks": "7"
     },
     {
       "subject": "compiler-design",
-      "marks": "5–8"
+      "marks": "7"
     },
     {
-      "subject": "digital-logic",
-      "marks": "5–6"
+      "subject": "programming-ds",
+      "label": "C Programming",
+      "marks": "4–5"
     }
   ],
   "cut": [
-    "Maths first: it is Last, started only after the 2nd block, and may be dropped",
-    "The skip list of every block",
-    "The end of each part's order first (it is ordered by weight)",
-    "Mock block: shrink from three weeks to two and a half (start 16 Jan) before dropping any subject"
+    "The evening focus test, for a day",
+    "Low-mark topics inside each subject"
   ],
-  "keep": "Daily revision, same-day analysis, the Sunday sectional, at least 10 full-length mocks"
+  "keep": "The mixed test, its same-day analysis, and due revision"
 }
