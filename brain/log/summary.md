@@ -1,6 +1,6 @@
 # Prep summary
 
-Through: 2026-W51
+Through: 2026-W52
 
 ## Where she is
 - OS, TOC done before GateBrain started (15 Oct). Compiler Design in progress (CD01 cleared, CD02 next).
@@ -34,3 +34,4 @@ Through: 2026-W51
 - W49 (30 Nov–6 Dec): Main block subjects opened in any order (strict inside each); DS started (`D01.1–D01.9`) and GA/DBMS progressed. Spread 16 revision backlog notes over 2–31 Dec (`revision-hold.json`).
 - W50 (7–13 Dec): Cleaned test data & old DBMS/TOC revision notes; created `os-c-mock-01` (OS Q4 analysed, `[[bankers-algorithm]]`). Rescheduled plan (GA 1 unit/day, DBMS by 16 Dec, CD by 23 Dec, main block by 11 Jan). Completed GA01 (`[[numbers-and-bases]]`); pushed task drag-to-reorder.
 - W51 (14–20 Dec): Finished DBMS DB03 (`DB04.3` next). Cleaned old mocks; built `os-mock-02`, `c-core-mock-01`, `os-mem-vm-mock-01` (`21/35`, Q7/Q12 analysed), `os-paging-translation-quiz-01` (`6.67/10`). Notes across RR I/O, paging translation, SJF/SRTF, Peterson's, semaphores, RA.
+- W52 (21–27 Dec): Built `os-dbms-toc-c-cd-mock-01` (`28/85`; OS Q11, Q7, Q10 analysed: `[[emat-multilevel-paging]]`, `[[hard-and-soft-links]]`, `[[inode-structure-and-accesses]]`), `os-mock-03` (`6.33/32`, unanalysed) and `os-mem-vm-mock-02`.
