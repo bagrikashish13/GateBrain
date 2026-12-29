@@ -41,11 +41,11 @@ Up one level after **70% of that subject's marks in two mixed tests in a row**. 
 
 | Subject | Level | Tests in a row at 70%+ |
 |---|---|---|
-| OS | 1 | 0 |
+| OS | 1 | 1 |
 | DBMS | 1 | 0 |
-| TOC | 1 | 0 |
-| CD | 1 | 0 |
-| C | 1 | 0 |
+| TOC | 1 | 1 |
+| CD | 1 | 1 |
+| C | 1 | 1 |
 
 ## Aptitude and English (her decisions, 28 Dec)
 Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: every CS topic done by 2 Feb; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.
@@ -79,11 +79,11 @@ Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). P
 
 ## Gaps carried over from the closed mocks
 `os-mem-vm-mock-01`, `os-mem-vm-mock-02`, `os-mock-03` and `os-dbms-toc-c-cd-mock-01` were closed on 28 Dec at her choice. Bring these back with **fresh** questions; strike one off once she gets it right:
-- OS: address translation and multilevel tables, page replacement and faults, EMAT, scheduling numericals, semaphore min/max values, fork counting, Banker's, inode and disk numericals
-- DBMS: recoverability, counting serializable schedules, index levels, B+ tree order, counting superkeys
-- TOC: DFA state counting, CFL classification, CNF steps, decidable or not
+- OS: address translation and multilevel tables, page replacement and faults, EMAT, semaphore min/max values, fork counting, Banker's, inode and disk numericals
+- DBMS: counting serializable schedules, index levels, B+ tree order, counting superkeys
+- TOC: DFA state counting, CNF steps
 - CD: LL(1) table, handles, SLR vs LALR vs CLR, counting parse trees; and never tested yet: SDT, optimisation, liveness
-- C: precedence, `switch` fall-through, string lengths, pointer arrays, recursion values, struct size
+- C: precedence, `switch` fall-through, string lengths, struct size
 
 ## Last stretch
 - **25 Jan to 2 Feb:** a longer mock on the six subjects every second day, with the unused 2025-26 questions; analysis in between.
