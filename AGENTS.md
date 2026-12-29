@@ -252,7 +252,7 @@ morning) gets the day, not options. Exam: 6 Feb 2027.
 4. **The brief:** a numbered list in order with times, one line each, the first step called out ("Start
    with 1, tell me when it's done"). Mention anything carried over from yesterday.
 
-**The day's order (7.5h):** Aptitude (1h) and English (15m), taught her way (test-series.md) → mixed test (55m) → its analysis (2h) → due revision with the agent (2.7, 30m) → teach
+**The day's order (8h):** Aptitude (1h) and English (15m), taught her way (test-series.md) → mixed test (30 Qs, 85m) → its analysis (2h) → due revision with the agent (2.7, 30m) → teach
 the biggest gap from zero (1.5h) → focus test (30m) → its analysis (45m). Hard days
 (cs.md): shrink to 10m Aptitude + revision + the mixed test, never write the day off.
 

@@ -5,13 +5,13 @@ Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syl
 ## Scope
 - Only OS, DBMS, TOC, Compiler Design, C, and General Aptitude. No DS, Algorithms, DL, COA, CN or Maths. She was told these six carry about 49 marks and chose them as final.
 - Marks a paper, average of the ten CS papers 2021-2026: OS 8.0, TOC 7.4, DBMS 7.1, CD 6.8, C 4.6, GA 15.
-- About 7.5 hours a day: she added Aptitude and English on top and chose not to cut anything (28 Dec).
+- About 8 hours a day: she added Aptitude and English on top and chose not to cut anything (28 Dec), then made the mixed test 30 questions (29 Dec).
 - Aptitude 1 hour a day from 29 Dec, plus English 15 min a day: see "Aptitude and English". Neither is in the mixed or focus tests.
 
 - DBMS queries (algebra, SQL, calculus) as lessons: only when she asks, never in a plan file (`brain/syllabus/README.md`, "DBMS queries, her way"). They still come in the tests.
 
 ## Two tests a day
-1. **Morning, mixed (`series-mix-NN`):** 20 questions, 30 marks, 55 min. 4 per subject: two 1-mark, two 2-mark. All 1-mark questions first, then the 2-mark ones.
+1. **Morning, mixed (`series-mix-NN`):** 30 questions, 45 marks, 85 min (her ask, from `series-mix-02`; the first had 20). 6 per subject: three 1-mark, three 2-mark. All 1-mark questions first, then the 2-mark ones.
 2. **Evening, focus (`series-focus-NN`):** 10 questions, 15 marks (5 + 5), 30 min, one subject. The agent chooses: the weakest topics with the most marks. No subject waits more than 6 days. No focus test on Sundays from 10 Jan (Aptitude section instead).
 
 Write the mixed test the evening before. Write the focus test after the morning's analysis.
@@ -67,7 +67,7 @@ Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). P
 ## During a test (she loses confidence and skips: 16 of 20 on 27 Dec)
 - **Pass 1:** only the ones she can do. **Pass 2:** at least 60 seconds on each skipped one.
 - **3 minutes at most** on one question, then move on.
-- **To 3 Jan the goal is attempts: 16 of 20 or more.** Report attempts first, then marks. "Attempted" means a real try, not a blind MCQ guess (it costs marks). MSQ and NAT have no negative marks, so never leave them empty.
+- **To 3 Jan the goal is attempts: 24 of 30 or more in the mixed test.** Report attempts first, then marks. "Attempted" means a real try, not a blind MCQ guess (it costs marks). MSQ and NAT have no negative marks, so never leave them empty.
 
 ## Analysis, same day
 - Her words: very small steps, interactive, full of compliments. One tiny idea per message, a small question for her, then wait. Praise the exact thing she did right, truthfully.
