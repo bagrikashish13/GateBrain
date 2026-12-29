@@ -37,15 +37,17 @@ High-mark topics, most marks first:
 | 2 (GATE) | 30 / 50 / 20 |
 | 3 (tougher) | 10 / 40 / 50 |
 
+**Her decision, 29 Dec (after 26/30 in `series-mix-01`): every subject is at level 2 from 30 Dec (`series-mix-02`); level 1 was too easy.** From there each subject climbs to level 3 by the rule below.
+
 Up one level after **70% of that subject's marks in two mixed tests in a row**. Never down; a slump means more teaching. Update after each mixed test:
 
 | Subject | Level | Tests in a row at 70%+ |
 |---|---|---|
-| OS | 1 | 1 |
-| DBMS | 1 | 0 |
-| TOC | 1 | 1 |
-| CD | 1 | 1 |
-| C | 1 | 1 |
+| OS | 2 | 0 |
+| DBMS | 2 | 0 |
+| TOC | 2 | 0 |
+| CD | 2 | 0 |
+| C | 2 | 0 |
 
 ## Aptitude and English (her decisions, 28 Dec)
 Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: every CS topic done by 2 Feb; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.

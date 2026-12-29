@@ -8,6 +8,7 @@ Updated Tue 29 Dec 2026.
 - DBMS queries: on hold at `DB04.3`, no plan; she says when. Fun story style (`syllabus/README.md`).
 - `series-mix-01`: 26/30, 19 attempted, analysed. Recoverability gap taught and closed.
 - **Next:** she takes `series-focus-01` (OS, written), then its analysis; write `series-mix-02` in the evening of 29 Dec.
+- **From `series-mix-02` all subjects are at level 2 (real GATE level), her ask;** level 3 after 70% twice in a row.
 - Goal to 3 Jan: attempt 16 of 20. Marks come second.
 - Old mocks are closed. Untaken older tests (`os-mock-02`, `os-mock-04`, `c-core-mock-01`, `cpu-scheduling-mock-01`) are not part of the series.
 - Revision: only notes from the series tests (her rule). All 45 older notes are in `brain/revision-skip.json`; a gap that lands in one takes it out again.
