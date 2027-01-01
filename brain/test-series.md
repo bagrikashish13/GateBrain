@@ -16,7 +16,7 @@ This replaces the daily mixed + focus tests on these days. Aptitude and English 
 - **One OS test every day**, all 13 days ("OS test will do always"). 10 questions, 30 min. 1 Jan is `series-focus-01`; then `series-os-02`, `-03`, ...
 - **Subject tests:** `series-toc-NN`, `series-c-NN`, `series-dbms-NN`, `series-cd-NN`. 20 questions, 30 marks (ten 1-mark, then ten 2-mark), 60 min. The earlier subject's test: 10 questions, 30 min, the next number in that subject's series, first on what she missed in its days.
 - Everything else here holds: half real PYQs and half new, no 2025-26 questions, level 2, same-day analysis, notes for real gaps. Write each test the evening before (after the day's analysis, so the gaps come back in it).
-- **Assumed, she can change it:** 20 questions for C, DBMS and CD too; 10 for the OS and earlier-subject tests.
+- **Sizes:** 20 questions for C, DBMS and CD too, 10 for the earlier subject's test (told her, she is fine with it, 1 Jan). She can change them.
 - **Still hers to decide (ask, don't choose):** whether mixed tests continue, what happens to `series-mix-02` (written, not taken; keep it), what follows 13 Jan, and what time the OS test is. `series-mix-03` is not written until she says.
 
 ## Scope
