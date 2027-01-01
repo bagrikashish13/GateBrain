@@ -2,6 +2,23 @@
 
 Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syllabus dates and the "only what is ticked" test rule wherever they disagree. Don't reopen these choices; change them only when she asks.
 
+## One subject at a time: 1 to 13 Jan 2027 (her decision, 1 Jan)
+This replaces the daily mixed + focus tests on these days. Aptitude and English stay exactly as they are.
+
+| Days | Subject | Its test, every day | Earlier subject, tested again |
+|---|---|---|---|
+| 1-3 Jan | TOC | 20 questions, 1 hour (her choice) | - |
+| 4-6 Jan | C | 20 questions, 1 hour | TOC |
+| 7-10 Jan | DBMS | 20 questions, 1 hour | C |
+| 11-13 Jan | Compiler Design | 20 questions, 1 hour | DBMS |
+
+- **The day's order:** Aptitude (1h) → English (15m) → the subject's test → its analysis and what was missing → due revision → the earlier subject's test → OS test and its analysis. She likes to **start with the test**, then study only what she misses.
+- **One OS test every day**, all 13 days ("OS test will do always"). 10 questions, 30 min. 1 Jan is `series-focus-01`; then `series-os-02`, `-03`, ...
+- **Subject tests:** `series-toc-NN`, `series-c-NN`, `series-dbms-NN`, `series-cd-NN`. 20 questions, 30 marks (ten 1-mark, then ten 2-mark), 60 min. The earlier subject's test: 10 questions, 30 min, the next number in that subject's series, first on what she missed in its days.
+- Everything else here holds: half real PYQs and half new, no 2025-26 questions, level 2, same-day analysis, notes for real gaps. Write each test the evening before (after the day's analysis, so the gaps come back in it).
+- **Assumed, she can change it:** 20 questions for C, DBMS and CD too; 10 for the OS and earlier-subject tests.
+- **Still hers to decide (ask, don't choose):** whether mixed tests continue, what happens to `series-mix-02` (written, not taken; keep it), what follows 13 Jan, and what time the OS test is. `series-mix-03` is not written until she says.
+
 ## Scope
 - Only OS, DBMS, TOC, Compiler Design, C, and General Aptitude. No DS, Algorithms, DL, COA, CN or Maths. She was told these six carry about 49 marks and chose them as final.
 - Marks a paper, average of the ten CS papers 2021-2026: OS 8.0, TOC 7.4, DBMS 7.1, CD 6.8, C 4.6, GA 15.
@@ -10,7 +27,7 @@ Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syl
 
 - DBMS queries (algebra, SQL, calculus) as lessons: only when she asks, never in a plan file (`brain/syllabus/README.md`, "DBMS queries, her way"). They still come in the tests.
 
-## Two tests a day
+## Two tests a day (28-31 Dec; on hold from 1 Jan, see above)
 1. **Morning, mixed (`series-mix-NN`):** 30 questions, 45 marks, 85 min (her ask, from `series-mix-02`; the first had 20). 6 per subject: three 1-mark, three 2-mark. All 1-mark questions first, then the 2-mark ones.
 2. **Evening, focus (`series-focus-NN`):** 10 questions, 15 marks (5 + 5), 30 min, one subject. The agent chooses: the weakest topics with the most marks. No subject waits more than 6 days. No focus test on Sundays from 10 Jan (Aptitude section instead).
 
@@ -39,7 +56,7 @@ High-mark topics, most marks first:
 
 **Her decision, 29 Dec (after 26/30 in `series-mix-01`): every subject is at level 2 from 30 Dec (`series-mix-02`); level 1 was too easy.** From there each subject climbs to level 3 by the rule below.
 
-Up one level after **70% of that subject's marks in two mixed tests in a row**. Never down; a slump means more teaching. Update after each mixed test:
+Up one level after **70% of that subject's marks in two mixed tests in a row**. Never down; a slump means more teaching. Update after each mixed test (while they are on hold, the levels stay as they are):
 
 | Subject | Level | Tests in a row at 70%+ |
 |---|---|---|
@@ -53,7 +70,7 @@ Up one level after **70% of that subject's marks in two mixed tests in a row**. 
 Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: every CS topic done by 2 Feb; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.
 - **When:** first thing in the morning, before the mixed test. Aptitude `npm run syllabus -- next ga`, then English `-- next verbal`. It carries on during the longer mocks.
 - **Order:** exactly as the command prints. GA03 re-teaches the forgotten basics from zero; then the small basics a topic needs, then the topics with the most marks. Patterns not asked in a CS paper since 2014 are the second round (GA19-GA22), only once nothing taught is weak.
-- **Full section every Sunday from 10 Jan** (`ga-sec-NN`): 10 questions, 15 marks, 25 min, like the real one, on taught topics, analysed the same day. It takes the focus test's place that day. Report the marks against 12. From 25 Jan each longer mock has one.
+- **Full section every Sunday from 10 Jan** (`ga-sec-NN`): 10 questions, 15 marks, 25 min, like the real one, on taught topics, analysed the same day. It goes in the Aptitude hour that day (until 13 Jan; the OS test stays daily). Report the marks against 12. From 25 Jan each longer mock has one.
 - **The hour (agreed 29 Dec):** 10 min, 3 quick questions from older topics already taught (missed ones first) → 40 min of new ideas → 10 min, 2 timed questions on what was just learnt, about 1.8 min a mark. On the first day there is nothing older, so skip the first part. Folding and shapes: ask her to fold and draw on real paper.
 - **If `ga-ut-01` is below 50%,** change the method with her, never blame her.
 - **Never ask before teaching.** Idea → one example fully solved → one solved together → an easy one alone.
@@ -67,7 +84,7 @@ Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). P
 ## During a test (she loses confidence and skips: 16 of 20 on 27 Dec)
 - **Pass 1:** only the ones she can do. **Pass 2:** at least 60 seconds on each skipped one.
 - **3 minutes at most** on one question, then move on.
-- **To 3 Jan the goal is attempts: 24 of 30 or more in the mixed test.** Report attempts first, then marks. "Attempted" means a real try, not a blind MCQ guess (it costs marks). MSQ and NAT have no negative marks, so never leave them empty.
+- **To 3 Jan the goal is attempts: 16 of 20 or more in a subject test, 24 of 30 in a mixed one.** Report attempts first, then marks. "Attempted" means a real try, not a blind MCQ guess (it costs marks). MSQ and NAT have no negative marks, so never leave them empty.
 
 ## Analysis, same day
 - Her words: very small steps, interactive, full of compliments. One tiny idea per message, a small question for her, then wait. Praise the exact thing she did right, truthfully.

@@ -13,28 +13,28 @@
       "title": "English: reading and vocabulary"
     },
     {
-      "time": "85m",
-      "title": "Mixed test: 30 questions, all five subjects"
+      "time": "1h",
+      "title": "The subject's test: 20 questions"
     },
     {
       "time": "2h",
       "title": "Its analysis, in small steps"
     },
     {
+      "time": "1–1.5h",
+      "title": "Learn what the test showed is missing"
+    },
+    {
       "time": "30m",
       "title": "Revise due notes, with the agent"
     },
     {
-      "time": "1.5h",
-      "title": "Learn the biggest gap"
+      "time": "1h",
+      "title": "From 4 Jan: the earlier subject again, test and analysis"
     },
     {
-      "time": "30m",
-      "title": "Focus test: 10 questions, one subject"
-    },
-    {
-      "time": "45m",
-      "title": "Its analysis"
+      "time": "1h 15m",
+      "title": "OS test, every day, and its analysis"
     }
   ],
   "phases": [
@@ -290,6 +290,149 @@
       "short": "Tests",
       "subject": null,
       "start": "2026-12-28",
+      "end": "2026-12-31",
+      "marks": "~49",
+      "focus": [
+        {
+          "text": "OS (8): paging, scheduling, semaphores, page replacement",
+          "top": true
+        },
+        {
+          "text": "TOC (7.4): context-free languages, regex, minimal DFA, decidability",
+          "top": true
+        },
+        {
+          "text": "DBMS (7.1): serializability, FDs and keys, SQL subqueries, normal forms",
+          "top": true
+        },
+        {
+          "text": "Compiler Design (6.8): SDT, basic blocks and DAGs, liveness, parsing",
+          "top": true
+        },
+        {
+          "text": "C (4.6): recursion, pointers, static and scope"
+        },
+        {
+          "text": "Aptitude (15): 1 hour a day and 15 min of English, goal 12+"
+        }
+      ],
+      "skip": [
+        "DS, Algorithms, Digital Logic, COA, Networks, Maths",
+        "Topics GATE has not asked since 2014"
+      ],
+      "days": [
+        "28–31 Dec · Goal: attempt 24 of 30",
+        "29 Dec · Aptitude starts, 1 hour a day"
+      ],
+      "note": "Mixed and focus tests. Changed on 1 Jan: one subject at a time."
+    },
+    {
+      "title": "TOC, test first",
+      "short": "TOC",
+      "subject": "toc",
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "marks": "7–8",
+      "focus": [
+        {
+          "text": "Minimal DFA, regular expressions, closure",
+          "top": true
+        },
+        {
+          "text": "Context-free languages and grammars",
+          "top": true
+        },
+        {
+          "text": "Decidability",
+          "top": true
+        }
+      ],
+      "skip": [],
+      "days": [
+        "1–3 Jan · A TOC test and an OS test every day"
+      ],
+      "note": "One 20-question test a day, its analysis, then what is missing. One OS test every day. Rules: brain/test-series.md."
+    },
+    {
+      "title": "C Programming, test after test",
+      "short": "C",
+      "subject": "programming-ds",
+      "start": "2027-01-04",
+      "end": "2027-01-06",
+      "marks": "4–5",
+      "focus": [
+        {
+          "text": "Recursion, pointers and arrays",
+          "top": true
+        },
+        {
+          "text": "Static and scope, control flow, dynamic memory"
+        }
+      ],
+      "skip": [],
+      "days": [
+        "4–6 Jan · A C test, a TOC test and an OS test every day"
+      ],
+      "note": "One 20-question test a day, its analysis, then what is missing. One OS test every day. Rules: brain/test-series.md."
+    },
+    {
+      "title": "DBMS, test first",
+      "short": "DBMS",
+      "subject": "dbms",
+      "start": "2027-01-07",
+      "end": "2027-01-10",
+      "marks": "7",
+      "focus": [
+        {
+          "text": "Serializability, FDs and keys",
+          "top": true
+        },
+        {
+          "text": "SQL subqueries, normal forms",
+          "top": true
+        },
+        {
+          "text": "Indexing and B+ trees"
+        }
+      ],
+      "skip": [],
+      "days": [
+        "7–10 Jan · A DBMS test, a C test and an OS test every day",
+        "10 Jan · A full Aptitude section every Sunday"
+      ],
+      "note": "One 20-question test a day, its analysis, then what is missing. One OS test every day. Rules: brain/test-series.md."
+    },
+    {
+      "title": "Compiler Design, test first",
+      "short": "CD",
+      "subject": "compiler-design",
+      "start": "2027-01-11",
+      "end": "2027-01-13",
+      "marks": "7",
+      "focus": [
+        {
+          "text": "Syntax-directed translation",
+          "top": true
+        },
+        {
+          "text": "Basic blocks, DAGs and liveness",
+          "top": true
+        },
+        {
+          "text": "FIRST/FOLLOW, LL(1) and LR parsers"
+        }
+      ],
+      "skip": [],
+      "days": [
+        "11–13 Jan · A Compiler Design test, a DBMS test and an OS test every day"
+      ],
+      "note": "One 20-question test a day, its analysis, then what is missing. One OS test every day. Rules: brain/test-series.md."
+    },
+    {
+      "title": "Tests to 24 Jan (to be decided)",
+      "short": "Tests",
+      "subject": null,
+      "start": "2027-01-14",
       "end": "2027-01-24",
       "marks": "~49",
       "focus": [
@@ -321,12 +464,9 @@
         "Topics GATE has not asked since 2014"
       ],
       "days": [
-        "28 Dec–3 Jan · Goal: attempt 24 of 30",
-        "29 Dec · Aptitude starts, 1 hour a day",
-        "10 Jan · A full Aptitude section every Sunday",
-        "A subject gets tougher after 70% twice in a row"
+        "A full Aptitude section every Sunday"
       ],
-      "note": "Two tests a day: 30 mixed + 10 focus. Rules: brain/test-series.md."
+      "note": "What follows 13 Jan is still her choice: brain/test-series.md."
     },
     {
       "title": "Longer mocks and revision",
@@ -393,8 +533,8 @@
     }
   ],
   "cut": [
-    "The evening focus test, for a day",
+    "The earlier subject's test, for a day",
     "Low-mark topics inside each subject"
   ],
-  "keep": "The mixed test, its same-day analysis, and due revision"
+  "keep": "The subject's test, its same-day analysis, the daily OS test, and due revision"
 }
