@@ -1,0 +1,21 @@
+{
+  "note": "compiler-design/03-syntax-directed-translation/syntax-directed-definitions-s-vs-l-attributed.md",
+  "card": {
+    "due": "2027-01-09T11:43:06.339Z",
+    "stability": 8.2956,
+    "difficulty": 1,
+    "elapsed_days": 0,
+    "scheduled_days": 8,
+    "learning_steps": 0,
+    "reps": 1,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2027-01-01T11:43:06.339Z"
+  },
+  "log": [
+    {
+      "at": "2027-01-01T11:43:06.339Z",
+      "rating": "easy"
+    }
+  ]
+}
