@@ -3,7 +3,7 @@
 Her decisions, 28 Dec 2026. This file overrides the older daily routine, the syllabus dates and the "only what is ticked" test rule wherever they disagree. Don't reopen these choices; change them only when she asks.
 
 ## One subject at a time: 1 to 13 Jan 2027 (her decision, 1 Jan)
-This replaces the daily mixed + focus tests on these days. Aptitude and English stay exactly as they are.
+This replaces the daily mixed + focus tests on these days. English stays as it is; Aptitude goes one topic a day (below).
 
 | Days | Subject | Its test, every day | Earlier subject, tested again |
 |---|---|---|---|
@@ -12,18 +12,39 @@ This replaces the daily mixed + focus tests on these days. Aptitude and English 
 | 7-10 Jan | DBMS | 20 questions, 1 hour | C |
 | 11-13 Jan | Compiler Design | 20 questions, 1 hour | DBMS |
 
-- **The day's order:** Aptitude (1h) → English (15m) → the subject's test → its analysis and what was missing → due revision → the earlier subject's test → OS test and its analysis. She likes to **start with the test**, then study only what she misses.
+- **The day's order:** Aptitude (1–2h, by topic) → English (15m) → the subject's test → its analysis and what was missing → due revision → the earlier subject's test → OS test and its analysis. She likes to **start with the test**, then study only what she misses.
 - **One OS test every day**, all 13 days ("OS test will do always"). 10 questions, 30 min. 1 Jan is `series-focus-01`; then `series-os-02`, `-03`, ...
 - **Subject tests:** `series-toc-NN`, `series-c-NN`, `series-dbms-NN`, `series-cd-NN`. 20 questions, 30 marks (ten 1-mark, then ten 2-mark), 60 min. The earlier subject's test: 10 questions, 30 min, the next number in that subject's series, first on what she missed in its days.
 - Everything else here holds: half real PYQs and half new, no 2025-26 questions, level 2, same-day analysis, notes for real gaps. Write each test the evening before (after the day's analysis, so the gaps come back in it).
 - **Sizes:** 20 questions for C, DBMS and CD too, 10 for the earlier subject's test (told her, she is fine with it, 1 Jan). She can change them.
 - **Still hers to decide (ask, don't choose):** whether mixed tests continue, what happens to `series-mix-02` (written, not taken; keep it), what follows 13 Jan, and what time the OS test is. `series-mix-03` is not written until she says.
 
+## Aptitude: one topic a day, 2 to 13 Jan (her decision, 1 Jan)
+One whole topic each day, in syllabus order. 1 Jan finishes GA03. Times go by the number of steps (an hour does about 6 or 7); she agreed to up to about 2 hours on the big topics.
+
+| Day | Topic | Steps | Time |
+|---|---|---|---|
+| 2 Jan | GA04 If–then logic | 4 | 1h |
+| 3 Jan | GA05 First shapes and first counting | 6 | 1h |
+| 4 Jan | GA06 Symmetry, mirrors and turning | 4 | 1h |
+| 5 Jan | GA07 Folding, cubes and views | 10 | 1.5h |
+| 6 Jan | GA08 Fitting pieces and tiles | 4 | 1h |
+| 7 Jan | GA09 Percentages, averages and profit | 11 | 2h |
+| 8 Jan | GA10 Charts, tables and maps | 8 | 1.5h |
+| 9 Jan | GA11 Sets and selections | 10 | 1.5h |
+| 10 Jan | GA12 Probability and statistics | 10 | 1.5h |
+| 11 Jan | GA13 Functions, graphs and series | 14 | 2h |
+| 12 Jan | GA14 Similar triangles, solids and lines | 13 | 2h |
+| 13 Jan | GA15 Codes, clocks and puzzles | 14 | 2h |
+
+- **After 13 Jan:** GA16 to GA22 (105 steps) in bigger daily blocks until finished. How big and on which days is hers to settle; no plan files for it yet.
+- **Still hers to decide (ask, don't choose):** the topic now fills the whole Aptitude time, so the tests that used to sit inside it have no slot: `ga-ut-01` (after GA05, 3 Jan), `ga-ut-02` (GA08, 6 Jan), `ga-ut-03` (GA10, 8 Jan), `ga-ut-04` (GA12, 10 Jan), `ga-sec-01` (Sun 10 Jan), `ga-ut-05` (GA14, 12 Jan). 25 min each, plus analysis. The syllabus command holds the next topic until a due unit test is taken and analysed.
+
 ## Scope
 - Only OS, DBMS, TOC, Compiler Design, C, and General Aptitude. No DS, Algorithms, DL, COA, CN or Maths. She was told these six carry about 49 marks and chose them as final.
 - Marks a paper, average of the ten CS papers 2021-2026: OS 8.0, TOC 7.4, DBMS 7.1, CD 6.8, C 4.6, GA 15.
 - About 8 hours a day: she added Aptitude and English on top and chose not to cut anything (28 Dec), then made the mixed test 30 questions (29 Dec).
-- Aptitude 1 hour a day from 29 Dec, plus English 15 min a day: see "Aptitude and English". Neither is in the mixed or focus tests.
+- Aptitude 1 hour a day from 29 Dec (from 2 Jan one topic a day, 1 to 2 hours), plus English 15 min a day: see "Aptitude and English". Neither is in the mixed or focus tests.
 
 - DBMS queries (algebra, SQL, calculus) as lessons: only when she asks, never in a plan file (`brain/syllabus/README.md`, "DBMS queries, her way"). They still come in the tests.
 
@@ -67,11 +88,11 @@ Up one level after **70% of that subject's marks in two mixed tests in a row**. 
 | C | 2 | 0 |
 
 ## Aptitude and English (her decisions, 28 Dec)
-Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: every CS topic done by 2 Feb; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.
+Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). Pace: GA15 done by 13 Jan, every CS topic (to GA18) by 2 Feb at the latest; if it slips two days or more, tell her and ask before changing anything. After that, her weak topics first. She is weak here and must not feel dragged down.
 - **When:** first thing in the morning, before the mixed test. Aptitude `npm run syllabus -- next ga`, then English `-- next verbal`. It carries on during the longer mocks.
 - **Order:** exactly as the command prints. GA03 re-teaches the forgotten basics from zero; then the small basics a topic needs, then the topics with the most marks. Patterns not asked in a CS paper since 2014 are the second round (GA19-GA22), only once nothing taught is weak.
-- **Full section every Sunday from 10 Jan** (`ga-sec-NN`): 10 questions, 15 marks, 25 min, like the real one, on taught topics, analysed the same day. It goes in the Aptitude hour that day (until 13 Jan; the OS test stays daily). Report the marks against 12. From 25 Jan each longer mock has one.
-- **The hour (agreed 29 Dec):** 10 min, 3 quick questions from older topics already taught (missed ones first) → 40 min of new ideas → 10 min, 2 timed questions on what was just learnt, about 1.8 min a mark. On the first day there is nothing older, so skip the first part. Folding and shapes: ask her to fold and draw on real paper.
+- **Full section every Sunday from 10 Jan** (`ga-sec-NN`): 10 questions, 15 marks, 25 min, like the real one, on taught topics, analysed the same day. It goes in the Aptitude hour that day (until 13 Jan; the OS test stays daily; no room on 10 Jan, see "one topic a day"). Report the marks against 12. From 25 Jan each longer mock has one.
+- **The hour (agreed 29 Dec):** 10 min, 3 quick questions from older topics already taught (missed ones first) → 40 min of new ideas → 10 min, 2 timed questions on what was just learnt, about 1.8 min a mark. On the first day there is nothing older, so skip the first part. On the longer days the middle part grows. Folding and shapes: ask her to fold and draw on real paper.
 - **If `ga-ut-01` is below 50%,** change the method with her, never blame her.
 - **Never ask before teaching.** Idea → one example fully solved → one solved together → an easy one alone.
 - **Messages of 2-4 short lines**, one idea, then wait. Never a long paragraph. Daily-life stories, little text drawings, emojis, a true compliment for what she did.

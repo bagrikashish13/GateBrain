@@ -5,8 +5,8 @@
   ],
   "daily": [
     {
-      "time": "1h",
-      "title": "Aptitude warm-up, in tiny steps"
+      "time": "1–2h",
+      "title": "Aptitude: one topic a day (2–13 Jan), in tiny steps"
     },
     {
       "time": "15m",
@@ -456,7 +456,7 @@
           "text": "C (4.6): recursion, pointers, static and scope"
         },
         {
-          "text": "Aptitude (15): 1 hour a day and 15 min of English, goal 12+"
+          "text": "Aptitude (15): GA16 to GA22 in bigger blocks, 15 min of English a day, goal 12+"
         }
       ],
       "skip": [
