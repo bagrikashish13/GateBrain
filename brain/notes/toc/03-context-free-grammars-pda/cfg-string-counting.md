@@ -26,7 +26,22 @@ Never draw parse trees manually to count strings of length $L$. Determine the st
     $$\alpha \cdot n + c_1 \le L - n \le \beta \cdot n + c_2$$
   - Solve for $n$ and find valid integers $\lceil n_{\min} \rceil \le n \le \lfloor n_{\max} \rfloor$.
 
+- **Any "how many strings" question: name the shape first, then pick the way to count:**
+  - **Free places:** multiply the choices; a fixed place counts $1$. Starts with $a$ and ends with $b$, length $6$: $1 \cdot 2^4 \cdot 1 = 16$.
+  - **Odd or even number of $a$'s:** exactly half of all strings, $2^{n-1}$ for length $n \ge 1$. At length $0$ the count is even, so even gets $1$ and odd gets $0$.
+  - **"At least one" or "in neither":** all minus bad, **for each length**. At least one $a$, length $5$: $32 - 1 = 31$.
+  - **$a^n b^m$:** put $m = L - n$ and try each $n$, as in the steps above.
+
 ## Where I got confused → what made it click
+- **Length $\le k$ (2024 Set 2 Q52):**
+  - *Confusion:* Counting only the longest length, or leaving out length 1.
+  - *The click:* Write one row for every length from $0$ to $k$, then add: $0 + 1 + 2 + 4 + 8 = 15$.
+- **All minus bad (2024 Set 1 Q51):**
+  - *Confusion:* Taking the bad strings away once, and putting $001$ in $01^*$ (the star is only on the $1$).
+  - *The click:* Take them away at each length. Lengths $3, 4, 5$ give $4 + 12 + 28 = 44$; lengths $0$ to $2$ give $0$.
+- **Counting the values of $n$ (2021 Set 1 Q51):**
+  - *Confusion:* $49$ in place of $50$.
+  - *The click:* From first to last there are last $-$ first $+ 1$ values.
 - **Manual derivation tree enumeration:**
   - *Confusion:* Drawing recursive parse trees for length 8 or 10, taking 6+ minutes, and constantly worrying about duplicates.
   - *The click:* All strings are of the form $a^n b^m$. Once $n$ is chosen, $m = L - n$ is fixed! There is zero chance of duplicates; simply find how many integer values of $n$ satisfy the bounding inequality.
@@ -39,7 +54,21 @@ Never draw parse trees manually to count strings of length $L$. Determine the st
 - **Strictly integer counting:** Pay attention to floor and ceiling when rounding the interval bounds:
   $$\left\lceil \frac{L}{\beta + 1} \right\rceil \le n \le \left\lfloor \frac{L}{\alpha + 1} \right\rfloor$$
 
+- **One $2$ missing:** count the free places first, then go up the ladder $2, 4, 8, 16, 32, 64$.
+
 ## Example
+**`series-toc-01` Q8:** $n \le m \le 2n$, length $12$. Here $S \to \varepsilon$ is the base, so $2n$ is right (no $-1$).
+
+| $n$ | $m = 12 - n$ | $n \le m \le 2n$? |
+|---|---|---|
+| 3 | 9 | no, $9 > 6$ |
+| 4 | 8 | yes |
+| 5 | 7 | yes |
+| 6 | 6 | yes |
+| 7 | 5 | no, $5 < 7$ |
+
+So **3** strings.
+
 **GATE Mock 04 Q6:** $S \to aSb \mid aSbb \mid ab$. Find strings of length 8.
 1. Base $S \to ab$ has 1 $a$, 1 $b$.
 2. Recursive rules add 1 $a$ with either 1 or 2 $b$'s $\implies n \le m \le 2n$.

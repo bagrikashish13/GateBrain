@@ -40,7 +40,6 @@
   "programming-ds/05-structures-and-memory/structures-and-unions",
   "programming-ds/06-program-reasoning/program-reasoning-and-invariants",
   "toc/01-regular-expressions-finite-automata/dfa-state-multiplication-and-collapse",
-  "toc/03-context-free-grammars-pda/cfg-string-counting",
   "toc/03-context-free-grammars-pda/chomsky-normal-form",
   "toc/05-turing-machines-undecidability/closure-properties-rec-re",
   "toc/05-turing-machines-undecidability/undecidability-and-re-classification"

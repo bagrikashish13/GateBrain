@@ -107,6 +107,10 @@ Goal: **12+ of 15, her firm target** (about 11.5 marks aptitude, 3.5 English). P
 - **3 minutes at most** on one question, then move on.
 - **To 3 Jan the goal is attempts: 16 of 20 or more in a subject test, 24 of 30 in a mixed one.** Report attempts first, then marks. "Attempted" means a real try, not a blind MCQ guess (it costs marks). MSQ and NAT have no negative marks, so never leave them empty.
 
+## Save as you go (her rule, 1 Jan)
+- **Save each piece the moment it is done, without being asked:** a finished syllabus item or topic, one analysed test question, one revised note. Never everything together at the end.
+- Each save: its tick (only if `npm run syllabus` allows it), points, note if there was a gap, the day's log and `now.md`, then commit and push. A test half analysed gets its `## Analysis` from the first finished question, with a "Still to go" line.
+
 ## Analysis, same day
 - Her words: very small steps, interactive, full of compliments. One tiny idea per message, a small question for her, then wait. Praise the exact thing she did right, truthfully.
 - Order: wrong and skipped, most marks first. Teach the top ones fully from zero, about 2 hours a day. Slips and slow ones: one short message each. What doesn't fit goes into the evening focus test or the next morning.
