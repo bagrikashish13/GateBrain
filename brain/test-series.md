@@ -56,7 +56,7 @@ Write the mixed test the evening before. Write the focus test after the morning'
 
 ## What goes in
 - **Half real PYQs, half new**, in each subject too. Real ones: exact wording, `pyq: <id>`, never from memory (`npm run syllabus -- pyq <id>`; if symbols are missing, confirm them from another site; gateoverflow.in blocks automated reading). The solution starts by naming the year.
-- She has solved no paper properly. **Never use 2025 or 2026 questions**: they are kept for the mocks from 25 Jan. The C PYQs from 2014 on were met while learning C, so prefer older ones.
+- She has solved no paper properly. **Never use 2025 or 2026 questions**: they are kept for the mocks from 25 Jan. Already seen, so leave it out of the mocks: 2025 Set 2 GA-2 (2 Jan). The C PYQs from 2014 on were met while learning C, so prefer older ones.
 - New ones: modelled on a PYQ, in GATE's short, plain wording. Her two complaints about old tests: **rarely asked topics and confusing wording**. If a topic had no question since 2014, leave it out.
 - **Everything may be tested from day one**, taught or not (her choice). An untaught miss is a topic to teach, not a failure.
 - `paper: pyq` in the frontmatter. It turns the checker's repeat errors into notes, so read them: a **new** question 80% alike to any other is still rewritten. Solve every question again before committing.
